@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { requireUser } from "../_shared/requireUser.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 // DB-backed cache helpers
@@ -404,6 +405,12 @@ function buildAllBookmakerOdds(game: TheOddsApiGame) {
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
+  }
+
+  if (!(await requireUser(req))) {
+    return new Response(JSON.stringify({ error: "Please sign in to use this feature" }), {
+      status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
   }
 
   try {
