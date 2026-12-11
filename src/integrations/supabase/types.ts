@@ -23,6 +23,7 @@ export type Database = {
           success: boolean
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           code?: string | null
           created_at?: string
@@ -50,6 +51,7 @@ export type Database = {
           is_active: boolean
           max_uses: number | null
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -89,6 +91,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           away_score?: number | null
           away_team: string
@@ -151,6 +154,7 @@ export type Database = {
           sport: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           away_team?: string | null
           confidence?: number | null
@@ -209,6 +213,7 @@ export type Database = {
           sports: string[] | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           cooldown_seconds?: number
           created_at?: string
@@ -253,6 +258,7 @@ export type Database = {
           stripe_customer_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -283,6 +289,7 @@ export type Database = {
           result: string
           sport: string
         }
+        ComputedFields: never
         Insert: {
           away_team: string
           confidence: number
@@ -329,6 +336,7 @@ export type Database = {
           sport: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           bet_link?: string | null
           book: string
@@ -368,21 +376,22 @@ export type Database = {
       odds_cache: {
         Row: {
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           expires_at: string
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          data: Json
+          data: NonNullable<Json>
           expires_at: string
           id: string
           updated_at?: string
         }
         Update: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           expires_at?: string
           id?: string
           updated_at?: string
@@ -403,6 +412,7 @@ export type Database = {
           old_price: number | null
           outcome: string
         }
+        ComputedFields: never
         Insert: {
           book: string
           changed_at?: string
@@ -454,6 +464,7 @@ export type Database = {
           sport: string
           sport_key: string
         }
+        ComputedFields: never
         Insert: {
           bet_link?: string | null
           book: string
@@ -521,19 +532,20 @@ export type Database = {
           sport: string
           stake_units: number
         }
+        ComputedFields: never
         Insert: {
           book?: string | null
           closing_odds_decimal?: number | null
-          clv_pct?: number | null
+          clv_pct?: never
           created_at?: string
-          ev_pct?: number | null
+          ev_pct?: never
           event: string
           fair_prob: number
           id?: string
           is_published?: boolean
           market: string
           odds_decimal: number
-          pl_units?: number | null
+          pl_units?: never
           posted_at?: string
           result?: Database["public"]["Enums"]["pick_result"]
           selection: string
@@ -544,16 +556,16 @@ export type Database = {
         Update: {
           book?: string | null
           closing_odds_decimal?: number | null
-          clv_pct?: number | null
+          clv_pct?: never
           created_at?: string
-          ev_pct?: number | null
+          ev_pct?: never
           event?: string
           fair_prob?: number
           id?: string
           is_published?: boolean
           market?: string
           odds_decimal?: number
-          pl_units?: number | null
+          pl_units?: never
           posted_at?: string
           result?: Database["public"]["Enums"]["pick_result"]
           selection?: string
@@ -584,6 +596,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           access_type?: string | null
           cancel_at_period_end?: boolean
@@ -636,6 +649,7 @@ export type Database = {
           run_id: string | null
           slug: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -666,7 +680,7 @@ export type Database = {
       }
       seo_pages: {
         Row: {
-          content_json: Json
+          content_json: NonNullable<Json>
           created_at: string
           entity_id: string | null
           game_date: string | null
@@ -682,8 +696,9 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          content_json?: Json
+          content_json?: NonNullable<Json>
           created_at?: string
           entity_id?: string | null
           game_date?: string | null
@@ -700,7 +715,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
-          content_json?: Json
+          content_json?: NonNullable<Json>
           created_at?: string
           entity_id?: string | null
           game_date?: string | null
@@ -732,6 +747,7 @@ export type Database = {
           started_at: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           errors_json?: Json | null
@@ -774,6 +790,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           cancel_at_period_end?: boolean | null
           created_at?: string
@@ -812,6 +829,7 @@ export type Database = {
           team_name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -836,21 +854,22 @@ export type Database = {
         Row: {
           created_at: string
           id: string
-          picks: Json
+          picks: NonNullable<Json>
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
-          picks?: Json
+          picks?: NonNullable<Json>
           updated_at?: string
           user_id: string
         }
         Update: {
           created_at?: string
           id?: string
-          picks?: Json
+          picks?: NonNullable<Json>
           updated_at?: string
           user_id?: string
         }
@@ -863,6 +882,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -891,6 +911,7 @@ export type Database = {
           win_rate_pct: number | null
           wins: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
     }
@@ -902,7 +923,7 @@ export type Database = {
         }
         Returns: boolean
       }
-      prune_odds_board: { Args: never; Returns: undefined }
+      prune_odds_board: { Args: Record<PropertyKey, never>; Returns: undefined }
     }
     Enums: {
       app_role: "admin" | "moderator" | "user"
@@ -922,12 +943,12 @@ export type Tables<
   DefaultSchemaTableNameOrOptions extends
     | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -951,11 +972,11 @@ export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -976,11 +997,11 @@ export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1001,11 +1022,11 @@ export type Enums<
   DefaultSchemaEnumNameOrOptions extends
     | keyof DefaultSchema["Enums"]
     | { schema: keyof DatabaseWithoutInternals },
-  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaEnumNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1018,11 +1039,11 @@ export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
     | keyof DefaultSchema["CompositeTypes"]
     | { schema: keyof DatabaseWithoutInternals },
-  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
-    : never = never,
+    : never) = never,
 > = PublicCompositeTypeNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
