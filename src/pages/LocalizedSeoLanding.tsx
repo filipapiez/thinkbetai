@@ -94,7 +94,7 @@ const LocalizedSeoLanding = ({ language, topic }: LocalizedSeoLandingProps) => {
               </p>
               <div className="flex flex-col sm:flex-row gap-3 mt-8">
                 <Button size="lg" asChild>
-                  <Link to="/login?tab=signup">
+                  <Link to={page.primaryCtaHref}>
                     {page.labels.primaryCta} <ArrowRight className="ml-2 h-4 w-4" />
                   </Link>
                 </Button>
@@ -234,7 +234,7 @@ const LocalizedSeoLanding = ({ language, topic }: LocalizedSeoLandingProps) => {
                 {page.labels.offerDescription}
               </p>
               <Button size="lg" className="mt-6" asChild>
-                <Link to="/login?tab=signup">
+                <Link to={page.primaryCtaHref}>
                   {page.labels.primaryCta} <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>

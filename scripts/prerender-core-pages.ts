@@ -221,10 +221,10 @@ const languagePageUpgrades: Record<string, CorePageUpgrade> = Object.fromEntries
     {
       eyebrow: page.heroEyebrow,
       primaryKeyword: page.keywords.split(",")[0],
-      heroHeadline: `${page.h1} with localized sports intent`,
+      heroHeadline: page.slug === "fr" ? page.h1 : `${page.h1} with localized sports intent`,
       heroSubheadline: page.intro,
-      primaryCTA: { label: page.labels.primaryCta, href: "/ai-sports-picks" },
-      secondaryCTA: { label: page.labels.secondaryCta, href: "/ai-sports-betting" },
+      primaryCTA: { label: page.labels.primaryCta, href: page.slug === "fr" ? "/games" : "/ai-sports-picks" },
+      secondaryCTA: { label: page.labels.secondaryCta, href: page.slug === "fr" ? "/fr/paris-sportifs-ia" : "/ai-sports-betting" },
       statCards: [
         {
           label: "Language",
@@ -269,6 +269,8 @@ const languagePageUpgrades: Record<string, CorePageUpgrade> = Object.fromEntries
       ],
       faqs: [...page.faqs, ...commonFaqs],
       relatedGuides: [
+        ...localizedMoneyPageList.filter(candidate => page.slug === "fr" && candidate.languageSlug === "fr")
+          .map(candidate => ({ label: candidate.h1, href: candidate.path })),
         { label: "US Main Site", href: "/" },
         ...countryPageList.map((candidate) => ({
           label: `AI Betting ${candidate.countryName}`,
@@ -299,7 +301,7 @@ const localizedMoneyPageUpgrades: Record<string, CorePageUpgrade> = Object.fromE
       primaryKeyword: page.term,
       heroHeadline: page.h1,
       heroSubheadline: page.intro,
-      primaryCTA: { label: page.labels.primaryCta, href: "/ai-sports-picks" },
+      primaryCTA: { label: page.labels.primaryCta, href: page.languageSlug === "fr" ? page.primaryCtaHref : "/ai-sports-picks" },
       secondaryCTA: { label: page.labels.englishCanonical, href: page.englishPath },
       statCards: [
         {

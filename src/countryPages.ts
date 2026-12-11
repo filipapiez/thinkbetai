@@ -311,34 +311,34 @@ export const languagePageConfigs: Record<LanguageSlug, LanguagePageConfig> = {
     languageName: "Français",
     marketName: "France",
     currency: "EUR",
-    seoTitle: "Analyse IA paris sportifs | ThinkBetAI",
+    seoTitle: "ThinkBetAI : pronostics sportifs IA en français",
     seoDescription:
-      "Analyse IA des paris sportifs en français pour football, tennis, basket, rugby et NFL, avec cotes, probabilités et notes de risque.",
-    h1: "Analyse IA des paris sportifs en français",
+      "Découvrez les pronostics sportifs IA, les aperçus gratuits et les guides sur les cotes, le football et les combinés. Aucun gain garanti.",
+    h1: "ThinkBetAI : pronostics sportifs IA",
     intro:
-      "ThinkBetAI aide les utilisateurs francophones à analyser le football, le tennis, le basket, le rugby et les sports US avec des probabilités de modèle, les cotes et le contexte du match.",
+      "Consultez nos guides en français pour comprendre les pronostics, comparer les cotes et examiner le risque d’un combiné. La page Matchs présente les rencontres disponibles et les aperçus gratuits ; les outils d’analyse restent en anglais.",
     heroEyebrow: "Analyse IA en français",
     primarySports: ["Football", "Tennis", "Basket", "Rugby", "Cyclisme", "NFL", "NBA", "UFC"],
     marketNotes: [
-      "La France est un marché important pour les paris sportifs en ligne, surtout autour du football, du tennis et du rugby.",
-      "Cette page cible les recherches en français avec un vocabulaire local et des explications centrées sur la probabilité.",
-      "ThinkBetAI fournit une analyse informative; il ne prend pas de paris et ne garantit pas les résultats.",
+      "Commencez par un match réel, son marché et sa cote. Pour le football, distinguez la victoire, le total de buts et le handicap : chaque marché pose une question différente.",
+      "Les rencontres et les informations affichées dépendent des sources en direct. Une compétition absente du flux n’est pas remplacée par des matchs inventés ; une donnée manquante doit inciter à la prudence.",
+      "Les aperçus permettent de découvrir l’analyse. Certaines fonctionnalités demandent une connexion ou un plan payant : vérifiez les accès avant de souscrire.",
     ],
     toolModules: [
       {
-        heading: "Football, tennis et rugby",
+        heading: "Pronostics gratuits et matchs",
         body:
-          "La page française met en avant les sports qui dominent la demande locale tout en reliant les utilisateurs aux outils de picks, d'analyse et de combinés.",
+          "Ouvrez les rencontres disponibles pour consulter les aperçus. Lisez le marché sélectionné, les raisons du signal et les limites des données avant de retenir un pronostic.",
       },
       {
-        heading: "Probabilité réelle contre cote proposée",
+        heading: "Probabilité estimée et cote proposée",
         body:
-          "L'objectif est d'aider les utilisateurs à comparer une cote avec une estimation du modèle avant de décider quoi faire.",
+          "Une cote décimale se traduit en probabilité implicite brute avec 1 divisé par la cote. Comparez ce prix à l’estimation sans confondre une forte chance de victoire avec un avantage : le prix et la marge comptent.",
       },
       {
-        heading: "Langage de risque clair",
+        heading: "Combinés et suivi des résultats",
         body:
-          "Les paris sportifs comportent un risque financier. La page évite les promesses et présente l'IA comme un outil de recherche.",
+          "Plusieurs favoris ne forment pas automatiquement un ticket sûr. Examinez les liens entre sélections et consultez l’historique avec sa méthodologie. Les performances passées ne garantissent aucun gain futur.",
       },
     ],
     faqs: [
@@ -348,9 +348,9 @@ export const languagePageConfigs: Record<LanguageSlug, LanguagePageConfig> = {
           "Non. ThinkBetAI est une plateforme d'analyse sportive et ne gère pas de compte de paris.",
       },
       {
-        question: "La page couvre-t-elle le football français ?",
+        question: "Où consulter les matchs de football disponibles ?",
         answer:
-          "Oui. Elle cible les recherches liées au football, au tennis, au rugby et aux grands sports internationaux.",
+          "Ouvrez la page Matchs et utilisez le filtre football. La présence des rencontres dépend des données disponibles en direct ; tous les matchs d’une compétition ne sont pas nécessairement proposés.",
       },
       {
         question: "Les prédictions IA sont-elles garanties ?",
@@ -360,11 +360,11 @@ export const languagePageConfigs: Record<LanguageSlug, LanguagePageConfig> = {
     ],
     keywords: "IA paris sportifs, pronostics sportifs IA, paris football IA, analyse cotes IA, ThinkBetAI France",
     labels: {
-      primaryCta: "Créer un compte gratuit",
-      secondaryCta: "Lire le guide",
-      intentHeading: "Conçu pour la recherche sportive francophone",
-      sportsHeading: "Sports ciblés par cette page",
-      templateHeading: "Golden template pour la recherche locale",
+      primaryCta: "Voir les matchs et aperçus gratuits",
+      secondaryCta: "Comprendre les paris sportifs IA",
+      intentHeading: "Avant de retenir un pronostic",
+      sportsHeading: "Sports à explorer selon les rencontres disponibles",
+      templateHeading: "Du pronostic au risque : les points à vérifier",
       faqHeading: "Questions fréquentes",
       marketSwitcherTitle: "Choisir une langue ou un marché",
     },

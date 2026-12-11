@@ -11,6 +11,8 @@ import {
   languagePageList,
   LanguageSlug,
 } from '@/countryPages';
+import { localizedMoneyPageList } from '@/localizedSeoPages';
+import { frenchGuides } from '@/seo/frenchGuides';
 
 interface LanguageLandingProps {
   language: LanguageSlug;
@@ -94,12 +96,12 @@ const LanguageLanding = ({ language }: LanguageLandingProps) => {
               </p>
               <div className="flex flex-col sm:flex-row gap-3 mt-8">
                 <Button size="lg" asChild>
-                  <Link to="/login?tab=signup">
+                  <Link to={language === 'fr' ? '/games' : '/login?tab=signup'}>
                     {config.labels.primaryCta} <ArrowRight className="ml-2 h-4 w-4" />
                   </Link>
                 </Button>
                 <Button size="lg" variant="outline" asChild>
-                  <Link to="/ai-sports-betting">{config.labels.secondaryCta}</Link>
+                  <Link to={language === 'fr' ? '/fr/paris-sportifs-ia' : '/ai-sports-betting'}>{config.labels.secondaryCta}</Link>
                 </Button>
               </div>
             </div>
@@ -149,14 +151,15 @@ const LanguageLanding = ({ language }: LanguageLandingProps) => {
             <div className="max-w-2xl mb-10">
               <Badge variant="outline" className="mb-4 border-primary/30 text-primary">
                 <CheckCircle2 className="mr-2 h-3.5 w-3.5" />
-                Golden Template
+                {language === 'fr' ? 'Lire une analyse' : 'Golden Template'}
               </Badge>
               <h2 className="text-3xl font-bold tracking-tight mb-3">
                 {config.labels.templateHeading}
               </h2>
               <p className="text-muted-foreground">
-                Each language page has localized copy, sports coverage, FAQ answers,
-                related guides and clear regional context.
+                {language === 'fr'
+                  ? 'Identifiez le marché, comparez le prix et l’estimation, puis vérifiez ce qui pourrait changer la conclusion.'
+                  : 'Each language page has localized copy, sports coverage, FAQ answers, related guides and clear regional context.'}
               </p>
             </div>
 
@@ -171,6 +174,22 @@ const LanguageLanding = ({ language }: LanguageLandingProps) => {
           </div>
         </section>
 
+        {language === 'fr' && (
+          <section className="py-14 md:py-20 border-b border-border/40">
+            <div className="container">
+              <h2 className="text-3xl font-bold mb-6">Guides de pronostics et d’analyse en français</h2>
+              <div className="grid gap-4 sm:grid-cols-2">
+                {localizedMoneyPageList.filter(page => page.languageSlug === 'fr' && frenchGuides[page.topicSlug]).map(page => (
+                  <Link key={page.path} to={page.path} className="border-b border-border py-4 text-lg font-semibold text-primary">
+                    {page.h1} <ArrowRight className="inline ml-2 h-4 w-4" />
+                  </Link>
+                ))}
+                <Link to="/track-record" className="border-b border-border py-4 text-lg font-semibold text-primary">Historique et méthodologie des résultats</Link>
+              </div>
+            </div>
+          </section>
+        )}
+
         <section className="py-14 md:py-20">
           <div className="container">
             <div className="grid gap-8 lg:grid-cols-[0.75fr_1fr]">
@@ -182,8 +201,9 @@ const LanguageLanding = ({ language }: LanguageLandingProps) => {
                 </Badge>
                 <h2 className="text-3xl font-bold tracking-tight mb-4">{config.labels.faqHeading}</h2>
                 <p className="text-muted-foreground leading-relaxed">
-                  ThinkBetAI provides sports analysis and education. It does not operate
-                  sportsbook accounts, hold funds, place wagers or guarantee results.
+                  {language === 'fr'
+                    ? 'ThinkBetAI fournit de l’analyse sportive et du contenu éducatif, pas du conseil financier. Il ne gère pas de compte bookmaker, ne détient pas de fonds, ne place pas de paris et ne garantit aucun gain. Réservé aux adultes ; respectez vos limites et la réglementation locale.'
+                    : 'ThinkBetAI provides sports analysis and education. It does not operate sportsbook accounts, hold funds, place wagers or guarantee results.'}
                 </p>
               </div>
 
@@ -213,7 +233,7 @@ const LanguageLanding = ({ language }: LanguageLandingProps) => {
                 {config.intro}
               </p>
               <Button size="lg" className="mt-6" asChild>
-                <Link to="/login?tab=signup">
+                <Link to={language === 'fr' ? '/games' : '/login?tab=signup'}>
                   {config.labels.primaryCta} <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>
@@ -226,12 +246,13 @@ const LanguageLanding = ({ language }: LanguageLandingProps) => {
             <div className="rounded-lg border border-primary/20 bg-primary/5 p-6 md:p-8">
               <h2 className="text-2xl font-bold mb-3">{config.labels.marketSwitcherTitle}</h2>
               <p className="text-muted-foreground mb-5">
-                The main ThinkBetAI site targets the United States. Country and language pages
-                give visitors clearer regional and linguistic context.
+                {language === 'fr'
+                  ? 'Les guides sont disponibles dans plusieurs langues. Le site principal, les matchs et les outils d’analyse restent en anglais.'
+                  : 'The main ThinkBetAI site targets the United States. Country and language pages give visitors clearer regional and linguistic context.'}
               </p>
               <div className="flex flex-wrap gap-3">
                 <Button variant="outline" asChild>
-                  <Link to="/">US main site</Link>
+                  <Link to="/">{language === 'fr' ? 'Site principal en anglais' : 'US main site'}</Link>
                 </Button>
                 <Button variant="outline" asChild>
                   <Link to="/uk">UK</Link>

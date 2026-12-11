@@ -5,6 +5,7 @@ import {
   LanguageSlug,
 } from "./countryPages";
 import { DE_BET_ANALYZER_PATH, deBetAnalyzerPilot, type LocalizedLongFormSection } from "./seo/deBetAnalyzerPilot";
+import { frenchGuides } from "./seo/frenchGuides";
 
 export type LocalizedSeoTopicSlug =
   | "ai-sports-betting"
@@ -81,6 +82,7 @@ export interface LocalizedSeoPage {
   links: Array<{ label: string; href: string }>;
   alternates: Array<{ hrefLang: string; href: string }>;
   labels: LocalizedSeoLabels;
+  primaryCtaHref: string;
   longFormSections?: LocalizedLongFormSection[];
 }
 
@@ -108,7 +110,7 @@ const localizedUiLabels: Record<LanguageSlug, LocalizedSeoLabelSource> = {
   fr: {
     primaryCta: "Créer un compte gratuit",
     englishCanonical: "Page anglaise principale",
-    languageHub: "Hub français",
+    languageHub: "Guides en français",
     responsibleGambling: "Jeu responsable",
     marketSports: "Sports du marché",
     responsibleBadge: "Analyse responsable",
@@ -116,9 +118,9 @@ const localizedUiLabels: Record<LanguageSlug, LocalizedSeoLabelSource> = {
     responsibleText:
       "ThinkBetAI fournit de l'analyse sportive et du contenu éducatif. Il ne gère pas de compte bookmaker, ne détient pas de fonds, ne place pas de paris et ne garantit pas de résultats.",
     relatedBadge: "Pages liées",
-    relatedHeading: "Continuer la recherche sur ce marché",
+    relatedHeading: "Approfondir votre analyse",
     relatedText:
-      "Ces liens relient cette page au cluster anglais, au hub français, aux outils importants et aux pages de jeu responsable.",
+      "Consultez les guides sur les pronostics, les cotes et les combinés, puis vérifiez la méthode et les résultats suivis.",
     softwareDescription: (term) =>
       `${term} avec probabilités assistées par IA, contexte des cotes et notes de risque.`,
     offerDescription: "Des aperçus publics gratuits et des plans payants optionnels sont disponibles.",
@@ -1246,6 +1248,10 @@ const buildPage = (language: LanguagePageConfig, topic: TopicTerms): LocalizedSe
     }));
 
   const pilot = path === DE_BET_ANALYZER_PATH ? deBetAnalyzerPilot : undefined;
+  const frenchGuide = language.slug === "fr" ? frenchGuides[topic.slug] : undefined;
+  const primaryCtaHref = language.slug === "fr" && topic.slug === "free-ai-predictions"
+    ? "/games" : "/login?tab=signup";
+  if (primaryCtaHref === "/games") labels.primaryCta = "Voir les matchs et aperçus gratuits";
 
   return {
     languageSlug: language.slug,
@@ -1262,22 +1268,27 @@ const buildPage = (language: LanguagePageConfig, topic: TopicTerms): LocalizedSe
     term,
     englishLabel: topic.englishLabel,
     marketType: localizedTopic.marketType,
-    title: pilot ? "KI Wettanalyse: Quoten & Risiken prüfen | ThinkBetAI" : `${term} ${language.marketName} | ThinkBetAI`,
-    description: pilot
+    title: frenchGuide?.title ?? (pilot ? "KI Wettanalyse: Quoten & Risiken prüfen | ThinkBetAI" : `${term} ${language.marketName} | ThinkBetAI`),
+    description: frenchGuide?.description ?? (pilot
       ? "KI-Wettanalyse auf Deutsch: Quoten, faire Wahrscheinlichkeit, EV, Datenqualität und Risiken eines Wettscheins Schritt für Schritt verständlich prüfen."
-      : cleanDescription(languageCopy.description(term)),
-    h1: pilot ? "KI-Wettanalyse: Wettscheine mit Quoten- und Risiko-Check prüfen" : languageCopy.h1(term),
-    intro: pilot?.heroSubheadline ?? languageCopy.intro(term, language),
+      : cleanDescription(languageCopy.description(term))),
+    h1: frenchGuide?.h1 ?? (pilot ? "KI-Wettanalyse: Wettscheine mit Quoten- und Risiko-Check prüfen" : languageCopy.h1(term)),
+    intro: frenchGuide?.intro ?? pilot?.heroSubheadline ?? languageCopy.intro(term, language),
     keywords: `${language.keywords}, ${term}, ${topic.englishLabel}`,
     primarySports: language.primarySports,
-    modules: languageCopy.modules(term, localizedTopic, language),
-    faqs: pilot?.faqs ?? languageCopy.faqs(term),
+    modules: frenchGuide?.modules ?? languageCopy.modules(term, localizedTopic, language),
+    faqs: frenchGuide?.faqs ?? pilot?.faqs ?? languageCopy.faqs(term),
     links: [
       { label: labels.englishCanonical, href: `/${topic.slug}` },
       { label: labels.languageHub, href: language.path },
-      { label: labels.primaryCta, href: "/login?tab=signup" },
+      { label: labels.primaryCta, href: primaryCtaHref },
       { label: language.labels.secondaryCta, href: "/ai-sports-betting" },
       { label: labels.responsibleGambling, href: "/responsible-gambling" },
+      ...(language.slug === "fr" ? [
+        { label: "Méthode d’analyse", href: "/how-it-works" },
+        { label: "Historique et résultats", href: "/track-record" },
+        { label: "Tarifs et accès", href: "/fr/pricing" },
+      ] : []),
       ...relatedTopics,
     ],
     alternates: [
@@ -1289,7 +1300,8 @@ const buildPage = (language: LanguagePageConfig, topic: TopicTerms): LocalizedSe
       })),
     ],
     labels,
-    longFormSections: pilot?.sections,
+    primaryCtaHref,
+    longFormSections: frenchGuide?.sections ?? pilot?.sections,
   };
 };
 
