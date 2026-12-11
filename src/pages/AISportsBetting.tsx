@@ -116,8 +116,8 @@ const AISportsBetting = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="AI Sports Betting: Free AI Picks & Analysis"
-        description="Explore AI sports betting analysis, free AI picks, probability estimates and matchup context for NFL, NBA, MLB, NHL, UFC and soccer."
+        title="AI Sports Betting Picks Today – 83% Tracked Win Rate"
+        description="Bet AI picks for today's NFL, NBA, MLB, NHL, UFC and soccer games, with model probabilities, matchup context and a public 83% track record. Start free."
         keywords="ai betting, ai bets, ai betting predictions, ai sports betting tool, ai sports betting, ai predictions sports"
         url="/ai-sports-betting"
         type="article"

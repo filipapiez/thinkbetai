@@ -85,8 +85,8 @@ const AIParlayBuilder = () => {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <SEO
-        title="Free AI Parlay Builder & Parlay Generator"
-        description="Use an AI parlay builder guide and public parlay calculator demo to compare leg probabilities, identify correlation and review risk before combining picks."
+        title="AI Parlay Builder – Free AI Parlay Generator Today"
+        description="Build smarter parlays with AI: graded legs, model vs implied probability, correlation checks and expected value for today's games. Try the AI parlay builder free."
         keywords="ai parlay builder, free ai parlay generator, ai parlay picks, same game parlay AI, smart parlay builder, parlay ai predictions, correlated parlay"
         url="/ai-parlay-builder"
         type="article"
