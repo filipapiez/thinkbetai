@@ -524,7 +524,7 @@ const Index = () => {
                 <Link to="/ai-parlay-builder" className="text-primary hover:text-primary/80 font-medium transition-colors">AI Parlay Builder →</Link>
                 <Link to="/ai-bet-analyzer" className="text-primary hover:text-primary/80 font-medium transition-colors">AI Bet Analyzer →</Link>
                 <Link to="/track-record" className="text-primary hover:text-primary/80 font-medium transition-colors">Track Record →</Link>
-                <Link to="/free-ai-predictions" className="text-primary hover:text-primary/80 font-medium transition-colors">Free AI Predictions →</Link>
+                <Link to="/games" className="text-primary hover:text-primary/80 font-medium transition-colors">Free AI Predictions →</Link>
                 <Link to="/best-ai-sports-betting-tools" className="text-primary hover:text-primary/80 font-medium transition-colors">Best AI Tools →</Link>
                 <Link to="/ai-sports-picks" className="text-primary hover:text-primary/80 font-medium transition-colors">AI Sports Picks →</Link>
                 

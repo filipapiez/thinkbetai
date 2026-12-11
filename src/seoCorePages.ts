@@ -62,7 +62,7 @@ export const CORE_SEO_PAGES: CoreSeoPage[] = [
       { label: "US Main Site", href: "/" },
       { label: "AI Sports Picks", href: "/ai-sports-picks" },
       { label: "AI Sports Betting Guide", href: "/ai-sports-betting" },
-      { label: "Free AI Predictions", href: "/free-ai-predictions" },
+      { label: "Free AI Predictions", href: "/games" },
       { label: "Responsible Gambling", href: "/responsible-gambling" },
       ...countryPageList
         .filter((candidate) => candidate.path !== page.path)
@@ -97,7 +97,7 @@ export const CORE_SEO_PAGES: CoreSeoPage[] = [
       { label: "US Main Site", href: "/" },
       { label: "AI Sports Picks", href: "/ai-sports-picks" },
       { label: "AI Sports Betting Guide", href: "/ai-sports-betting" },
-      { label: "Free AI Predictions", href: "/free-ai-predictions" },
+      { label: "Free AI Predictions", href: "/games" },
       { label: "Responsible Gambling", href: "/responsible-gambling" },
       ...countryPageList.map((candidate) => ({
         label: `AI Betting ${candidate.countryName}`,
@@ -150,7 +150,7 @@ export const CORE_SEO_PAGES: CoreSeoPage[] = [
       },
     ],
     links: [
-      { label: "Free AI Predictions", href: "/free-ai-predictions" },
+      { label: "Free AI Predictions", href: "/games" },
       { label: "AI Sports Picks", href: "/ai-sports-picks" },
       { label: "AI Bet Analyzer", href: "/ai-bet-analyzer" },
       { label: "Track Record & Methodology", href: "/track-record" },
@@ -176,7 +176,7 @@ export const CORE_SEO_PAGES: CoreSeoPage[] = [
     ],
     links: [
       { label: "View Today's Games", href: "/ai-sports-picks" },
-      { label: "Free AI Predictions", href: "/free-ai-predictions" },
+      { label: "Free AI Predictions", href: "/games" },
       { label: "AI NFL Picks", href: "/ai-nfl-picks" },
       { label: "AI Sports Betting Guide", href: "/ai-sports-betting" },
     ],
@@ -310,7 +310,7 @@ export const CORE_SEO_PAGES: CoreSeoPage[] = [
     ],
     links: [
       { label: "AI Sports Betting Tools Guide", href: "/best-ai-sports-betting-tools" },
-      { label: "Try Free Predictions", href: "/free-ai-predictions" },
+      { label: "Try Free Predictions", href: "/games" },
       { label: "How It Works", href: "/how-it-works" },
       { label: "Pricing", href: "/pricing" },
     ],
@@ -438,7 +438,7 @@ export const CORE_SEO_PAGES: CoreSeoPage[] = [
       },
     ],
     links: [
-      { label: "Free AI Predictions", href: "/free-ai-predictions" },
+      { label: "Free AI Predictions", href: "/games" },
       { label: "How It Works", href: "/how-it-works" },
       { label: "AI Sports Betting Tools", href: "/best-ai-sports-betting-tools" },
       { label: "Responsible Gambling", href: "/responsible-gambling" },

@@ -28,7 +28,7 @@ const sportLandingLinks = [
 const toolLinks = [
   { label: "AI Sports Picks", href: "/ai-sports-picks" },
   { label: "AI Parlay Builder", href: "/ai-parlay-builder" },
-  { label: "Free AI Predictions", href: "/free-ai-predictions" },
+  { label: "Free AI Predictions", href: "/games" },
   { label: "AI Bet Analyzer", href: "/ai-bet-analyzer" },
   { label: "AI NFL Picks", href: "/ai-nfl-picks" },
   { label: "AI Player Props", href: "/ai-player-props" },

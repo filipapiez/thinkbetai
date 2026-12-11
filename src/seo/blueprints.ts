@@ -162,7 +162,7 @@ export const linkCandidates: LinkCandidate[] = [
   },
   {
     label: "Free AI Predictions",
-    href: "/free-ai-predictions",
+    href: "/games",
     kind: "commercial",
     cluster: "ai-predictions",
     tags: ["ai", "predictions", "free"],

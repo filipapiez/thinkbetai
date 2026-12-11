@@ -642,7 +642,7 @@ const PredictionsWidget = ({ blueprint, section }: SectionRendererProps) => {
             subheading={section.subheading}
           />
           <Button variant="outline" asChild>
-            <Link to="/free-ai-predictions">
+            <Link to="/games">
               <ListChecks className="mr-2 h-4 w-4" />
               View free picks
             </Link>

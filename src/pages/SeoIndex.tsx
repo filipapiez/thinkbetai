@@ -147,7 +147,7 @@ const SeoIndex = ({ variant }: Props) => {
           <span className="text-muted-foreground">·</span>
           <Link to="/ai-parlay-builder" className="text-primary hover:underline">AI Parlay Builder</Link>
           <span className="text-muted-foreground">·</span>
-          <Link to="/free-ai-predictions" className="text-primary hover:underline">Free AI Predictions</Link>
+          <Link to="/games" className="text-primary hover:underline">Free AI Predictions</Link>
         </div>
       </main>
 

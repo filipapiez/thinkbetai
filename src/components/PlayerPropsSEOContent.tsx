@@ -98,7 +98,7 @@ export const PlayerPropsSEOContent = () => {
           <li>→ <Link to="/picks" className="text-primary hover:underline">Today's AI picks</Link></li>
           <li>→ <Link to="/ai-parlay-builder" className="text-primary hover:underline">AI Parlay Builder</Link></li>
           <li>→ <Link to="/track-record" className="text-primary hover:underline">Public track record</Link></li>
-          <li>→ <Link to="/free-ai-predictions" className="text-primary hover:underline">Free AI predictions</Link></li>
+          <li>→ <Link to="/games" className="text-primary hover:underline">Free AI predictions</Link></li>
           <li>→ <Link to="/how-it-works" className="text-primary hover:underline">How the model works</Link></li>
         </ul>
       </div>
