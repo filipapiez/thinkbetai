@@ -1249,7 +1249,7 @@ const buildPage = (language: LanguagePageConfig, topic: TopicTerms): LocalizedSe
 
   const pilot = path === DE_BET_ANALYZER_PATH ? deBetAnalyzerPilot : undefined;
   const frenchGuide = language.slug === "fr" ? frenchGuides[topic.slug] : undefined;
-  const primaryCtaHref = language.slug === "fr" && topic.slug === "free-ai-predictions"
+  const primaryCtaHref = language.slug === "fr" && (topic.slug === "free-ai-predictions" || topic.slug === "soccer-ai-predictions")
     ? "/games" : "/login?tab=signup";
   if (primaryCtaHref === "/games") labels.primaryCta = "Voir les matchs et aperçus gratuits";
 

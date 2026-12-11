@@ -7,3 +7,9 @@ test('French free predictions send visitors to Games', () => {
   assert.equal(page?.primaryCtaHref, '/games');
   assert.equal(page?.links.some(link => link.href === '/games'), true);
 });
+
+test('French football predictions send visitors to Games', () => {
+  const page = getLocalizedMoneyPage('fr', 'soccer-ai-predictions');
+  assert.equal(page?.primaryCtaHref, '/games');
+  assert.equal(page?.links.some(link => link.href === '/games'), true);
+});

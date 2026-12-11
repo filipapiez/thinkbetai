@@ -93,9 +93,9 @@ const LocalizedSeoLanding = ({ language, topic }: LocalizedSeoLandingProps) => {
                 {page.intro}
               </p>
               <div className="flex flex-col sm:flex-row gap-3 mt-8">
-                <Button size="lg" asChild>
+                <Button size="lg" className="h-auto min-h-12 whitespace-normal py-3" asChild>
                   <Link to={page.primaryCtaHref}>
-                    {page.labels.primaryCta} <ArrowRight className="ml-2 h-4 w-4" />
+                    <span className="min-w-0 text-center">{page.labels.primaryCta}</span> <ArrowRight className="ml-2 h-4 w-4 shrink-0" />
                   </Link>
                 </Button>
                 <Button size="lg" variant="outline" asChild>
@@ -233,9 +233,9 @@ const LocalizedSeoLanding = ({ language, topic }: LocalizedSeoLandingProps) => {
               <p className="mx-auto mt-3 max-w-2xl text-muted-foreground">
                 {page.labels.offerDescription}
               </p>
-              <Button size="lg" className="mt-6" asChild>
+              <Button size="lg" className="mt-6 h-auto min-h-12 max-w-full whitespace-normal py-3" asChild>
                 <Link to={page.primaryCtaHref}>
-                  {page.labels.primaryCta} <ArrowRight className="ml-2 h-4 w-4" />
+                  <span className="min-w-0 text-center">{page.labels.primaryCta}</span> <ArrowRight className="ml-2 h-4 w-4 shrink-0" />
                 </Link>
               </Button>
             </div>

@@ -15,10 +15,10 @@ export const frenchGuides: Record<string, FrenchGuide> = {
     title: 'Pronostics IA gratuits : matchs et cotes | ThinkBetAI',
     description: 'Consultez les matchs disponibles, découvrez les aperçus gratuits et apprenez à lire un pronostic IA : cotes, probabilités et risques. Aucun gain garanti.',
     h1: 'Pronostics sportifs IA gratuits',
-    intro: 'Vous cherchez un pronostic IA gratuit pour un match de football ou un autre sport ? Commencez par les rencontres disponibles dans ThinkBetAI. Les aperçus gratuits permettent de découvrir les signaux ; les analyses approfondies peuvent nécessiter un compte et un abonnement. Une prédiction reste une estimation, jamais un résultat certain.',
+    intro: 'Quels pronostics IA pouvez-vous consulter maintenant ? Ouvrez les matchs disponibles pour retrouver les rencontres de football et les autres sports proposés par le flux en direct. Des aperçus gratuits sont proposés ; certaines données et analyses nécessitent une connexion, puis un abonnement pour l’accès complet. Aucun résultat n’est garanti.',
     modules: [
-      { heading: 'Voir les rencontres disponibles', body: 'La page Matchs présente les rencontres renvoyées par les sources sportives en direct. Utilisez les filtres pour retrouver un sport et vérifiez la date de début. Si une compétition ou une rencontre ne figure pas dans le flux, aucun pronostic fictif ne vient la remplacer.' },
-      { heading: 'Distinguer aperçu gratuit et analyse complète', body: 'Un aperçu donne un premier contexte sur une rencontre. Certaines informations détaillées nécessitent une connexion ou un plan payant. Consultez les tarifs pour comparer les accès avant de souscrire ; un aperçu ne signifie pas que tous les outils sont gratuits.' },
+      { heading: 'Quels matchs et pronostics voir maintenant ?', body: 'Ouvrez la page Matchs, choisissez votre sport et vérifiez l’horaire de chaque rencontre. La liste dépend des données disponibles en direct : elle ne garantit pas la présence de toutes les compétitions ni d’un pronostic pour chaque match.' },
+      { heading: 'Ce qui est gratuit, ce qui demande un compte', body: 'Les aperçus identifiés comme gratuits permettent de découvrir certaines sélections. Une connexion peut être nécessaire pour afficher leurs données ou leur analyse. Les contenus verrouillés demandent un plan payant : consultez les tarifs avant de souscrire. Les outils et les matchs restent en anglais.' },
       { heading: 'Comprendre le signal avant la cote', body: 'Une cote basse ne suffit pas à faire un bon pronostic. Comparez la probabilité suggérée par le prix avec l’estimation présentée, puis lisez les raisons de l’analyse et ses incertitudes.' },
     ],
     sections: [
@@ -36,6 +36,7 @@ export const frenchGuides: Record<string, FrenchGuide> = {
       ], bullets: ['Vérifiez le marché, la ligne et la date de la rencontre.', 'Lisez les raisons du signal et les données manquantes.', 'Recomparez la cote si le prix a changé.', 'Fixez vos limites et acceptez de ne pas parier.'] },
     ],
     faqs: [
+      { question: 'Où trouver les pronostics IA pour aujourd’hui ou demain ?', answer: 'Ouvrez la page Matchs et vérifiez la date et l’horaire des rencontres proposées. Les matchs de demain ne sont visibles que s’ils sont disponibles dans le flux et dans la période affichée ; aucune sélection n’est inventée pour compléter la liste.' },
       { question: 'Où consulter les pronostics IA gratuits ?', answer: 'Ouvrez la page Matchs pour voir les rencontres disponibles et les aperçus gratuits. Les analyses détaillées peuvent nécessiter une connexion ou un abonnement.' },
       { question: 'Pourquoi ne vois-je pas tous les matchs de football ?', answer: 'La liste dépend des rencontres renvoyées par les sources en direct et des filtres actifs. ThinkBetAI n’ajoute pas de faux matchs pour remplir une liste.' },
       { question: 'Un pronostic gratuit garantit-il un gain ?', answer: 'Non. Une estimation peut être erronée, même avec un score de confiance élevé. ThinkBetAI ne garantit aucun résultat et ne place pas de paris.' },
@@ -67,11 +68,11 @@ export const frenchGuides: Record<string, FrenchGuide> = {
     title: 'Pronostics football IA : marchés et risques | ThinkBetAI',
     description: 'Analysez un pronostic football IA : victoire, total de buts, forme, absences et cotes. Consultez les matchs disponibles, sans promesse de résultat.',
     h1: 'Pronostics football avec IA',
-    intro: 'Un pronostic de football utile explique le marché étudié, les raisons de l’estimation et ce qui pourrait la rendre moins fiable. Consultez les rencontres disponibles puis distinguez le résultat du match, les handicaps et les totaux de buts.',
+    intro: 'Vous cherchez les pronostics IA des matchs de football disponibles maintenant ? Ouvrez la page Matchs et sélectionnez le filtre football, puis vérifiez la date, le marché et la cote de la rencontre. Des aperçus gratuits sont proposés ; certaines analyses nécessitent une connexion ou un abonnement. Les matchs et outils restent en anglais.',
     modules: [
-      { heading: 'Victoire, nul ou défaite', body: 'Le marché à trois issues distingue la victoire à domicile, le nul et la victoire à l’extérieur. La probabilité d’un favori ne peut pas être comparée directement à celle d’un marché à deux issues sans tenir compte de cette différence.' },
-      { heading: 'Total de buts et handicap', body: 'Une sélection sur le total concerne le nombre de buts, pas seulement le vainqueur. Un handicap dépend d’une ligne précise. Vérifiez cette ligne avant d’interpréter le signal ou de comparer deux cotes.' },
-      { heading: 'Rencontres et données disponibles', body: 'La présence d’une ligue ou d’un match dépend du flux en direct. Ne présumez pas qu’une compétition entière est couverte ni qu’une composition est confirmée lorsqu’elle n’est pas affichée.' },
+      { heading: 'Retrouver les matchs de football', body: 'Sur la page Matchs, sélectionnez le filtre football et consultez les rencontres disponibles. Vérifiez le coup d’envoi avant de lire une sélection : la couverture dépend du flux en direct, pas d’une liste garantie de championnats.' },
+      { heading: 'Identifier les aperçus gratuits', body: 'Repérez les aperçus gratuits proposés dans la liste. Certaines données demandent une connexion, et les analyses verrouillées nécessitent un abonnement. Un aperçu gratuit ne donne pas accès à tous les pronostics de football.' },
+      { heading: 'Lire le bon marché avant de retenir un pronostic', body: 'Victoire, nul ou défaite, total de buts et handicap sont des marchés différents. Vérifiez la sélection, la ligne et la cote ; une estimation sur le vainqueur ne valide pas automatiquement un total de buts. Aucun pronostic ne garantit un gain.' },
     ],
     sections: [
       { heading: 'Interpréter la forme récente sans surévaluer une série', body: ['Les derniers résultats sont faciles à lire, mais leur contexte compte. Trois victoires contre des adversaires faibles ne disent pas la même chose que trois rencontres difficiles. Le domicile, le repos et le calendrier peuvent aussi peser sur la lecture. Une série courte ne doit pas être traitée comme une loi statistique.', 'Les statistiques offensives ne suffisent pas non plus à valider un total de buts. Le style de l’adversaire, les joueurs disponibles et l’état du match peuvent modifier le rythme. Une explication sérieuse distingue les observations des hypothèses et signale les informations absentes.'] },
@@ -80,6 +81,8 @@ export const frenchGuides: Record<string, FrenchGuide> = {
     ],
     faqs: [
       { question: 'Où voir les matchs de football disponibles ?', answer: 'Ouvrez la page Matchs et sélectionnez le filtre football. La liste dépend des sources en direct et des rencontres disponibles.' },
+      { question: 'Les pronostics football IA sont-ils tous gratuits ?', answer: 'Non. Des aperçus gratuits sont proposés, mais certaines données nécessitent une connexion et les analyses verrouillées demandent un plan payant. Consultez les tarifs pour comparer les accès.' },
+      { question: 'Où trouver les matchs de football d’aujourd’hui ou de demain ?', answer: 'Consultez les dates et horaires sur la page Matchs. La présence des rencontres dépend du flux et de la période affichée ; si un match de demain n’apparaît pas, aucun pronostic fictif ne le remplace.' },
       { question: 'Un pronostic de victoire suffit-il pour un total de buts ?', answer: 'Non. Le vainqueur et le total de buts sont des marchés différents, qui nécessitent des raisonnements distincts.' },
       { question: 'Peut-on perdre avec un favori ?', answer: 'Oui. Une probabilité élevée n’est pas une certitude et une cote faible n’élimine pas le risque.' },
     ],
