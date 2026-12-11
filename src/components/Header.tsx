@@ -110,8 +110,8 @@ export const Header = () => {
           </NavLink>
           <NavLink to="/pricing" className={navLinkClass}>Pricing</NavLink>
 
-          {/* Resources Dropdown */}
-          <div
+          {/* Resources Dropdown (hidden) */}
+          {false && (          <div
             className="relative"
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
@@ -164,6 +164,7 @@ export const Header = () => {
               </div>
             </div>
           </div>
+          )}
         </nav>
 
         {/* Desktop Actions */}
@@ -215,8 +216,8 @@ export const Header = () => {
               </NavLink>
             ))}
 
-            {/* Mobile Resources Accordion */}
-            <button
+            {/* Mobile Resources Accordion (hidden) */}
+            {false && (<>            <button
               className={cn(
                 "flex items-center justify-between px-3 py-2 rounded-lg transition-colors w-full text-left",
                 isResourceActive ? "text-primary bg-primary/10" : "hover:bg-secondary"
@@ -254,6 +255,7 @@ export const Header = () => {
                 ))}
               </div>
             )}
+            </>)}
 
             <NavLink to="/account" className={({ isActive }) => mobileLinkClass(isActive)} onClick={() => setMobileMenuOpen(false)}>
               <User className="h-4 w-4" /> Account
