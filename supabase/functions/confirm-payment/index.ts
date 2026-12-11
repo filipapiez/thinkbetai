@@ -157,6 +157,11 @@ serve(async (req) => {
       throw new Error(`Payment not successful. Status: ${paymentIntent.status}`);
     }
 
+    // Only freshly completed payments can grant access (blocks replay of old payments)
+    if (Date.now() / 1000 - paymentIntent.created > 60 * 60) {
+      throw new Error("Payment is too old to confirm");
+    }
+
     // Verify the payment belongs to this user
     if (paymentIntent.metadata.supabase_user_id !== user.id) {
       throw new Error("Payment does not belong to this user");
@@ -209,10 +214,10 @@ serve(async (req) => {
     const errorMessage = error instanceof Error ? error.message : String(error);
     logStep("ERROR", { message: errorMessage });
     return new Response(
-      JSON.stringify({ error: errorMessage }),
+      JSON.stringify({ error: "Could not confirm payment" }),
       {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
-        status: 500,
+        status: 400,
       }
     );
   }

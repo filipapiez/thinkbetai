@@ -52,14 +52,27 @@ Deno.serve(async (req) => {
 
   try {
     const payload = await req.json().catch(() => ({}));
-    const opp = payload?.record as Opp | undefined;
-    if (!opp?.id) return json({ error: "no record" }, 400);
+    const recordId = payload?.record?.id;
+    if (typeof recordId !== "string" || !/^[0-9a-f-]{36}$/i.test(recordId)) {
+      return json({ error: "no record" }, 400);
+    }
 
     const supabase = createClient(
       Deno.env.get("SUPABASE_URL")!,
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
       { auth: { persistSession: false } },
     );
+
+    // Never trust the caller's payload: load the real, freshly detected row.
+    const { data: opp } = await supabase
+      .from("opportunities")
+      .select("*")
+      .eq("id", recordId)
+      .maybeSingle() as { data: Opp & { detected_at: string } | null };
+    if (!opp) return json({ matched: 0 });
+    if (Date.now() - new Date(opp.detected_at).getTime() > 10 * 60 * 1000) {
+      return json({ matched: 0, stale: true });
+    }
 
     const { data: rules } = await supabase
       .from("alert_rules")

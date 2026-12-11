@@ -116,8 +116,10 @@ ThinkBetAI is an AI-powered sports betting analytics platform that helps bettors
     // Build messages array with history
     const messages = [
       { role: 'system', content: systemPrompt },
-      ...history.slice(-6).map((msg: { role: string; content: string }) => ({
-        role: msg.role,
+      ...(Array.isArray(history) ? history : []).slice(-6)
+        .filter((msg: any) => msg && typeof msg.content === 'string')
+        .map((msg: { role: string; content: string }) => ({
+        role: msg.role === 'assistant' ? 'assistant' : 'user',
         content: msg.content.substring(0, 300) // Limit history message length
       })),
       { role: 'user', content: message }

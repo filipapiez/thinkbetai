@@ -1,5 +1,7 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
+
+const esc = (v: unknown) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 import { Resend } from "https://esm.sh/resend@2.0.0";
 
 const corsHeaders = {
@@ -66,13 +68,21 @@ const handler = async (req: Request): Promise<Response> => {
         );
       }
 
-      isValidPromo = true;
-
-      // Increment current_uses for the code
-      await supabase
+      // Atomic claim: only succeeds if no one else incremented in between.
+      const { data: claimed } = await supabase
         .from("access_codes")
         .update({ current_uses: codeData.current_uses + 1 })
-        .eq("id", codeData.id);
+        .eq("id", codeData.id)
+        .eq("current_uses", codeData.current_uses)
+        .select("id");
+      if (!claimed || claimed.length === 0) {
+        return new Response(
+          JSON.stringify({ error: "This promo code is busy or used up. Please try again." }),
+          { status: 409, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
+
+      isValidPromo = true;
     }
 
     // Create the auth user with metadata for first/last name
@@ -142,15 +152,15 @@ const handler = async (req: Request): Promise<Response> => {
         const adminEmailResult = await resend.emails.send({
           from: "ThinkBetAI <onboarding@resend.dev>",
           to: [adminEmail],
-          subject: `🆕 New ThinkBetAI Signup: ${email}`,
+          subject: `🆕 New ThinkBetAI Signup: ${String(email).replace(/[\r\n<>]/g, "")}`,
           html: `
             <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
               <h2 style="color: #10b981;">🎉 New User Signup!</h2>
               <div style="background: #f3f4f6; padding: 20px; border-radius: 8px; margin: 20px 0;">
-                <p style="margin: 8px 0;"><strong>Email:</strong> ${email}</p>
+                <p style="margin: 8px 0;"><strong>Email:</strong> ${esc(email)}</p>
                 <p style="margin: 8px 0;"><strong>Plan:</strong> ${isPro ? "✅ PRO (Free forever – promo)" : "❌ No plan (Free / Locked)"}</p>
-                <p style="margin: 8px 0;"><strong>Promo code used:</strong> ${promoUsed || "None"}</p>
-                <p style="margin: 8px 0;"><strong>Referred by:</strong> ${referred_by || "Direct"}</p>
+                <p style="margin: 8px 0;"><strong>Promo code used:</strong> ${esc(promoUsed || "None")}</p>
+                <p style="margin: 8px 0;"><strong>Referred by:</strong> ${esc(referred_by || "Direct")}</p>
                 <p style="margin: 8px 0;"><strong>Signup date:</strong> ${createdAt}</p>
               </div>
             </div>

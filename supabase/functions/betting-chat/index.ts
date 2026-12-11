@@ -1,5 +1,6 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { hasPaidAccess } from "../_shared/entitlement.ts";
 import { checkSportSeason, dataFreshnessPrompt } from "../_shared/seasonGuard.ts";
 
 const corsHeaders = {
@@ -74,7 +75,7 @@ function validateMessages(messages: unknown): { role: string; content: string }[
     const role = (msg as any).role;
     const content = (msg as any).content;
     
-    if (!['user', 'assistant', 'system'].includes(role)) return null;
+    if (!['user', 'assistant'].includes(role)) return null;
     const maxLen = role === 'user' ? MAX_USER_MESSAGE_LENGTH : MAX_ASSISTANT_MESSAGE_LENGTH;
     if (typeof content !== 'string' || content.length > maxLen) return null;
     
@@ -366,6 +367,13 @@ serve(async (req) => {
     if (!auth) {
       return new Response(JSON.stringify({ error: "Unauthorized" }), {
         status: 401,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    if (!(await hasPaidAccess(auth.userId))) {
+      return new Response(JSON.stringify({ error: "Subscription required" }), {
+        status: 403,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }

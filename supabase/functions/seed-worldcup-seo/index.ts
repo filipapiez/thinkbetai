@@ -3,6 +3,7 @@
 // /leagues/* are retired/noindex surfaces.
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
+import { requireAdminOrCron, unauthorizedResponse } from "../_shared/adminAuth.ts";
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -17,17 +18,8 @@ function imp(o: number) { return o > 0 ? 100 / (o + 100) : -o / (-o + 100); }
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: cors });
 
-  // Auth: allow anon or service_role bearer (matches pg_cron pattern).
-  const hdr = req.headers.get("authorization") || req.headers.get("Authorization") || "";
-  const bearer = hdr.toLowerCase().startsWith("bearer ") ? hdr.slice(7).trim() : "";
-  let ok = false;
-  if (bearer) {
-    try {
-      const payload = JSON.parse(atob(bearer.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
-      if (payload.role === "anon" || payload.role === "service_role") ok = true;
-    } catch {/* */}
-  }
-  if (!ok) return new Response(JSON.stringify({ error: "Unauthorized" }), { status: 401, headers: { ...cors, "Content-Type": "application/json" } });
+  const auth = await requireAdminOrCron(req);
+  if (!auth.ok) return unauthorizedResponse(auth, cors);
 
   const apiKey = Deno.env.get("THE_ODDS_API_KEY");
   if (!apiKey) return new Response(JSON.stringify({ error: "THE_ODDS_API_KEY missing" }), { status: 500, headers: { ...cors, "Content-Type": "application/json" } });

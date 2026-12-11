@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
+import { safeOrigin } from "../_shared/safeOrigin.ts";
 import { getPlanIdFromPriceId } from "../_shared/stripePlans.ts";
 
 const corsHeaders = {
@@ -64,7 +65,7 @@ serve(async (req) => {
       logStep("No existing customer, will create one during checkout");
     }
 
-    const origin = req.headers.get("origin") || "http://localhost:5173";
+    const origin = safeOrigin(req);
 
     // Create checkout session with the provided priceId
     const session = await stripe.checkout.sessions.create({
