@@ -28,7 +28,7 @@ export const Footer = () => {
               <li><Link to="/games" className="hover:text-foreground transition-colors">Search Games</Link></li>
               <li><Link to="/ai-parlay-builder" className="hover:text-foreground transition-colors">AI Parlay Builder</Link></li>
               <li><Link to="/ai-nfl-picks" className="hover:text-foreground transition-colors">AI NFL Picks</Link></li>
-              <li><Link to="/free-ai-predictions" className="hover:text-foreground transition-colors">Free AI Predictions</Link></li>
+              <li><Link to="/games" className="hover:text-foreground transition-colors">Free AI Predictions</Link></li>
               <li><Link to="/pricing" className="hover:text-foreground transition-colors">Pricing</Link></li>
             </ul>
           </div>
@@ -37,7 +37,7 @@ export const Footer = () => {
           <div>
             <h4 className="font-semibold mb-3 text-sm">Explore</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><Link to="/free-ai-predictions" className="hover:text-foreground transition-colors">Free AI Predictions</Link></li>
+              <li><Link to="/games" className="hover:text-foreground transition-colors">Free AI Predictions</Link></li>
               <li><Link to="/ai-sports-picks" className="hover:text-foreground transition-colors">AI Sports Picks</Link></li>
               <li><Link to="/best-ai-sports-betting-tools" className="hover:text-foreground transition-colors">Best AI Sports Betting Tools</Link></li>
               <li><Link to="/best-ai-betting-app" className="hover:text-foreground transition-colors">Best AI Betting App 2026</Link></li>

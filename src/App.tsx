@@ -118,7 +118,6 @@ const Blog = lazy(() => import("./pages/Blog"));
 const BlogPost = lazy(() => import("./pages/BlogPost"));
 const WhatIsAISportsBetting = lazy(() => import("./pages/WhatIsAISportsBetting"));
 const HowItWorks = lazy(() => import("./pages/HowItWorks"));
-const FreeAIPredictions = lazy(() => import("./pages/FreeAIPredictions"));
 const AINFLPicks = lazy(() => import("./pages/AINFLPicks"));
 const AISportsBetting = lazy(() => import("./pages/AISportsBetting"));
 const BestAISportsBettingTools = lazy(() => import("./pages/BestAISportsBettingTools"));
@@ -222,7 +221,7 @@ const App = () => (
                     element={<SeoBlueprintPage slug={path.replace(/^\/+/, "")} />}
                   />
                 ))}
-                <Route path="/free-ai-predictions" element={<FreeAIPredictions />} />
+                <Route path="/free-ai-predictions" element={<Navigate to="/games" replace />} />
                 <Route path="/ai-nfl-picks" element={<AINFLPicks />} />
                 <Route path="/ai-sports-betting" element={<AISportsBetting />} />
                 <Route path="/uk" element={<CountryLanding country="uk" />} />
