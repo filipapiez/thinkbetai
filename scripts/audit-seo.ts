@@ -5,6 +5,7 @@ import { SEO_ALIAS_REDIRECTS } from "../src/seoAliases";
 import {
   getRelatedLinks,
   retiredLocalizedBlueprints,
+  retiredSocialBlueprints,
   seoBlueprints,
   type SeoBlueprint,
 } from "../src/seo/blueprints";
@@ -137,6 +138,33 @@ for (const blueprint of retiredLocalizedBlueprints) {
   }
   if (!new RegExp(`^${blueprint.canonical.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s+\\S+\\s+301$`, "m").test(redirectRules)) {
     issues.push(`retired multilingual blueprint missing 301: ${blueprint.canonical}`);
+  }
+}
+
+for (const blueprint of retiredSocialBlueprints) {
+  if (sitemapUrls.has(`${BASE}${blueprint.canonical}`)) {
+    issues.push(`retired social blueprint remains in sitemap: ${blueprint.canonical}`);
+  }
+  if (!new RegExp(`^${blueprint.canonical.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s+\\S+\\s+301$`, "m").test(redirectRules)) {
+    issues.push(`retired social blueprint missing 301: ${blueprint.canonical}`);
+  }
+}
+
+const vercelConfig = existsSync(resolve("vercel.json"))
+  ? (JSON.parse(readFileSync(resolve("vercel.json"), "utf8")) as {
+      redirects?: Array<{ source: string }>;
+      rewrites?: Array<{ source: string; destination: string }>;
+    })
+  : undefined;
+if (vercelConfig) {
+  if (vercelConfig.rewrites?.some((rule) => rule.source === "/(.*)" || rule.source === "/:path*")) {
+    issues.push("soft-404 catch-all rewrite present in vercel.json");
+  }
+  const vercelRedirectSources = new Set((vercelConfig.redirects ?? []).map((rule) => rule.source));
+  for (const blueprint of [...retiredLocalizedBlueprints, ...retiredSocialBlueprints]) {
+    if (!vercelRedirectSources.has(blueprint.canonical)) {
+      issues.push(`vercel.json missing 301 for retired page: ${blueprint.canonical}`);
+    }
   }
 }
 

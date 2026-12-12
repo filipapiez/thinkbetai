@@ -1,6 +1,7 @@
 import { platformStats } from "../lib/platformStats";
 import { programmaticExpansionBlueprints } from "./programmaticExpansion";
 import { shouldRetireLocalizedBlueprint } from "./localizedBlueprintPolicy";
+import { isSocialBlueprintPath } from "./retiredBlueprintRedirects";
 
 export type SearchIntent = "informational" | "commercial" | "tool" | "sports" | "comparison";
 export type SchemaType = "WebPage" | "SoftwareApplication" | "FAQPage" | "BreadcrumbList";
@@ -4097,8 +4098,13 @@ export const retiredLocalizedBlueprints = allSeoBlueprints.filter((blueprint) =>
   shouldRetireLocalizedBlueprint(blueprint.canonical),
 );
 
+export const retiredSocialBlueprints = allSeoBlueprints.filter((blueprint) =>
+  isSocialBlueprintPath(blueprint.canonical),
+);
+
 export const seoBlueprints = allSeoBlueprints.filter(
-  (blueprint) => !shouldRetireLocalizedBlueprint(blueprint.canonical),
+  (blueprint) =>
+    !shouldRetireLocalizedBlueprint(blueprint.canonical) && !isSocialBlueprintPath(blueprint.canonical),
 );
 
 export const getSeoBlueprint = (slug: string) =>
