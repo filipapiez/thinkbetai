@@ -15,3 +15,8 @@
 - [x] Add stronger teal accents and an amber win-streak highlight while preserving the screenshot layout.
 - [x] Restore historical win rate, latest recorded streak, settled picks and wins using the existing stats hook without fallback figures.
 - [x] Check desktop, 390px and 320px layouts and Track Record navigation.
+
+## Homepage controls and footer
+- [x] Compact the footer into balanced groups with expandable guides and languages.
+- [x] Exercise homepage controls and internal footer links on desktop and phones.
+- [x] Fix Open matchup handoff and verify the real report, reload, and direct URL.

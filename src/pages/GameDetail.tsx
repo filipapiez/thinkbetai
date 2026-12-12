@@ -269,7 +269,7 @@ const GameDetail = () => {
   const cachedPopularGame = useMemo(() => {
     if (!gameId) return undefined;
     try {
-      const raw = localStorage.getItem('popular_games_cache_v2') || localStorage.getItem('popular_games_cache');
+      const raw = localStorage.getItem('popular_games_cache_v4') || localStorage.getItem('popular_games_cache_v2') || localStorage.getItem('popular_games_cache');
       if (!raw) return undefined;
       const parsed = JSON.parse(raw);
       const list = parsed?.games;

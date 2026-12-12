@@ -1,143 +1,77 @@
 import { Link } from 'react-router-dom';
-import { TrendingUp, ExternalLink } from 'lucide-react';
+import { TrendingUp, ExternalLink, ChevronDown } from 'lucide-react';
 
-export const Footer = () => {
-  return (
-    <footer className="border-t border-border/40 bg-card/30 backdrop-blur-sm mt-auto">
-      <div className="container py-8 md:py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          {/* Brand */}
-          <div className="md:col-span-2">
-            <Link to="/" className="flex items-center gap-2 mb-4">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-accent">
-                <TrendingUp className="h-4 w-4 text-primary-foreground" />
-              </div>
-              <span className="text-lg font-bold">ThinkBetAI</span>
-            </Link>
-            <p className="text-sm text-muted-foreground max-w-sm">
-              Educational sports analytics platform. Understand odds, injuries, and matchup context.
-            </p>
-          </div>
+const groups = [
+  { title: 'Platform', links: [
+    ['Search Games', '/games'], ['AI Parlays', '/parlays'], ['Player Props', '/player-props'],
+    ['Odds Board', '/odds'], ['Free AI Predictions', '/games'], ['Pricing', '/pricing'],
+  ] },
+  { title: 'Learn & verify', links: [
+    ['How It Works', '/how-it-works'], ['Track Record & Methodology', '/track-record'],
+    ['AI Sports Picks', '/ai-sports-picks'], ['AI Bet Analyzer', '/ai-bet-analyzer'],
+    ['Blog', '/blog'], ['FAQ', '/faq'], ['About', '/about'],
+  ] },
+  { title: 'Support & policies', links: [
+    ['Support', '/support'], ['Contact', '/contact'], ['Privacy Policy', '/privacy'],
+    ['Terms of Service', '/terms'], ['Editorial Policy', '/editorial-policy'],
+    ['Disclaimer', '/disclaimer'], ['Responsible Gambling', '/responsible-gambling'],
+  ] },
+];
 
-          {/* Quick Links */}
-          <div>
-            <h4 className="font-semibold mb-3 text-sm">Platform</h4>
-            <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><Link to="/ai-sports-picks" className="hover:text-foreground transition-colors">AI Sports Picks</Link></li>
-              <li><Link to="/ai-bet-analyzer" className="hover:text-foreground transition-colors">AI Bet Analyzer</Link></li>
-              <li><Link to="/games" className="hover:text-foreground transition-colors">Search Games</Link></li>
-              <li><Link to="/ai-parlay-builder" className="hover:text-foreground transition-colors">AI Parlay Builder</Link></li>
-              <li><Link to="/ai-nfl-picks" className="hover:text-foreground transition-colors">AI NFL Picks</Link></li>
-              <li><Link to="/games" className="hover:text-foreground transition-colors">Free AI Predictions</Link></li>
-              <li><Link to="/pricing" className="hover:text-foreground transition-colors">Pricing</Link></li>
-            </ul>
-          </div>
+const guides = [
+  ['AI Sports Betting', '/ai-sports-betting'], ['AI Parlay Builder', '/ai-parlay-builder'],
+  ['AI NFL Picks', '/ai-nfl-picks'], ['Best AI Sports Betting Tools', '/best-ai-sports-betting-tools'],
+  ['Best AI Betting App', '/best-ai-betting-app'], ['Bet AI', '/bet-ai'], ['Betting AI', '/betting-ai'],
+  ['AI Betting', '/ai-betting'], ['AI Bets', '/ai-bets'], ['AI Picks', '/ai-picks'],
+  ['Expected Value Calculator', '/tools/expected-value-calculator'],
+  ['No-Vig Fair Odds Calculator', '/tools/no-vig-fair-odds-calculator'],
+];
+const languages = [
+  ['UK', '/uk'], ['Canada', '/ca'], ['Australia', '/au'], ['Deutsch', '/de'], ['Français', '/fr'],
+  ['Italiano', '/it'], ['Español', '/es'], ['Português', '/pt-br'], ['हिन्दी', '/hi'],
+  ['Nederlands', '/nl'], ['Polski', '/pl'], ['Svenska', '/sv'], ['Türkçe', '/tr'], ['日本語', '/ja'],
+];
+const linkClass = 'inline-block py-1 text-sm text-muted-foreground transition-colors hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-4';
 
-          {/* Explore */}
-          <div>
-            <h4 className="font-semibold mb-3 text-sm">Explore</h4>
-            <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><Link to="/games" className="hover:text-foreground transition-colors">Free AI Predictions</Link></li>
-              <li><Link to="/ai-sports-picks" className="hover:text-foreground transition-colors">AI Sports Picks</Link></li>
-              <li><Link to="/best-ai-sports-betting-tools" className="hover:text-foreground transition-colors">Best AI Sports Betting Tools</Link></li>
-              <li><Link to="/best-ai-betting-app" className="hover:text-foreground transition-colors">Best AI Betting App 2026</Link></li>
-              <li><Link to="/bet-ai" className="hover:text-foreground transition-colors">Bet AI</Link></li>
-              <li><Link to="/betting-ai" className="hover:text-foreground transition-colors">Betting AI</Link></li>
-              <li><Link to="/ai-betting" className="hover:text-foreground transition-colors">AI Betting</Link></li>
-              <li><Link to="/ai-bets" className="hover:text-foreground transition-colors">AI Bets</Link></li>
-              <li><Link to="/ai-picks" className="hover:text-foreground transition-colors">AI Picks</Link></li>
-              <li><Link to="/uk" className="hover:text-foreground transition-colors">AI Betting UK</Link></li>
-              <li><Link to="/ca" className="hover:text-foreground transition-colors">AI Betting Canada</Link></li>
-              <li><Link to="/au" className="hover:text-foreground transition-colors">AI Betting Australia</Link></li>
-              <li><Link to="/de" className="hover:text-foreground transition-colors">Deutsch</Link></li>
-              <li><Link to="/fr" className="hover:text-foreground transition-colors">Français</Link></li>
-              <li><Link to="/it" className="hover:text-foreground transition-colors">Italiano</Link></li>
-              <li><Link to="/es" className="hover:text-foreground transition-colors">Español</Link></li>
-              <li><Link to="/pt-br" className="hover:text-foreground transition-colors">Português</Link></li>
-              <li><Link to="/hi" className="hover:text-foreground transition-colors">हिन्दी</Link></li>
-              <li><Link to="/nl" className="hover:text-foreground transition-colors">Nederlands</Link></li>
-              <li><Link to="/pl" className="hover:text-foreground transition-colors">Polski</Link></li>
-              <li><Link to="/sv" className="hover:text-foreground transition-colors">Svenska</Link></li>
-              <li><Link to="/tr" className="hover:text-foreground transition-colors">Türkçe</Link></li>
-              <li><Link to="/ja" className="hover:text-foreground transition-colors">日本語</Link></li>
-              <li><Link to="/blog" className="hover:text-foreground transition-colors">Blog</Link></li>
-              <li><Link to="/faq" className="hover:text-foreground transition-colors">FAQ</Link></li>
-            </ul>
-          </div>
-
-          {/* Resources */}
-          <div>
-            <h4 className="font-semibold mb-3 text-sm">Resources</h4>
-            <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><Link to="/docs" className="hover:text-foreground transition-colors">Documentation</Link></li>
-              <li><Link to="/track-record" className="hover:text-foreground transition-colors">Track Record & Methodology</Link></li>
-              <li><Link to="/tools/expected-value-calculator" className="hover:text-foreground transition-colors">Expected Value Calculator</Link></li>
-              <li><Link to="/tools/no-vig-fair-odds-calculator" className="hover:text-foreground transition-colors">No-Vig Fair Odds Calculator</Link></li>
-              <li><Link to="/editorial-policy" className="hover:text-foreground transition-colors">Editorial Policy</Link></li>
-              <li><Link to="/responsible-gambling" className="hover:text-foreground transition-colors">Responsible Gambling</Link></li>
-              <li><Link to="/about" className="hover:text-foreground transition-colors">About</Link></li>
-              <li>
-                <a
-                  href="https://www.ncpgambling.org/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-foreground transition-colors flex items-center gap-1"
-                >
-                  Gambling Help <ExternalLink className="h-3 w-3" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://www.gamblersanonymous.org/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-foreground transition-colors flex items-center gap-1"
-                >
-                  GA Resources <ExternalLink className="h-3 w-3" />
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Contact */}
-          <div>
-            <h4 className="font-semibold mb-3 text-sm">Contact</h4>
-            <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><Link to="/support" className="hover:text-foreground transition-colors">Support</Link></li>
-              <li>
-                <a 
-                  href="mailto:support@thinkbetai.com"
-                  className="hover:text-foreground transition-colors"
-                >
-                  support@thinkbetai.com
-                </a>
-              </li>
-              <li><Link to="/contact" className="hover:text-foreground transition-colors">Contact</Link></li>
-              <li><Link to="/privacy" className="hover:text-foreground transition-colors">Privacy Policy</Link></li>
-              <li><Link to="/terms" className="hover:text-foreground transition-colors">Terms of Service</Link></li>
-              <li><Link to="/disclaimer" className="hover:text-foreground transition-colors">Disclaimer</Link></li>
-            </ul>
-          </div>
+export const Footer = () => (
+  <footer className="mt-auto border-t border-primary/20 bg-card/50">
+    <div className="container py-10 md:py-12">
+      <div className="grid grid-cols-2 items-start gap-x-6 gap-y-9 lg:grid-cols-[1.3fr_1fr_1fr_1fr] lg:gap-10">
+        <div className="col-span-2 min-w-0 lg:col-span-1">
+          <Link to="/" aria-label="ThinkBetAI home" className="mb-4 inline-flex items-center gap-2 focus-visible:outline focus-visible:outline-primary">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary"><TrendingUp className="h-4 w-4 text-primary-foreground" /></span>
+            <span className="text-lg font-bold">ThinkBetAI</span>
+          </Link>
+          <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">Educational sports analytics platform. Understand odds, injuries, and matchup context.</p>
+          <a href="mailto:support@thinkbetai.com" className={`${linkClass} mt-4 break-all`}>support@thinkbetai.com</a>
         </div>
-
-        {/* Disclaimer */}
-        <div className="mt-8 pt-6 border-t border-border/40">
-          <div className="bg-warning/10 border border-warning/20 rounded-lg p-4 mb-6">
-            <p className="text-xs text-warning/90 leading-relaxed">
-              If you or someone you know has a gambling problem, please seek help at{' '}
-              <a href="https://www.ncpgambling.org/" target="_blank" rel="noopener noreferrer" className="underline">
-                ncpgambling.org
-              </a>{' '}
-              or call 1-800-522-4700.
-            </p>
-          </div>
-          
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-muted-foreground">
-            <p>© {new Date().getFullYear()} ThinkBetAI. All rights reserved.</p>
-            <p>21+ only where applicable. Know when to stop.</p>
-          </div>
+        {groups.map(group => (
+          <nav key={group.title} aria-label={`Footer ${group.title}`} className="min-w-0">
+            <h2 className="mb-3 !text-sm !font-semibold !tracking-normal !leading-normal text-foreground">{group.title}</h2>
+            <ul className="space-y-1">{group.links.map(([label, to]) => <li key={label}><Link to={to} className={linkClass}>{label}</Link></li>)}</ul>
+          </nav>
+        ))}
+      </div>
+      <div className="mt-9 grid gap-4 border-t border-border/50 pt-6 md:grid-cols-2 md:gap-10">
+        {[{ title: 'More sports guides', links: guides }, { title: 'Languages & regions', links: languages }].map(group => (
+          <details key={group.title} className="group min-w-0">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-2 text-sm font-medium [&::-webkit-details-marker]:hidden focus-visible:outline focus-visible:outline-primary">{group.title}<ChevronDown className="h-4 w-4 shrink-0 text-primary transition-transform group-open:rotate-180" /></summary>
+            <nav aria-label={`Footer ${group.title}`} className="mt-3 grid grid-cols-2 gap-x-5 gap-y-1">{group.links.map(([label, to]) => <Link key={to} to={to} className={linkClass}>{label}</Link>)}</nav>
+          </details>
+        ))}
+      </div>
+      <div className="mt-6 rounded-md border border-warning/20 bg-warning/5 p-4 text-xs leading-relaxed text-muted-foreground">
+        <p>Sports outcomes are uncertain. Analysis is informational and does not guarantee results. If gambling is causing harm, seek help.</p>
+        <div className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
+          <Link to="/responsible-gambling" className="text-warning underline underline-offset-4">Responsible gambling</Link>
+          <a href="https://www.ncpgambling.org/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 underline underline-offset-4">Gambling Help <ExternalLink className="h-3 w-3" /></a>
+          <a href="https://www.gamblersanonymous.org/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 underline underline-offset-4">GA Resources <ExternalLink className="h-3 w-3" /></a>
         </div>
       </div>
-    </footer>
-  );
-};
+      <div className="mt-6 flex flex-col justify-between gap-3 text-xs text-muted-foreground sm:flex-row">
+        <p>© {new Date().getFullYear()} ThinkBetAI. All rights reserved.</p>
+        <p>21+ only where applicable. Know when to stop.</p>
+      </div>
+    </div>
+  </footer>
+);
