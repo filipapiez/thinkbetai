@@ -221,7 +221,7 @@ const languagePageUpgrades: Record<string, CorePageUpgrade> = Object.fromEntries
     {
       eyebrow: page.heroEyebrow,
       primaryKeyword: page.keywords.split(",")[0],
-      heroHeadline: page.slug === "fr" ? page.h1 : `${page.h1} with localized sports intent`,
+      heroHeadline: page.h1,
       heroSubheadline: page.intro,
       primaryCTA: { label: page.labels.primaryCta, href: page.slug === "fr" ? "/games" : "/ai-sports-picks" },
       secondaryCTA: { label: page.labels.secondaryCta, href: page.slug === "fr" ? "/fr/paris-sportifs-ia" : "/ai-sports-betting" },
@@ -252,16 +252,6 @@ const languagePageUpgrades: Record<string, CorePageUpgrade> = Object.fromEntries
       modules: [
         ...page.toolModules,
         {
-          heading: page.labels.templateHeading,
-          body:
-            "This page follows the same editorial structure as the English market pages: localized headline, description, plain-language sections, FAQ answers, internal links and language alternates.",
-          bullets: [
-            "The page gives local readers a clear answer before asking them to sign in.",
-            "The copy is localized for the market instead of being a direct English duplicate.",
-            "The page links back into ThinkBetAI's core product and trust pages.",
-          ],
-        },
-        {
           heading: "Responsible AI sports analysis",
           body:
             "ThinkBetAI provides informational analysis only. It is not a sportsbook, does not place wagers and does not guarantee outcomes. Users should verify local laws and treat model output as research.",
@@ -269,7 +259,7 @@ const languagePageUpgrades: Record<string, CorePageUpgrade> = Object.fromEntries
       ],
       faqs: [...page.faqs, ...commonFaqs],
       relatedGuides: [
-        ...localizedMoneyPageList.filter(candidate => page.slug === "fr" && candidate.languageSlug === "fr")
+        ...localizedMoneyPageList.filter((candidate) => candidate.languageSlug === page.slug)
           .map(candidate => ({ label: candidate.h1, href: candidate.path })),
         { label: "US Main Site", href: "/" },
         ...countryPageList.map((candidate) => ({
@@ -391,9 +381,9 @@ const corePageUpgrades: Record<string, CorePageUpgrade> = {
     softwareSchema: true,
     modules: [
       {
-        heading: "Start with useful analysis before login",
+        heading: "Free analysis before you sign up",
         body:
-          "ThinkBetAI is built to give search visitors real value before asking them to create an account. Public pages explain how the models work, show related tools and point users toward current game analysis so the first click is informative instead of gated.",
+          "You can read how the models work, browse today's games and try the core tools without an account. Sign up only when you want saved analysis and the full reports.",
         bullets: [
           "Review game-level probability context before deciding what to do next.",
           "Use evergreen guides to understand odds, value, props, parlays and risk.",
@@ -401,9 +391,9 @@ const corePageUpgrades: Record<string, CorePageUpgrade> = {
         ],
       },
       {
-        heading: "A hub for the full AI betting topic cluster",
+        heading: "Pick the tool that fits your question",
         body:
-          "The homepage connects the core product pages, sport-specific prediction pages, market pages and educational guides. That structure helps users move naturally from broad research into specific tools like AI picks, bet analysis, player props or parlay generation.",
+          "Looking for today's best spots? Start with AI picks. Holding a bet slip? Run it through the bet analyzer. Building a multi-leg ticket? Use the parlay generator. Each tool shows the model probability next to the sportsbook price and flags the risk.",
       },
     ],
     faqs: commonFaqs,
@@ -439,9 +429,9 @@ const corePageUpgrades: Record<string, CorePageUpgrade> = {
           "The system organizes inputs such as odds, injuries, line movement, historical results, recent performance, player props and sport-specific metrics. The output is a plain-language explanation that helps users understand why a side, total, prop or parlay leg may be worth reviewing.",
       },
       {
-        heading: "Why this page links into the full topic cluster",
+        heading: "Where to go next",
         body:
-          "AI sports betting is a broad topic. A single page cannot answer every follow-up question, so this guide links into dedicated pages for free predictions, AI sports picks, parlay builders, bet analyzers, sport pages and market-specific picks.",
+          "For today's picks, open free predictions or AI sports picks. To check a slip you already have, use the bet analyzer. For multi-leg tickets, use the parlay builder. Sport pages cover NFL, NBA, MLB, NHL, soccer and tennis in more depth.",
       },
     ],
     faqs: [
@@ -1398,25 +1388,6 @@ function renderBody(page: CoreSeoPage) {
   const sectionModules: CoreModule[] = [
     ...page.sections.map((section) => ({ heading: section.heading, body: section.body })),
     ...upgrade.modules,
-    {
-      heading: "Question this page answers",
-      body: `This page is built around the question behind ${upgrade.primaryKeyword}. It should answer the core question directly, show what ThinkBetAI can do next, and link users into more specific pages when they need more context. That keeps broad pages useful while the newer sport, tool and market pages handle narrower follow-up decisions.`,
-      bullets: [
-        "Broad visitors get a complete answer without being forced into login first.",
-        "Commercial visitors can compare tools, pricing and product workflows.",
-        "Readers can move into related tools, proof pages and responsible-use guidance.",
-      ],
-    },
-    {
-      heading: "How to use this page",
-      body:
-        "Start with the explanation, review the related tools, then move into the sport or market page that matches your actual betting question. ThinkBetAI pages are designed as a connected guide system so users can go from broad education to specific betting workflows without hitting a login wall immediately.",
-      bullets: [
-        "Use free public pages for research and context.",
-        "Open prediction, analyzer or parlay tools when you need a specific workflow.",
-        "Keep the responsible gambling guidance in mind before acting on any analysis.",
-      ],
-    },
   ];
 
   const sections = sectionModules
@@ -1453,7 +1424,10 @@ function renderBody(page: CoreSeoPage) {
 
   const relatedTools = uniqueLinks(upgrade.relatedTools, defaultRelatedTools).slice(0, 10);
   const relatedSports = uniqueLinks(upgrade.relatedSports, defaultRelatedSports).slice(0, 10);
-  const relatedGuides = uniqueLinks(upgrade.relatedGuides, page.links, defaultRelatedGuides).slice(0, 10);
+  // Language hubs list every guide in their language so none is orphaned;
+  // other pages keep a short list.
+  const isLanguageHub = languagePageList.some((candidate) => candidate.path === page.path);
+  const relatedGuides = uniqueLinks(upgrade.relatedGuides, page.links, defaultRelatedGuides).slice(0, isLanguageHub ? undefined : 10);
 
   return `<div id="root"><div id="seo-prerender">
   <style>
@@ -1510,7 +1484,7 @@ function renderBody(page: CoreSeoPage) {
     </section>
     <section>
       <h2>Next step</h2>
-      <p>Use this page as the starting point, then choose the tool or sport page that matches what you are researching today. The best conversion path is gradual: read the page, see useful public analysis, then log in only when deeper analysis is worth it.</p>
+      <p>Start with today's games, or check a bet you already have. Free picks need no account.</p>
       <div class="seo-cta-row">
         <a class="seo-button" href="${escapeHtml(upgrade.primaryCTA.href)}">${escapeHtml(upgrade.primaryCTA.label)}</a>
         <a class="seo-button seo-button-secondary" href="${escapeHtml(upgrade.secondaryCTA.href)}">${escapeHtml(upgrade.secondaryCTA.label)}</a>

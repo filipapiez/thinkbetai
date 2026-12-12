@@ -20,6 +20,10 @@ interface LanguageLandingProps {
 
 const LanguageLanding = ({ language }: LanguageLandingProps) => {
   const config = getLanguagePageConfig(language);
+  // Every localized guide is linked from its language hub, so none is an orphan.
+  const languageGuides = localizedMoneyPageList.filter(
+    (page) => page.languageSlug === language && !(language === 'fr' && frenchGuides[page.topicSlug]),
+  );
 
   const faqSchema = {
     '@context': 'https://schema.org',
@@ -151,7 +155,7 @@ const LanguageLanding = ({ language }: LanguageLandingProps) => {
             <div className="max-w-2xl mb-10">
               <Badge variant="outline" className="mb-4 border-primary/30 text-primary">
                 <CheckCircle2 className="mr-2 h-3.5 w-3.5" />
-                {language === 'fr' ? 'Lire une analyse' : 'Golden Template'}
+                {language === 'fr' ? 'Lire une analyse' : config.languageName}
               </Badge>
               <h2 className="text-3xl font-bold tracking-tight mb-3">
                 {config.labels.templateHeading}
@@ -185,6 +189,21 @@ const LanguageLanding = ({ language }: LanguageLandingProps) => {
                   </Link>
                 ))}
                 <Link to="/track-record" className="border-b border-border py-4 text-lg font-semibold text-primary">Historique et méthodologie des résultats</Link>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {languageGuides.length > 0 && (
+          <section className="py-14 md:py-20 border-b border-border/40">
+            <div className="container">
+              <h2 className="text-3xl font-bold mb-6">{languageGuides[0].labels.relatedHeading}</h2>
+              <div className="grid gap-4 sm:grid-cols-2">
+                {languageGuides.map((page) => (
+                  <Link key={page.path} to={page.path} className="border-b border-border py-4 text-lg font-semibold text-primary">
+                    {page.h1} <ArrowRight className="inline ml-2 h-4 w-4" />
+                  </Link>
+                ))}
               </div>
             </div>
           </section>

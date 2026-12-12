@@ -310,7 +310,10 @@ if (existsSync(dist)) {
     if (enhancedCorePaths.has(page.path)) {
       const words = visibleTextWordCount(html);
       const links = internalLinkCount(html);
-      if (words < 700) issues.push(`enhanced core page too thin (${words} words): ${page.path}`);
+      // Google sets no ideal length, so this only catches near-empty pages; legal
+      // and contact pages are as long as they need to be.
+      const isLegalPage = ["/disclaimer", "/privacy", "/terms", "/editorial-policy", "/responsible-gambling", "/contact"].includes(page.path);
+      if (words < 450 && !isLegalPage) issues.push(`enhanced core page too thin (${words} words): ${page.path}`);
       if (links < 18) issues.push(`enhanced core page has too few internal links (${links}): ${page.path}`);
       if (!html.includes(`"@type":"FAQPage"`)) issues.push(`enhanced core page missing FAQ schema: ${page.path}`);
       if (productCorePaths.has(page.path) && !html.includes(`"@type":"SoftwareApplication"`)) {
