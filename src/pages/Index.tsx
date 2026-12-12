@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BarChart3, CheckCircle2, CirclePlay, FileText, Globe2, Layers, Shield, Target, Trophy } from 'lucide-react';
+import { ArrowRight, BarChart3, CheckCircle2, CirclePlay, FileText, Flame, Globe2, Layers, Shield, Target, Trophy } from 'lucide-react';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { SEO } from '@/components/SEO';
 import { Button } from '@/components/ui/button';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { usePopularGames } from '@/hooks/usePopularGames';
+import { useWinRate } from '@/hooks/useWinRate';
+import QueryBoundary from '@/contexts/QueryBoundary';
 import { englishMarketAlternates } from '@/countryPages';
 import './homepage.css';
 
@@ -39,6 +41,30 @@ const faqs = [
   ['Can I cancel my subscription?', 'Yes. You can deactivate your plan from your account to stop renewal and keep access until the end of your current billing period.'],
 ];
 
+const HomepageStats = () => {
+  const { winRate, totalBets, wins, currentStreak, isLoading } = useWinRate({ useFallback: false });
+  const hasRecord = winRate !== '—' && totalBets > 0;
+  const value = (stat: string) => isLoading ? '…' : hasRecord ? stat : '—';
+  return (
+    <section className="home-shell home-performance" aria-label="Historical performance">
+      <div className="home-stat-grid">
+        {[
+          { icon: Target, label: 'Historical win rate', stat: `${winRate}%`, className: 'home-stat-teal' },
+          { icon: Flame, label: 'Latest recorded win streak', stat: `${currentStreak} wins`, className: 'home-stat-streak' },
+          { icon: BarChart3, label: 'Settled picks', stat: totalBets.toLocaleString(), className: 'home-stat-teal' },
+          { icon: Trophy, label: 'Recorded wins', stat: wins.toLocaleString(), className: 'home-stat-teal' },
+        ].map(({ icon: Icon, label, stat, className }) => (
+          <Link to="/track-record" key={label} className={`home-stat ${className}`}>
+            <span className="home-stat-label"><Icon className="h-4 w-4 shrink-0" />{label}</span>
+            <span className="home-stat-value">{value(stat)}</span>
+          </Link>
+        ))}
+      </div>
+      <div className="home-stat-caption"><p>Historical archive—not live results or a guarantee of future performance.</p><Link to="/track-record">Review the record <ArrowRight className="h-3 w-3" /></Link></div>
+    </section>
+  );
+};
+
 const Index = () => {
   const { games, isLoading, error, source } = usePopularGames();
   const [league, setLeague] = useState('All');
@@ -63,7 +89,7 @@ const Index = () => {
         <section className="home-shell home-hero">
           <div className="home-intro">
             <p className="home-eyebrow"><span className="h-px w-5 bg-primary" />Sports, seen differently</p>
-            <h1>A clearer read<br />on every game.</h1>
+            <h1>A clearer read<br /><span className="text-primary">on every game.</span></h1>
             <p className="home-description">Compare the market. Understand the model.<br className="hidden sm:block" /> See the context behind your next pick.</p>
             <div className="flex flex-wrap items-center gap-5 mt-8">
               <Button size="lg" asChild className="home-button"><Link to="/games">Explore the platform <ArrowRight /></Link></Button>
@@ -90,7 +116,9 @@ const Index = () => {
           </div>
         </section>
 
-        <div className="border-y border-border"><div className="home-shell home-sport-strip"><p className="text-[10px] uppercase tracking-widest text-muted-foreground">One platform.<br />Your sport.</p>{['NFL', 'NBA', 'MLB', 'NHL', 'Soccer', 'UFC'].map(name => <Link to="/games" key={name} className="text-sm sm:text-lg font-medium text-foreground/75 hover:text-primary">{name}</Link>)}<Link to="/games" className="text-xs text-muted-foreground hover:text-primary">& more</Link></div></div>
+        <QueryBoundary><HomepageStats /></QueryBoundary>
+
+        <div className="border-y border-border home-sports-band"><div className="home-shell home-sport-strip"><p className="text-[10px] uppercase tracking-widest text-muted-foreground">One platform.<br />Your sport.</p>{['NFL', 'NBA', 'MLB', 'NHL', 'Soccer', 'UFC'].map(name => <Link to="/games" key={name} className="text-sm sm:text-lg font-medium text-foreground/75 hover:text-primary">{name}</Link>)}<Link to="/games" className="text-xs text-muted-foreground hover:text-primary">& more</Link></div></div>
 
         <section className="home-paper home-section" id="platform">
           <div className="home-shell">

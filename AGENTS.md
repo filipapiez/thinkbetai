@@ -3,3 +3,4 @@
 - Trigger-called functions (send-alerts, notify-new-signup) reload the row from the database instead of trusting the request body. Why: they are reachable with the public key.
 - Keep French guide copy in the shared localized page data and use its CTA destination in React and prerender snapshots. Why: search-readable content and visitor navigation must agree.
 - Keep the screenshot-based homepage layout and paper-section token overrides scoped to Index.tsx and homepage.css; reuse the existing public game feed without synthetic match estimates. Why: match the reference without changing other pages or inventing data.
+- Keep homepage historical stats inside the existing QueryBoundary and disable useWinRate fallback figures. Why: load recorded figures safely without presenting static defaults as current results.

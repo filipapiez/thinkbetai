@@ -10,3 +10,8 @@
 ## Homepage screenshot adaptation
 - [x] Recreate the supplied section layouts using existing navy and teal colors, without fabricated match data.
 - [x] Verify mobile and desktop layout, match navigation, toolkit switching and FAQ controls.
+
+## Homepage color and stats refresh
+- [x] Add stronger teal accents and an amber win-streak highlight while preserving the screenshot layout.
+- [x] Restore historical win rate, latest recorded streak, settled picks and wins using the existing stats hook without fallback figures.
+- [x] Check desktop, 390px and 320px layouts and Track Record navigation.
