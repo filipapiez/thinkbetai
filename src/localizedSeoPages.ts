@@ -192,7 +192,7 @@ const localizedUiLabels: Record<LanguageSlug, LocalizedSeoLabelSource> = {
     relatedBadge: "संबंधित पेज",
     relatedHeading: "इस market पर आगे research करें",
     relatedText:
-      "ये links पेज को English topic cluster, हिंदी hub, जरूरी tools और responsible-use pages से जोड़ते हैं.",
+      "यहाँ से दूसरे AI टूल, हिंदी गाइड और जिम्मेदार सट्टेबाजी की जानकारी खोलें.",
     softwareDescription: (term) =>
       `${term} के लिए AI-assisted probabilities, odds context और risk notes.`,
     offerDescription: "Free public previews और optional paid plans उपलब्ध हैं.",
