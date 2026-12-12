@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BarChart3, CheckCircle2, CirclePlay, FileText, Flame, Globe2, Layers, Shield, Target, Trophy } from 'lucide-react';
+import { ArrowRight, BarChart3, CheckCircle2, FileText, Flame, Globe2, Layers, Shield, Target, Trophy } from 'lucide-react';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { SEO } from '@/components/SEO';
@@ -102,8 +102,8 @@ const Index = () => {
             <h1>Smarter Picks.<br /><span className="text-primary">Bigger Wins.</span></h1>
             <p className="home-description">Compare the market. Understand the model.<br className="hidden sm:block" /> See the context behind your next pick.</p>
             <div className="flex flex-wrap items-center gap-5 mt-8">
-              <Button size="lg" asChild className="home-button"><Link to="/games">Explore the platform <ArrowRight /></Link></Button>
-              <Link to="/how-it-works" className="inline-flex items-center gap-2 text-sm hover:text-primary"><CirclePlay className="h-4 w-4 text-muted-foreground" /> How it works</Link>
+              <Button size="lg" asChild className="home-button"><Link to="/free-ai-predictions">Get free picks <ArrowRight /></Link></Button>
+              <Button size="lg" variant="outline" asChild><Link to="/games">View Today's Games <ArrowRight className="h-4 w-4" /></Link></Button>
             </div>
             <p className="mt-5 text-xs text-muted-foreground">Plans from <Link to="/pricing" className="text-foreground hover:text-primary">$4.99/month</Link><span className="mx-2">·</span>Cancel anytime</p>
             <div className="home-intro-note"><Target className="h-5 w-5 shrink-0 text-primary" /><div><p className="text-sm">More context. A more informed call.</p><p className="mt-1 text-xs text-muted-foreground">Probability, market price, and risk in one place.</p></div></div>

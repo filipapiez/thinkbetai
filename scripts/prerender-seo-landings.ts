@@ -19,6 +19,8 @@ import { SEO_LANDING_CONFIGS, type SeoLandingConfig } from "../src/lib/seoLandin
 import { SEO_ALIAS_REDIRECTS } from "../src/seoAliases";
 import {
   getRelatedLinks,
+  blueprintSupportedSports,
+  getBlueprintPerformanceMetrics,
   seoBlueprints,
   type SeoBlueprint,
   type SeoSection,
@@ -272,6 +274,7 @@ function renderBlueprintSection(section: SeoSection): string {
   if (section.type === "faq" || section.type === "final_cta") return "";
 
   if (section.type === "intro_explainer") {
+    if (!section.body.length && !section.bullets?.length) return "";
     const body = section.body.map((p) => `<p>${escapeHtml(p)}</p>`).join("\n");
     const bullets = section.bullets?.length
       ? `<ul>${section.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>`
@@ -286,6 +289,20 @@ function renderBlueprintSection(section: SeoSection): string {
   if (section.type === "bet_analyzer_preview") {
     return `<article><h2>${escapeHtml(section.heading)}</h2><p>${escapeHtml(section.subheading)}</p><p>Review the listed price, break-even probability, model estimate, fair odds, EV and risk notes before treating any wager as actionable.</p></article>`;
   }
+
+  if (section.type === "supported_sports") {
+    if (!blueprintSupportedSports.length) return "";
+    return `<article><h2>${escapeHtml(section.heading)}</h2><p>${escapeHtml(section.subheading)}</p><ul>${blueprintSupportedSports.map((sport) => `<li><a href="${escapeAttr(sport.href)}">${escapeHtml(sport.label)}</a> — ${escapeHtml(sport.markets)}</li>`).join("")}</ul></article>`;
+  }
+
+  if (section.type === "recent_performance") {
+    const metrics = getBlueprintPerformanceMetrics();
+    if (!metrics.length) return "";
+    return `<article><h2>${escapeHtml(section.heading)}</h2><p>${escapeHtml(section.subheading)}</p><p>Historical archive snapshot — not live results.</p><ul>${metrics.map((metric) => `<li>${escapeHtml(metric.label)}: ${escapeHtml(metric.value)}</li>`).join("")}</ul><a href="/track-record">Track record and methodology</a></article>`;
+  }
+
+  // The actual links are rendered once below, not as an empty heading here.
+  if (section.type === "related_pages") return "";
 
   return `<article><h2>${escapeHtml(section.heading)}</h2><p>${escapeHtml(section.subheading)}</p></article>`;
 }
@@ -324,11 +341,11 @@ function renderBlueprintBody(blueprint: SeoBlueprint): string {
     <section>${introHtml}</section>
     <section>${sectionsHtml}</section>
     <section>
-      <h2>Related AI Betting Tools and Pages</h2>
+      <h2>Related tools</h2>
       <ul>${relatedLinks}</ul>
     </section>
     <section>
-      <h2>Frequently Asked Questions</h2>
+      <h2>FAQ</h2>
       ${faqsHtml}
     </section>
     <section style="text-align:center;margin-top:3rem;">

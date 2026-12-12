@@ -9,6 +9,30 @@ export type ConversionGoal = "view_predictions" | "analyze_bet" | "signup" | "pr
 export type SportKey = "NFL" | "NBA" | "MLB" | "NHL" | "UFC" | "Soccer";
 export type MarketKey = "moneyline" | "spread" | "total" | "props" | "parlay";
 
+export const blueprintSupportedSports = [
+  { label: "NFL", href: "/nfl-ai-predictions", markets: "Spreads, totals, props" },
+  { label: "NBA", href: "/nba-ai-predictions", markets: "Moneylines, spreads, props" },
+  { label: "MLB", href: "/mlb-ai-predictions", markets: "Moneylines, run lines, totals" },
+  { label: "NHL", href: "/nhl-ai-predictions", markets: "Moneylines, puck lines, totals" },
+  { label: "Soccer", href: "/soccer-ai-predictions", markets: "1X2, totals, both teams score" },
+  { label: "UFC", href: "/ufc-ai-predictions", markets: "Moneyline, method, round props" },
+  { label: "WNBA", href: "/wnba-ai-predictions", markets: "Spreads, totals, player props" },
+  { label: "NCAAF", href: "/ncaaf-ai-predictions", markets: "Spreads, totals, team props" },
+  { label: "NCAAB", href: "/ncaab-ai-predictions", markets: "Moneylines, spreads, totals" },
+  { label: "Tennis", href: "/tennis-ai-predictions", markets: "Match winner, sets, totals" },
+  { label: "Golf", href: "/golf-ai-predictions", markets: "Outrights, matchups, props" },
+  { label: "Formula 1", href: "/formula-1-ai-predictions", markets: "Race winner, podium, props" },
+  { label: "NASCAR", href: "/nascar-ai-predictions", markets: "Race winner, matchups, props" },
+  { label: "Esports", href: "/esports-ai-predictions", markets: "Moneylines, maps, totals" },
+];
+
+export const getBlueprintPerformanceMetrics = () => [
+  { label: "Qualified picks", raw: platformStats.totalQualified, value: platformStats.totalQualified?.toLocaleString() },
+  { label: "Qualified win rate", raw: platformStats.qualifiedWinRate, value: platformStats.qualifiedWinRateLabel },
+  { label: "Average confidence", raw: platformStats.averageConfidence, value: `${platformStats.averageConfidence}%` },
+  { label: "Best streak", raw: platformStats.streakBest, value: `${platformStats.streakBest}` },
+].filter((metric) => Number.isFinite(metric.raw) && !!metric.value && metric.raw > 0);
+
 export interface CTAConfig {
   label: string;
   href: string;
@@ -575,22 +599,6 @@ const buildSeoSections = (definition: BlueprintDefinition): SeoSection[] => [
     heading: definition.howToUseHeading,
     subheading:
       "Use the public prediction board as a starting point, then move into deeper analysis when a bet deserves a closer look.",
-  },
-  {
-    type: "intro_explainer",
-    eyebrow: "Quality control",
-    heading: "What makes this page useful instead of thin",
-    body: [
-      `A page like this should earn the user's attention. That means it needs a clear heading, enough explanation, practical examples, FAQs, and internal links to related betting tools, proof pages, methodology pages and responsible gambling resources. It should not only swap a sport name or market name while repeating the same shallow copy.`,
-      `The quality bar is higher in sports betting because the topic carries financial risk. ThinkBetAI pages need to be careful with claims, avoid guaranteed-profit language, and connect recommendations to limitations. The goal is building enough trust that the visitor understands what the model can and cannot do.`,
-      `For ${definition.h1}, the strongest version of the page is specific enough to satisfy the query, but connected enough to the rest of the site that it supports the broader topic cluster. The user should be able to move from this page to related picks, tools, track record, methodology, pricing, and responsible-use content without hitting dead ends.`,
-    ],
-    bullets: [
-      "Clear answer that matches the betting decision.",
-      "Examples that match the market or sport.",
-      "FAQ answers with limits and risk language.",
-      "Internal links to related tools, proof, and responsible-use pages.",
-    ],
   },
   {
     type: "supported_sports",
@@ -1808,13 +1816,6 @@ const joinItems = (items: string[]) => {
   return `${items.slice(0, -1).join(", ")}, and ${items[items.length - 1]}`;
 };
 
-const titleWord = (value: string) =>
-  value
-    .split(/[-\s/]+/)
-    .filter(Boolean)
-    .slice(0, 3)
-    .join(" ");
-
 const buildDeepIntro = (definition: BlueprintDefinition): string[] => {
   const topic = getDeepTopic(definition);
   const sport = getDeepSport(definition);
@@ -1888,233 +1889,63 @@ const buildRouteSpecificSection = (
   ]);
 };
 
-const buildEntityPlaybookSection = (
-  definition: BlueprintDefinition,
-  entity: DeepEntityProfile,
-): SeoSection => {
-  const checks = takeBlueprintItems(definition, entity.checks, 5, 151);
-  const warnings = takeBlueprintItems(definition, entity.warnings, 4, 157);
-  const examples = takeBlueprintItems(definition, entity.examples, 3, 163);
-  const pageAction = definition.conversionGoal === "pricing"
-    ? "pricing decision"
-    : definition.conversionGoal === "signup"
-      ? "account decision"
-      : definition.conversionGoal === "view_predictions"
-        ? "prediction review"
-        : "bet analysis";
-
-  return deepExplainer("intro_explainer", "Scenario playbook", `${entity.label} playbook for ${definition.h1}`, [
-    `${entity.angle} The page should turn that angle into a visible scenario, not hide it inside a generic product paragraph. A visitor should see how the report changes the example and the next step.`,
-    `For this analysis, the report should check ${joinItems(checks)}. Those checks are the practical difference between a useful betting workflow and a generic prediction blurb.`,
-    `The warning layer should be just as specific: ${joinItems(warnings)}. If those warnings are removed, the page may still sound positive, but it becomes less trustworthy because it stops teaching the user when to pass, wait, compare another line, or reduce risk.`,
-    `The clearest examples are ${joinItems(examples)}. These examples should appear in the preview cards, FAQ answers, and report framing so the page feels grounded instead of generic.`,
-    `The conversion should match a ${pageAction}. That means the CTA, internal links, and analyzer prompt should feel earned by the scenario above. When the user continues, they should know exactly what extra context ThinkBetAI will provide and what uncertainty remains.`,
-  ], [
-    `Checks to surface: ${checks.join(" / ")}.`,
-    `Warnings to surface: ${warnings.join(" / ")}.`,
-    `Examples to surface: ${examples.join(" / ")}.`,
-    `Conversion type: ${pageAction}.`,
-  ]);
-};
-
-const buildDeepSeoSections = (definition: BlueprintDefinition): SeoSection[] => {
-  const topic = getDeepTopic(definition);
-  const sport = getDeepSport(definition);
-  const markets = getDeepMarkets(definition);
-  const primaryMarket = markets[0];
-  const entity = findEntityProfile(definition);
-  const good = takeBlueprintItems(definition, topic.goodSignals, 4, 11);
-  const bad = takeBlueprintItems(definition, topic.badSignals, 4, 13);
-  const dataSignals = takeBlueprintItems(definition, topic.dataSignals, 5, 17);
-  const proofSignals = takeBlueprintItems(definition, topic.proofSignals, 5, 19);
-  const safetyNotes = takeBlueprintItems(definition, topic.safetyNotes, 4, 23);
-  const conversionPath = takeBlueprintItems(definition, topic.conversionPath, 4, 29);
-  const sportInputs = sport ? takeBlueprintItems(definition, sport.inputs, 4, 31) : [];
-  const sportRisks = sport ? takeBlueprintItems(definition, sport.risks, 3, 37) : [];
-  const sportExamples = sport ? takeBlueprintItems(definition, sport.examples, 3, 41) : [];
-  const marketChecks = primaryMarket ? takeBlueprintItems(definition, primaryMarket.checks, 4, 43) : [];
-  const marketTraps = primaryMarket ? takeBlueprintItems(definition, primaryMarket.traps, 3, 47) : [];
-
-  const sections: SeoSection[] = [
-    {
-      type: "predictions_widget",
-      heading: definition.previewHeading,
-      subheading: definition.previewSubheading,
-      limit: 6,
-    },
-    {
-      type: "market_stats",
-      heading: "Live Sports Betting Coverage",
-      subheading: "Track active games, model volume, supported sports and the markets ThinkBetAI is built to evaluate.",
-    },
-    deepExplainer("intro_explainer", "Direct answer", `${definition.h1}: what this page is actually for`, [
-      `${definition.primaryKeyword} should help a bettor answer a practical question: what should be reviewed, what the model can help explain, what risk remains, and when a full report is more useful than a headline pick.`,
-      `${topic.uniqueAngle} ThinkBetAI explains the workflow behind ${definition.pageNoun}, shows the inputs that matter, and keeps the language careful because betting decisions carry real risk.`,
-      `The practical job is to surface ${joinItems(good)} while avoiding weak habits like ${joinItems(bad)}.`,
-    ], [
-      `Use case: ${definition.pageNoun}.`,
-      `Main action: ${definition.primaryCTA?.label ?? "Review the analysis"}.`,
-      `Markets: ${(definition.markets ?? ["moneyline", "spread", "total"]).join(", ")}.`,
-      `Risk reminder: no model guarantees a result.`,
-    ]),
-    deepExplainer("intro_explainer", "Decision context", `Why bettors look for ${definition.primaryKeyword}`, [
-      `Most bettors looking for this topic want more than a team name. They need market context, data inputs, risk flags, and a plain-English explanation of how to interpret a recommendation without treating it as a guarantee.`,
-      sport
-        ? `${sport.context} For this analysis, that means reviewing ${joinItems(sportInputs)} and explaining why those details can change a model score.`
-        : `For this analysis, that means reviewing ${joinItems(dataSignals)} and explaining why those details can change a model score.`,
-      primaryMarket
-        ? `${primaryMarket.context} Market context matters because a good number can become a bad bet after price movement.`
-        : `The page should also explain how price, probability, confidence, and risk fit together before a user decides whether to keep researching.`,
-    ], [
-      `Decision inputs: ${joinItems(dataSignals.slice(0, 3))}.`,
-      `Trust signals: ${joinItems(proofSignals.slice(0, 3))}.`,
-      `Risk reminders: ${joinItems(safetyNotes.slice(0, 2))}.`,
-    ]),
-    {
-      type: "product_report_preview",
-      heading: definition.reportHeading,
-      subheading:
-        "Preview the deeper analysis behind each recommendation, including confidence, edge, EV, risk, reasoning and alternative betting options.",
-    },
-    deepExplainer("intro_explainer", "Strong analysis", `What makes ${titleWord(definition.primaryKeyword)} useful`, [
-      `A useful betting page contains concrete signals instead of hype. It should show ${joinItems(good)}, then connect those ideas to the preview board, report example, comparison table, supported sports, FAQs, and related analysis.`,
-      `Good analysis remains useful when the odds change. If a user reads this after a line move, the explanation should still teach them how to think about probability, price, and risk.`,
-      `The page should also link naturally into the product. A user who understands ${definition.pageNoun} should know whether to view predictions, analyze a bet, build a parlay, check methodology, or compare pricing.`,
-    ], good.map((item) => `Useful signal: ${item}.`)),
-    deepExplainer("intro_explainer", "Common mistakes", `What makes ${definition.primaryKeyword} risky`, [
-      `The weak version of this page has obvious problems: ${joinItems(bad)}. Those issues make the content feel repetitive and make bettors see hype instead of useful analysis.`,
-      sport
-        ? `For ${sport.label}, extra risk comes from ${joinItems(sportRisks)}. If those details never appear on the page, the article does not feel like it was written for the sport.`
-        : `For this topic, extra risk comes from publishing calculator, tool, or prediction language without examples that match the query.`,
-      primaryMarket
-        ? `The market-specific traps are ${joinItems(marketTraps)}. These are the details that should appear in the copy, FAQ, and report explanation so the analysis feels specific.`
-        : `The examples should be specific enough that the user can picture the workflow, not just read another broad AI betting pitch.`,
-    ], bad.map((item) => `Avoid: ${item}.`)),
-    deepExplainer("intro_explainer", "Data", `Inputs ThinkBetAI should explain here`, [
-      `The page needs to name the inputs a bettor actually cares about: ${joinItems(dataSignals)}. These should not be stuffed into a bullet list and forgotten. They should appear in the definition, methodology, report preview, and FAQs so the page has topical depth.`,
-      sport
-        ? `For ${sport.label}, useful examples include ${joinItems(sportExamples)}. These examples help users understand that the model is responding to sport-specific conditions, not simply producing a generic confidence number.`
-        : `For this topic, useful examples should show how a line, stake, market type, or report output changes the decision. The goal is to make the page concrete enough that a user can picture the workflow.`,
-      primaryMarket
-        ? `For ${primaryMarket.label} markets, the checklist should include ${joinItems(marketChecks)}. If those checks are missing, the page is too shallow for the query.`
-        : `The checklist should always include current odds, model probability, confidence, risk, and responsible-use context.`,
-    ], dataSignals.map((item) => `Data signal: ${item}.`)),
-    {
-      type: "how_ai_works",
-      heading: definition.workflowHeading,
-      subheading:
-        `See how ThinkBetAI turns ${definition.primaryKeyword} inputs into confidence, fair odds, risk notes and a plain-English report.`,
-    },
-    deepExplainer("intro_explainer", "Practical example", `A practical ${entity.label} example to review`, [
-      `${entity.angle} A useful example should explain the actual checks a bettor would make before trusting the output.`,
-      `For ${definition.primaryKeyword}, the report should walk through ${joinItems(takeBlueprintItems(definition, entity.checks, 4, 107))}. That gives the user a practical reading path instead of another vague claim that AI can find better bets.`,
-      `Concrete examples help: ${joinItems(takeBlueprintItems(definition, entity.examples, 3, 109))}. These examples should appear in body copy, FAQ answers, and report framing so the page feels useful instead of generic.`,
-      `The page should also make the no-bet scenario visible. If the model likes an angle but the price moved, the right output may be to pass, wait, or analyze an alternate market rather than force a pick.`,
-    ], takeBlueprintItems(definition, entity.checks, 5, 111).map((item) => `Specific check: ${item}.`)),
-    buildEntityPlaybookSection(definition, entity),
-    deepExplainer("intro_explainer", "Methodology", definition.methodHeading, [
-      `ThinkBetAI should explain the workflow in a repeatable order: collect the market, review the relevant sport or bet-type inputs, estimate probability, compare the model number with the sportsbook price, assign risk, then explain what could make the report wrong.`,
-      `For ${definition.primaryKeyword}, the important part is interpretation. A confidence score without price is incomplete. A price without probability is incomplete. A recommendation without risk language is not serious enough for a betting decision.`,
-      `The methodology should also be careful with claims. The model can help prioritize research, surface price differences, and explain matchup context. It cannot remove variance, guarantee profit, or replace responsible bankroll rules.`,
-    ], [
-      `Inputs to mention: ${joinItems(dataSignals.slice(0, 3))}.`,
-      `Proof to show: ${joinItems(proofSignals.slice(0, 3))}.`,
-      `Limits to state: ${joinItems(safetyNotes.slice(0, 2))}.`,
-    ]),
-    {
-      type: "recent_performance",
-      heading: `${definition.h1} Performance Context`,
-      subheading: `Performance context helps users evaluate ${definition.pageNoun} without treating any single pick as guaranteed.`,
-    },
-    deepExplainer("intro_explainer", "Pass criteria", `When ${definition.h1} should tell a user to slow down`, [
-      `A strong betting page does not push every visitor straight into action. It should explain when the model output is not enough: when the line moved, when injury news is unresolved, when the market is thin, when the payout is distracting, or when the bettor is trying to chase a previous loss.`,
-      `For this analysis, the main warnings are ${joinItems(takeBlueprintItems(definition, entity.warnings, 4, 113))}. Those warnings should live near the report preview and FAQ, not only in a footer. They make the product feel more trustworthy because the page is willing to say when a wager does not deserve attention.`,
-      primaryMarket
-        ? `For ${primaryMarket.label} markets, this also means watching ${joinItems(marketTraps)}. A recommendation that ignores those traps is not complete enough for this market.`
-        : `For broader AI betting pages, this means separating educational value from conversion pressure. The page can sell the product while still teaching users to compare prices and respect variance.`,
-    ], takeBlueprintItems(definition, entity.warnings, 4, 115).map((item) => `Slow down when: ${item}.`)),
-    {
-      type: "bet_analyzer_preview",
-      heading: `Analyze ${definition.primaryKeyword} Before You Act`,
-      subheading:
-        `Paste a ${definition.primaryKeyword} line or bet slip to preview the workflow before unlocking the full AI report.`,
-      placeholder: `Example: ${definition.primaryKeyword} at +145, $25 stake`,
-    },
-    deepExplainer("intro_explainer", "Trust", `Proof and safety standards for ${definition.h1}`, [
-      `Because this is sports betting content, trust is part of the product experience. The page should include ${joinItems(proofSignals)} so users can see how the product thinks before they create an account.`,
-      `It should also say the quiet part clearly: ${joinItems(safetyNotes)}. That language does not weaken the page. It makes the page more credible because users know the product is not pretending uncertainty disappears.`,
-      `The strongest conversion path is ${joinItems(conversionPath)}. That path teaches first, previews second, and asks for deeper analysis only after the user understands what the report can add.`,
-    ], [
-      `Proof layer: ${joinItems(proofSignals.slice(0, 3))}.`,
-      `Safety layer: ${joinItems(safetyNotes.slice(0, 3))}.`,
-      `Next action: ${joinItems(conversionPath.slice(0, 2))}.`,
-    ]),
-    {
-      type: "comparison_table",
-      heading: definition.comparisonHeading,
-      subheading:
-        `Compare manual ${definition.primaryKeyword} research with an AI workflow that reviews odds, market movement and risk consistently.`,
-    },
-    deepExplainer("intro_explainer", "Plain-English summary", `How to explain ${definition.h1}`, [
-      `A good summary should make the page understandable in one pass: ThinkBetAI helps bettors review ${definition.pageNoun} by combining market price, model probability, matchup context, risk notes and a clear next step.`,
-      `The explanation should say what the tool can help with and what it cannot promise. It can organize research around ${joinItems(dataSignals.slice(0, 4))}. It cannot guarantee outcomes, remove variance, or make stale odds safe to use.`,
-      `The best version feels like a useful product guide, not a pile of repeated phrases. It should define the workflow, show an example, explain the limits, and point users toward the next report only when deeper analysis would actually help.`,
-    ], [
-      `Plain-English definition: ${definition.h1} helps with ${definition.pageNoun}.`,
-      `Inputs to understand: ${joinItems(dataSignals.slice(0, 3))}.`,
-      `Limits to remember: ${joinItems(safetyNotes.slice(0, 2))}.`,
-      `Next step: ${joinItems(conversionPath.slice(0, 2))}.`,
-    ]),
-    {
-      type: "how_to_use",
-      heading: definition.howToUseHeading,
-      subheading:
-        `Use this ${definition.primaryKeyword} page as a starting point, then move into deeper analysis when the bet deserves a closer look.`,
-    },
-    buildRouteSpecificSection(definition, entity),
-    deepExplainer("intro_explainer", "Quality bar", `How to judge ${definition.h1} before using it`, [
-      `This page is only useful if the examples, warnings, proof and next step all match the betting decision a user is trying to make. A bettor should be able to tell what problem the page solves without relying on the headline alone.`,
-      `The safest reading path is simple: understand the market, check the current price, compare the model's fair number, review the risk notes, and decide whether the smarter move is action, patience, a smaller stake, or no bet.`,
-      `For ${definition.primaryKeyword}, the examples should be specific enough to show the workflow but honest enough to stay educational. Sample numbers are illustrative; users still need to check live odds before acting.`,
-    ], [
-      "Check current price before acting.",
-      "Compare posted odds with fair odds.",
-      "Review risk flags and late news.",
-      "Use responsible bankroll limits.",
-    ]),
-    deepExplainer("intro_explainer", "Decision checklist", `What to check before using ${definition.primaryKeyword}`, [
-      `The final decision should not come from one number. A bettor should review the definition, the example, the methodology, the report preview, the sport or market risk, the proof layer, and the responsible-use reminders before treating the output as useful.`,
-      `For ${definition.h1}, the bar is especially high because betting pages often overpromise. The content should not sound like guaranteed picks, a copied sportsbook landing page, or a thin AI-wrapper pitch. It should teach the user how to interpret the output.`,
-      `The strongest version creates a clear path from this page into related predictions, tools, methodology, track record, pricing, and responsible gambling resources. That helps users continue their research without jumping between disconnected pages.`,
-      `If a user is unsure, the page should push them toward slower research: check current odds, open the full report, compare an alternate market, or skip the wager until the price and context are clearer.`,
-    ], [
-      "Plain-English definition of the betting workflow.",
-      "Example tied to market behavior.",
-      "Risk language near the product CTA.",
-      "Links to proof, tools, and responsible-use pages.",
-      "FAQ answers that explain limits and next steps.",
-      "Reminder to re-check live odds before acting.",
-    ]),
-    {
-      type: "supported_sports",
-      heading: "Supported Sports",
-      subheading: `Connect ${definition.primaryKeyword} research to sport-specific pages with deeper markets and matchup context.`,
-    },
-    {
-      type: "related_pages",
-      heading: "Related AI Betting Tools and Pages",
-      subheading: `Continue from ${definition.primaryKeyword} into the closest prediction tools, sport pages and proof pages for deeper context.`,
-    },
-    { type: "faq", heading: "Frequently Asked Questions" },
-    {
-      type: "final_cta",
-      heading: definition.finalHeading,
-      subheading: definition.finalSubheading,
-    },
-  ];
-
-  return sections;
-};
+const buildDeepSeoSections = (definition: BlueprintDefinition): SeoSection[] => [
+  {
+    type: "predictions_widget",
+    heading: "Predictions preview",
+    subheading: definition.previewSubheading,
+    limit: 6,
+  },
+  {
+    type: "market_stats",
+    heading: "Sports and markets",
+    subheading: "Review the sports and markets covered by the analysis workflow.",
+  },
+  {
+    type: "product_report_preview",
+    heading: "Report preview",
+    subheading: "Review confidence, fair odds, risk notes and the reasoning behind an assessment.",
+  },
+  {
+    type: "how_ai_works",
+    heading: "How it works",
+    subheading: "From available information to probability, price comparison and risk notes.",
+  },
+  {
+    type: "recent_performance",
+    heading: "Track record",
+    subheading: "Historical performance is context, not a guarantee of future results.",
+  },
+  {
+    type: "bet_analyzer_preview",
+    heading: "Bet analyzer preview",
+    subheading: "Paste a line or bet slip to explore the analysis workflow.",
+    placeholder: "Example: moneyline +145, $25 stake",
+  },
+  {
+    type: "comparison_table",
+    heading: "Compare approaches",
+    subheading: "Compare manual research with an AI-assisted workflow.",
+  },
+  {
+    type: "how_to_use",
+    heading: "Getting started",
+    subheading: "Start with a market and review the full context before making a decision.",
+  },
+  buildRouteSpecificSection(definition, findEntityProfile(definition)),
+  {
+    type: "supported_sports",
+    heading: "Supported sports",
+    subheading: "Explore sport-specific markets and matchup context.",
+  },
+  {
+    type: "related_pages",
+    heading: "Related tools",
+    subheading: "Continue your research with related tools and guides.",
+  },
+  { type: "faq", heading: "FAQ" },
+  { type: "final_cta", heading: "Take the next step", subheading: definition.finalSubheading },
+];
 
 const buildDeepFaq = (definition: BlueprintDefinition): FAQItem[] => {
   const topic = getDeepTopic(definition);
@@ -4088,11 +3919,53 @@ const aiBettingPredictionsDeepBlueprint = createSeoBlueprint({
   markets: ["moneyline", "spread", "total", "props"],
 });
 
+const writerBriefSentence = /(?:the page should|this page should|it should explain|should appear in|should not be stuffed|topical depth|the best version feels like|what this page is actually for)/i;
+const writerBriefHeading = /(?:^Inputs ThinkBetAI should explain here$|^How to explain\b|playbook for|^What makes .* (?:useful|risky)\b|what this page is actually for)/i;
+const plainSectionHeadings: Record<SeoSection["type"], string> = {
+  intro_explainer: "Research checklist",
+  predictions_widget: "Predictions preview",
+  market_stats: "Sports and markets",
+  product_report_preview: "Report preview",
+  how_ai_works: "How it works",
+  recent_performance: "Track record",
+  bet_analyzer_preview: "Bet analyzer preview",
+  supported_sports: "Supported sports",
+  comparison_table: "Compare approaches",
+  how_to_use: "Getting started",
+  related_pages: "Related tools",
+  faq: "FAQ",
+  final_cta: "Take the next step",
+};
+
+const withoutWriterBrief = (text: string) =>
+  (text.match(/[^.!?]+(?:[.!?]+|$)/g) ?? [])
+    .filter((sentence) => !writerBriefSentence.test(sentence))
+    .join("").trim();
+
+export const prepareSeoBlueprint = (blueprint: SeoBlueprint): SeoBlueprint => ({
+  ...blueprint,
+  primaryCTA: publicBlueprintCTA(blueprint.primaryCTA),
+  secondaryCTA: blueprint.secondaryCTA ? publicBlueprintCTA(blueprint.secondaryCTA) : undefined,
+  intro: blueprint.intro.map(withoutWriterBrief).filter(Boolean),
+  faq: blueprint.faq.map((faq) => ({ ...faq, answer: withoutWriterBrief(faq.answer) })),
+  sections: blueprint.sections
+    .filter((section) => !writerBriefHeading.test(section.heading))
+    .map((section): SeoSection => section.type === "intro_explainer"
+      ? { ...section, heading: plainSectionHeadings[section.type], body: section.body.map(withoutWriterBrief).filter(Boolean), bullets: section.bullets?.map(withoutWriterBrief).filter(Boolean) }
+      : { ...section, heading: plainSectionHeadings[section.type] })
+    .filter((section) => section.type !== "intro_explainer" || section.body.length > 0 || !!section.bullets?.length),
+});
+
+const publicBlueprintCTA = (cta: CTAConfig): CTAConfig => ({
+  ...cta,
+  href: cta.href === "#today-predictions" ? "/games" : cta.href === "#analyze-bet" ? "/ai-bet-analyzer" : cta.href,
+});
+
 const allSeoBlueprints = [
   aiBettingPredictionsDeepBlueprint,
   ...additionalSeoBlueprints,
   ...programmaticExpansionBlueprints,
-].filter((blueprint) => !promotedFeatureBlueprintSlugs.has(blueprint.slug));
+].filter((blueprint) => !promotedFeatureBlueprintSlugs.has(blueprint.slug)).map(prepareSeoBlueprint);
 
 export const retiredLocalizedBlueprints = allSeoBlueprints.filter((blueprint) =>
   shouldRetireLocalizedBlueprint(blueprint.canonical),

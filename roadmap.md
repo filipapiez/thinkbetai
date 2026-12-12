@@ -20,3 +20,9 @@
 - [x] Compact the footer into balanced groups with expandable guides and languages.
 - [x] Exercise homepage controls and internal footer links on desktop and phones.
 - [x] Fix Open matchup handoff and verify the real report, reload, and direct URL.
+
+## SEO template cleanup
+- [x] Remove writer briefs and repeated headings while preserving all SEO URLs and metadata.
+- [x] Fix empty sections and public button targets in React and static pages.
+- [x] Translate hub stat labels and update the homepage free-picks call to action.
+- [x] Run build and SEO audit in an isolated copy; verify the running pages and protected files.

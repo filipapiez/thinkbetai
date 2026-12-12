@@ -39,7 +39,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { platformStats } from "@/lib/platformStats";
 import { cn } from "@/lib/utils";
 import type { SeoBlueprint, SeoSection } from "@/seo/blueprints";
-import { getRelatedLinks } from "@/seo/blueprints";
+import { getRelatedLinks, blueprintSupportedSports as sports, getBlueprintPerformanceMetrics } from "@/seo/blueprints";
 
 interface SectionRendererProps {
   blueprint: SeoBlueprint;
@@ -115,22 +115,7 @@ const predictionPreview = [
   },
 ];
 
-const sports = [
-  { label: "NFL", href: "/nfl-ai-predictions", markets: "Spreads, totals, props" },
-  { label: "NBA", href: "/nba-ai-predictions", markets: "Moneylines, spreads, props" },
-  { label: "MLB", href: "/mlb-ai-predictions", markets: "Moneylines, run lines, totals" },
-  { label: "NHL", href: "/nhl-ai-predictions", markets: "Moneylines, puck lines, totals" },
-  { label: "Soccer", href: "/soccer-ai-predictions", markets: "1X2, totals, both teams score" },
-  { label: "UFC", href: "/ufc-ai-predictions", markets: "Moneyline, method, round props" },
-  { label: "WNBA", href: "/wnba-ai-predictions", markets: "Spreads, totals, player props" },
-  { label: "NCAAF", href: "/ncaaf-ai-predictions", markets: "Spreads, totals, team props" },
-  { label: "NCAAB", href: "/ncaab-ai-predictions", markets: "Moneylines, spreads, totals" },
-  { label: "Tennis", href: "/tennis-ai-predictions", markets: "Match winner, sets, totals" },
-  { label: "Golf", href: "/golf-ai-predictions", markets: "Outrights, matchups, props" },
-  { label: "Formula 1", href: "/formula-1-ai-predictions", markets: "Race winner, podium, props" },
-  { label: "NASCAR", href: "/nascar-ai-predictions", markets: "Race winner, matchups, props" },
-  { label: "Esports", href: "/esports-ai-predictions", markets: "Moneylines, maps, totals" },
-];
+
 
 type PredictionPreviewRow = (typeof predictionPreview)[number];
 
@@ -545,17 +530,17 @@ const PageIntro = ({ blueprint }: { blueprint: SeoBlueprint }) => {
             </p>
             <div className="flex flex-col gap-3 pt-1 sm:flex-row">
               <Button size="lg" asChild>
-                <a href={blueprint.primaryCTA.href}>
+                <Link to={blueprint.primaryCTA.href}>
                   {blueprint.primaryCTA.label}
                   <ArrowRight className="ml-2 h-4 w-4" />
-                </a>
+                </Link>
               </Button>
               {blueprint.secondaryCTA && (
                 <Button size="lg" variant="outline" asChild>
-                  <a href={blueprint.secondaryCTA.href}>
+                  <Link to={blueprint.secondaryCTA.href}>
                     <Target className="mr-2 h-4 w-4" />
                     {blueprint.secondaryCTA.label}
-                  </a>
+                  </Link>
                 </Button>
               )}
             </div>
@@ -598,7 +583,7 @@ const PageIntro = ({ blueprint }: { blueprint: SeoBlueprint }) => {
 };
 
 const IntroExplainer = ({ section }: SectionRendererProps) => {
-  if (section.type !== "intro_explainer") return null;
+  if (section.type !== "intro_explainer" || (!section.body.length && !section.bullets?.length)) return null;
 
   return (
     <section className="py-12 md:py-16">
@@ -681,10 +666,10 @@ const PredictionsWidget = ({ blueprint, section }: SectionRendererProps) => {
                   {row.market} - {row.risk} risk
                 </Badge>
                 <Button variant="ghost" size="sm" asChild>
-                  <a href="#analyze-bet">
+                  <Link to="/ai-bet-analyzer">
                     Analyze a real bet
                     <ArrowRight className="ml-1.5 h-4 w-4" />
-                  </a>
+                  </Link>
                 </Button>
               </div>
             </article>
@@ -815,12 +800,9 @@ const HowAIWorks = ({ blueprint, section }: SectionRendererProps) => {
 
 const RecentPerformance = ({ blueprint, section }: SectionRendererProps) => {
   if (section.type !== "recent_performance") return null;
-  const stats = [
-    { label: "Qualified picks", value: platformStats.totalQualified.toLocaleString(), icon: ClipboardCheck },
-    { label: "Qualified win rate", value: platformStats.qualifiedWinRateLabel, icon: Gauge },
-    { label: "Average confidence", value: `${platformStats.averageConfidence}%`, icon: LineChart },
-    { label: "Best streak", value: `${platformStats.streakBest}`, icon: Zap },
-  ];
+  const icons = [ClipboardCheck, Gauge, LineChart, Zap];
+  const stats = getBlueprintPerformanceMetrics().map((stat, index) => ({ ...stat, icon: icons[index] }));
+  if (!stats.length) return null;
 
   return (
     <section className="py-12 md:py-16">
@@ -995,7 +977,7 @@ const HowToUse = ({ blueprint, section }: SectionRendererProps) => {
 };
 
 const SupportedSports = ({ section }: SectionRendererProps) => {
-  if (section.type !== "supported_sports") return null;
+  if (section.type !== "supported_sports" || !sports.length) return null;
 
   return (
     <section className="py-12 md:py-16">
@@ -1026,6 +1008,7 @@ const SupportedSports = ({ section }: SectionRendererProps) => {
 const RelatedPages = ({ blueprint, section }: SectionRendererProps) => {
   if (section.type !== "related_pages") return null;
   const links = getRelatedLinks(blueprint, 9);
+  if (!links.length) return null;
 
   return (
     <section className="bg-card/30 py-12 md:py-16">
@@ -1054,7 +1037,7 @@ const RelatedPages = ({ blueprint, section }: SectionRendererProps) => {
 };
 
 const FAQModule = ({ blueprint, section }: SectionRendererProps) => {
-  if (section.type !== "faq") return null;
+  if (section.type !== "faq" || !blueprint.faq.length) return null;
 
   return (
     <section className="py-12 md:py-16">
@@ -1090,17 +1073,17 @@ const FinalCTA = ({ blueprint, section }: SectionRendererProps) => {
           <p className="mx-auto mt-3 max-w-2xl text-muted-foreground md:text-lg">{section.subheading}</p>
           <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
             <Button size="lg" asChild>
-              <a href={blueprint.primaryCTA.href}>
+              <Link to={blueprint.primaryCTA.href}>
                 <ListChecks className="mr-2 h-4 w-4" />
                 {blueprint.primaryCTA.label}
-              </a>
+              </Link>
             </Button>
             {blueprint.secondaryCTA && (
               <Button size="lg" variant="outline" asChild>
-                <a href={blueprint.secondaryCTA.href}>
+                <Link to={blueprint.secondaryCTA.href}>
                   <Brain className="mr-2 h-4 w-4" />
                   {blueprint.secondaryCTA.label}
-                </a>
+                </Link>
               </Button>
             )}
           </div>

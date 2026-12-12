@@ -50,6 +50,9 @@ export interface LanguagePageConfig {
   faqs: Array<{ question: string; answer: string }>;
   keywords: string;
   labels: {
+    languageStat: string;
+    marketStat: string;
+    sportsStat: string;
     primaryCta: string;
     secondaryCta: string;
     intentHeading: string;
@@ -294,6 +297,9 @@ export const languagePageConfigs: Record<LanguageSlug, LanguagePageConfig> = {
     ],
     keywords: "KI Sportwetten, Sportwetten AI, Fußball Prognosen KI, Wettanalyse Deutsch, AI Sportwetten Deutschland",
     labels: {
+      languageStat: "Sprache",
+      marketStat: "Markt",
+      sportsStat: "Sportarten",
       primaryCta: "Kostenloses Konto erstellen",
       secondaryCta: "Leitfaden lesen",
       intentHeading: "Für deutschsprachige Wettanalyse gebaut",
@@ -360,6 +366,9 @@ export const languagePageConfigs: Record<LanguageSlug, LanguagePageConfig> = {
     ],
     keywords: "IA paris sportifs, pronostics sportifs IA, paris football IA, analyse cotes IA, ThinkBetAI France",
     labels: {
+      languageStat: "Langue",
+      marketStat: "Marché",
+      sportsStat: "Sports couverts",
       primaryCta: "Voir les matchs et aperçus gratuits",
       secondaryCta: "Comprendre les paris sportifs IA",
       intentHeading: "Avant de retenir un pronostic",
@@ -426,6 +435,9 @@ export const languagePageConfigs: Record<LanguageSlug, LanguagePageConfig> = {
     ],
     keywords: "scommesse sportive AI, pronostici calcio AI, analisi quote AI, betting AI Italia, ThinkBetAI italiano",
     labels: {
+      languageStat: "Lingua",
+      marketStat: "Mercato",
+      sportsStat: "Sport trattati",
       primaryCta: "Crea un account gratuito",
       secondaryCta: "Leggi la guida",
       intentHeading: "Creato per la ricerca italiana sulle scommesse",
@@ -492,6 +504,9 @@ export const languagePageConfigs: Record<LanguageSlug, LanguagePageConfig> = {
     ],
     keywords: "apuestas deportivas IA, pronósticos fútbol IA, análisis de cuotas IA, betting AI español, apuestas con IA",
     labels: {
+      languageStat: "Idioma",
+      marketStat: "Mercado",
+      sportsStat: "Deportes cubiertos",
       primaryCta: "Crear cuenta gratis",
       secondaryCta: "Leer la guía",
       intentHeading: "Creado para búsquedas de apuestas en español",
@@ -558,6 +573,9 @@ export const languagePageConfigs: Record<LanguageSlug, LanguagePageConfig> = {
     ],
     keywords: "apostas esportivas IA, palpites futebol IA, análise de odds IA, betting AI Brasil, inteligência artificial apostas",
     labels: {
+      languageStat: "Idioma",
+      marketStat: "Mercado",
+      sportsStat: "Esportes cobertos",
       primaryCta: "Criar conta grátis",
       secondaryCta: "Ler guia",
       intentHeading: "Criado para buscas brasileiras de apostas",
@@ -624,6 +642,9 @@ export const languagePageConfigs: Record<LanguageSlug, LanguagePageConfig> = {
     ],
     keywords: "AI sports betting Hindi, cricket betting AI, sports prediction Hindi, AI betting India, cricket AI picks",
     labels: {
+      languageStat: "भाषा",
+      marketStat: "बाज़ार",
+      sportsStat: "प्रमुख खेल",
       primaryCta: "मुफ़्त खाता बनाएँ",
       secondaryCta: "Guide पढ़ें",
       intentHeading: "Hindi sports betting research के लिए बनाया गया",
@@ -690,6 +711,9 @@ export const languagePageConfigs: Record<LanguageSlug, LanguagePageConfig> = {
     ],
     keywords: "AI sportweddenschappen, voetbal voorspellingen AI, betting AI Nederland, odds analyse AI, sport analyse Nederlands",
     labels: {
+      languageStat: "Taal",
+      marketStat: "Markt",
+      sportsStat: "Sporten",
       primaryCta: "Gratis account aanmaken",
       secondaryCta: "Lees de gids",
       intentHeading: "Gebouwd voor Nederlandse betting research",
@@ -756,6 +780,9 @@ export const languagePageConfigs: Record<LanguageSlug, LanguagePageConfig> = {
     ],
     keywords: "zakłady sportowe AI, typy piłka nożna AI, analiza kursów AI, betting AI Polska, typy sportowe AI",
     labels: {
+      languageStat: "Język",
+      marketStat: "Rynek",
+      sportsStat: "Dyscypliny sportowe",
       primaryCta: "Utwórz darmowe konto",
       secondaryCta: "Czytaj przewodnik",
       intentHeading: "Stworzone dla polskiej analizy zakładów",
@@ -822,6 +849,9 @@ export const languagePageConfigs: Record<LanguageSlug, LanguagePageConfig> = {
     ],
     keywords: "AI sportspel, betting AI Sverige, fotboll tips AI, odds analys AI, sportspel analys svenska",
     labels: {
+      languageStat: "Språk",
+      marketStat: "Marknad",
+      sportsStat: "Sportinriktning",
       primaryCta: "Skapa gratiskonto",
       secondaryCta: "Läs guiden",
       intentHeading: "Byggd för svensk sportspel-research",
@@ -888,6 +918,9 @@ export const languagePageConfigs: Record<LanguageSlug, LanguagePageConfig> = {
     ],
     keywords: "yapay zeka spor bahis, futbol tahmin AI, oran analizi AI, betting AI Türkiye, AI bahis analizi",
     labels: {
+      languageStat: "Dil",
+      marketStat: "Pazar",
+      sportsStat: "Spor dalları",
       primaryCta: "Ücretsiz hesap oluştur",
       secondaryCta: "Rehberi oku",
       intentHeading: "Türkçe spor analizi için tasarlandı",
@@ -954,6 +987,9 @@ export const languagePageConfigs: Record<LanguageSlug, LanguagePageConfig> = {
     ],
     keywords: "AI スポーツベッティング, スポーツ予測 AI, オッズ分析 AI, 日本語 スポーツ分析, ThinkBetAI 日本",
     labels: {
+      languageStat: "言語",
+      marketStat: "市場",
+      sportsStat: "対象スポーツ",
       primaryCta: "無料アカウントを作成",
       secondaryCta: "ガイドを読む",
       intentHeading: "日本語のスポーツ分析検索向け",

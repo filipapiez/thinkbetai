@@ -227,19 +227,19 @@ const languagePageUpgrades: Record<string, CorePageUpgrade> = Object.fromEntries
       secondaryCTA: { label: page.labels.secondaryCta, href: page.slug === "fr" ? "/fr/paris-sportifs-ia" : "/ai-sports-betting" },
       statCards: [
         {
-          label: "Language",
+          label: page.labels.languageStat,
           value: page.languageName,
-          detail: `This page gives ${page.languageName} readers localized copy, FAQs and sports context.`,
+          detail: page.languageName,
         },
         {
-          label: "Market",
+          label: page.labels.marketStat,
           value: page.marketName,
-          detail: `Primary market signal: ${page.marketName}. Users still need to follow local rules.`,
+          detail: page.marketName,
         },
         {
-          label: "Sports Focus",
+          label: page.labels.sportsStat,
           value: page.primarySports.slice(0, 3).join(", "),
-          detail: `Coverage cues include ${page.primarySports.join(", ")}.`,
+          detail: page.primarySports.join(", "),
         },
       ],
       marketFocus: [
@@ -374,8 +374,8 @@ const corePageUpgrades: Record<string, CorePageUpgrade> = {
     heroHeadline: "AI sports betting analysis for picks, parlays and matchups",
     heroSubheadline:
       "Use probability-based sports analysis to review today's games, compare model estimates with market prices and understand the risk behind each pick.",
-    primaryCTA: { label: "View Today's Games", href: "/games" },
-    secondaryCTA: { label: "See How It Works", href: "/how-it-works" },
+    primaryCTA: { label: "Get free picks", href: "/free-ai-predictions" },
+    secondaryCTA: { label: "View Today's Games", href: "/games" },
     statCards: defaultStatCards,
     marketFocus: ["Free AI picks", "Bet analysis", "Parlay builder", "Live odds", "Player props"],
     softwareSchema: true,
