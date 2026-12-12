@@ -7,3 +7,6 @@
 ## French predictions next step
 - [x] Lead free and football prediction pages with available matches, clear access limits and Games links.
 - [x] Verify both pages and their Games navigation on desktop and mobile; leave unpublished.
+## Homepage screenshot adaptation
+- [x] Recreate the supplied section layouts using existing navy and teal colors, without fabricated match data.
+- [x] Verify mobile and desktop layout, match navigation, toolkit switching and FAQ controls.
