@@ -89,6 +89,6 @@
 
 .home-verdict{display:inline-flex;align-items:center;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:700;letter-spacing:.02em;border:1px solid;white-space:nowrap}
 .home-verdict-lg{font-size:15px;padding:5px 14px}
-.home-verdict-good{color:hsl(var(--primary));background:hsl(var(--primary)/.14);border-color:hsl(var(--primary)/.5)}
+.home-verdict-good{color:hsl(142 70% 50%);background:hsl(142 70% 45%/.15);border-color:hsl(142 70% 45%/.55)}
 .home-verdict-border{color:hsl(38 92% 55%);background:hsl(38 92% 55%/.14);border-color:hsl(38 92% 55%/.5)}
-.home-verdict-pass{color:hsl(var(--muted-foreground));background:hsl(var(--muted)/.5);border-color:hsl(var(--border))}
+.home-verdict-pass{color:hsl(0 84% 63%);background:hsl(0 84% 60%/.14);border-color:hsl(0 84% 60%/.5)}
