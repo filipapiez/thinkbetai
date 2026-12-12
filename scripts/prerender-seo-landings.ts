@@ -20,7 +20,6 @@ import { SEO_ALIAS_REDIRECTS } from "../src/seoAliases";
 import {
   getRelatedLinks,
   blueprintSupportedSports,
-  getBlueprintPerformanceMetrics,
   seoBlueprints,
   type SeoBlueprint,
   type SeoSection,
@@ -296,9 +295,7 @@ function renderBlueprintSection(section: SeoSection): string {
   }
 
   if (section.type === "recent_performance") {
-    const metrics = getBlueprintPerformanceMetrics();
-    if (!metrics.length) return "";
-    return `<article><h2>${escapeHtml(section.heading)}</h2><p>${escapeHtml(section.subheading)}</p><p>Historical archive snapshot — not live results.</p><ul>${metrics.map((metric) => `<li>${escapeHtml(metric.label)}: ${escapeHtml(metric.value)}</li>`).join("")}</ul><a href="/track-record">Track record and methodology</a></article>`;
+    return `<article><h2>${escapeHtml(section.heading)}</h2><p>See every graded pick and how we measure results.</p><a href="/track-record">Track record and methodology</a></article>`;
   }
 
   // The actual links are rendered once below, not as an empty heading here.

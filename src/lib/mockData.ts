@@ -540,7 +540,6 @@ export const getGameFacts = (gameId: string): GameFacts | null => {
   };
 };
 
-export { platformStats } from './platformStats';
 
 export const mockAIExplanation = `
 ## ODDS EXPLAINED

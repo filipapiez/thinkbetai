@@ -18,7 +18,6 @@ import {
   Search,
   ShieldCheck,
   Sparkles,
-  Star,
   Target,
   TrendingUp,
   Zap,
@@ -36,10 +35,9 @@ import {
 } from "@/components/ui/dialog";
 import { Progress } from "@/components/ui/progress";
 import { Textarea } from "@/components/ui/textarea";
-import { platformStats } from "@/lib/platformStats";
 import { cn } from "@/lib/utils";
 import type { SeoBlueprint, SeoSection } from "@/seo/blueprints";
-import { getRelatedLinks, blueprintSupportedSports as sports, getBlueprintPerformanceMetrics } from "@/seo/blueprints";
+import { getRelatedLinks, blueprintSupportedSports as sports } from "@/seo/blueprints";
 
 interface SectionRendererProps {
   blueprint: SeoBlueprint;
@@ -547,11 +545,6 @@ const PageIntro = ({ blueprint }: { blueprint: SeoBlueprint }) => {
             <div className="grid gap-3 pt-3 sm:grid-cols-2 xl:grid-cols-4">
               {blueprint.heroTrust.map((metric) => (
                 <div key={metric.label} className="rounded-lg border border-border/60 bg-background/70 p-3">
-                  <div className="flex items-center gap-1 text-warning">
-                    {Array.from({ length: metric.value.includes("15,000") ? 5 : 1 }).map((_, index) => (
-                      <Star key={`${metric.label}-${index}`} className="h-3.5 w-3.5 fill-current" />
-                    ))}
-                  </div>
                   <p className="mt-2 text-lg font-bold">{metric.value}</p>
                   <p className="text-xs text-muted-foreground">{metric.label}</p>
                 </div>
@@ -798,11 +791,8 @@ const HowAIWorks = ({ blueprint, section }: SectionRendererProps) => {
   );
 };
 
-const RecentPerformance = ({ blueprint, section }: SectionRendererProps) => {
+const RecentPerformance = ({ section }: SectionRendererProps) => {
   if (section.type !== "recent_performance") return null;
-  const icons = [ClipboardCheck, Gauge, LineChart, Zap];
-  const stats = getBlueprintPerformanceMetrics().map((stat, index) => ({ ...stat, icon: icons[index] }));
-  if (!stats.length) return null;
 
   return (
     <section className="py-12 md:py-16">
@@ -811,25 +801,9 @@ const RecentPerformance = ({ blueprint, section }: SectionRendererProps) => {
           icon={BarChart3}
           eyebrow="Track record"
           heading={section.heading}
-          subheading={section.subheading}
+          subheading="See every graded pick and how we measure results."
         />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {stats.map((stat) => {
-            const Icon = stat.icon;
-            return (
-              <Card key={stat.label}>
-                <CardContent className="p-5">
-                  <Icon className="h-5 w-5 text-primary" />
-                  <p className="mt-4 text-sm text-muted-foreground">{stat.label}</p>
-                  <p className="mt-2 text-3xl font-bold text-primary">{stat.value}</p>
-                </CardContent>
-              </Card>
-            );
-          })}
-        </div>
-        <p className="mt-4 text-sm text-muted-foreground">
-          Past performance does not guarantee future outcomes. Use performance data as context for {blueprint.primaryKeyword}, not as a promise.
-        </p>
+        <Link className="text-primary underline" to="/track-record">Track record and methodology</Link>
       </div>
     </section>
   );

@@ -28,7 +28,7 @@ import {
 const Picks = () => {
   const navigate = useNavigate();
   const { isSubscribed, user } = useAuth();
-  const { winRate: dynamicWinRate } = useWinRate();
+  const { winRate: dynamicWinRate, totalBets, isLoading: isLoadingWinRate } = useWinRate({ useFallback: false });
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedPlatform, setSelectedPlatform] = useState<string | null>(null);
   const [selectedSport, setSelectedSport] = useState<string | null>(null);
@@ -569,17 +569,17 @@ const Picks = () => {
                 </h3>
                 
                 {/* Win Rate Stats */}
-                <div className="flex items-center justify-center gap-4 sm:gap-6 my-6 py-4 px-4 sm:px-6 bg-card/50 rounded-xl border border-border/50 max-w-sm mx-auto">
+                {!isLoadingWinRate && totalBets > 0 && <div className="flex items-center justify-center gap-4 sm:gap-6 my-6 py-4 px-4 sm:px-6 bg-card/50 rounded-xl border border-border/50 max-w-sm mx-auto">
                   <div className="text-center">
                     <div className="text-2xl sm:text-3xl font-bold text-success">{dynamicWinRate}%</div>
                     <div className="text-xs text-muted-foreground">Win Rate</div>
                   </div>
                   <div className="h-10 w-px bg-border" />
                   <div className="text-center">
-                    <div className="text-2xl sm:text-3xl font-bold text-primary">1,000+</div>
-                    <div className="text-xs text-muted-foreground">Verified Picks</div>
+                    <div className="text-2xl sm:text-3xl font-bold text-primary">{totalBets.toLocaleString()}</div>
+                    <div className="text-xs text-muted-foreground">Settled Picks</div>
                   </div>
-                </div>
+                </div>}
                 
                 <p className="text-sm sm:text-base text-muted-foreground mb-6 max-w-md mx-auto">
                   Get full access to {filteredPicks.length} AI-powered picks, parlays, and real-time analysis with a subscription.

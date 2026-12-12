@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { useState, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
-import { platformStats } from '@/lib/platformStats';
+import { visibleHistoricalPerformance } from '@/lib/historicalPerformance';
 
 interface WinRateData {
   winRate: string;
@@ -19,7 +19,6 @@ interface UseWinRateOptions {
 
 export const useWinRate = (options?: 'Over' | 'Under' | UseWinRateOptions): WinRateData => {
   const pickType = typeof options === 'string' ? options : options?.pickType;
-  const useFallback = typeof options === 'object' ? options.useFallback ?? true : true;
   // Defer query to avoid extending the critical network dependency chain
   const [ready, setReady] = useState(false);
   useEffect(() => {
@@ -32,7 +31,7 @@ export const useWinRate = (options?: 'Over' | 'Under' | UseWinRateOptions): WinR
     }
   }, []);
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError } = useQuery({
     queryKey: ['global-win-rate', pickType],
     enabled: ready,
     queryFn: async () => {
@@ -98,16 +97,7 @@ export const useWinRate = (options?: 'Over' | 'Under' | UseWinRateOptions): WinR
     staleTime: 5 * 60 * 1000,
   });
 
-  const fallbackData = !pickType
-    ? {
-        winRate: platformStats.qualifiedWinRate.toFixed(1),
-        totalBets: platformStats.totalQualified,
-        wins: platformStats.correctQualified,
-        losses: platformStats.totalQualified - platformStats.correctQualified,
-        currentStreak: platformStats.streakCurrent,
-      }
-    : undefined;
-  const resolvedData = data ?? (useFallback ? fallbackData : undefined);
+  const resolvedData = visibleHistoricalPerformance(data, !ready || isLoading, isError);
 
   return {
     winRate: resolvedData?.winRate ?? '—',

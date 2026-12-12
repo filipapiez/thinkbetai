@@ -1,4 +1,3 @@
-import { platformStats } from "../lib/platformStats";
 import type {
   ConversionGoal,
   FAQItem,
@@ -93,7 +92,6 @@ const cleanMetaDescription = (value: string) => {
 const trustMetrics: TrustMetric[] = [
   { label: "Public ledger", value: "CSV" },
   { label: "CLV capture", value: "Tracked" },
-  { label: "Qualified win rate", value: platformStats.qualifiedWinRateLabel },
   { label: "Responsible analysis", value: "No guarantees" },
 ];
 

@@ -1,4 +1,3 @@
-import { platformStats } from "../lib/platformStats";
 import { programmaticExpansionBlueprints } from "./programmaticExpansion";
 import { shouldRetireLocalizedBlueprint } from "./localizedBlueprintPolicy";
 import { isSocialBlueprintPath } from "./retiredBlueprintRedirects";
@@ -25,13 +24,6 @@ export const blueprintSupportedSports = [
   { label: "NASCAR", href: "/nascar-ai-predictions", markets: "Race winner, matchups, props" },
   { label: "Esports", href: "/esports-ai-predictions", markets: "Moneylines, maps, totals" },
 ];
-
-export const getBlueprintPerformanceMetrics = () => [
-  { label: "Qualified picks", raw: platformStats.totalQualified, value: platformStats.totalQualified?.toLocaleString() },
-  { label: "Qualified win rate", raw: platformStats.qualifiedWinRate, value: platformStats.qualifiedWinRateLabel },
-  { label: "Average confidence", raw: platformStats.averageConfidence, value: `${platformStats.averageConfidence}%` },
-  { label: "Best streak", raw: platformStats.streakBest, value: `${platformStats.streakBest}` },
-].filter((metric) => Number.isFinite(metric.raw) && !!metric.value && metric.raw > 0);
 
 export interface CTAConfig {
   label: string;
@@ -267,12 +259,7 @@ export const aiBettingPredictionsBlueprint: SeoBlueprint = {
   heroHeadline: "AI Betting Predictions Powered by Live Sports Data",
   heroSubheadline:
     "Find AI-powered betting predictions built from odds movement, player injuries, recent form, lineup news, historical performance and market trends. Review today's games in seconds with ThinkBetAI.",
-  heroTrust: [
-    { label: "Trusted by bettors", value: "15,000+" },
-    { label: "Historical qualified win rate", value: platformStats.qualifiedWinRateLabel },
-    { label: "Qualified picks tracked", value: "3,700+" },
-    { label: "Current win streak", value: `${platformStats.streakCurrent} wins` },
-  ],
+  heroTrust: [],
   primaryCTA: { label: "View Today's Predictions", href: "#today-predictions" },
   secondaryCTA: { label: "Analyze My Bet", href: "#analyze-bet" },
   intro: [
@@ -496,12 +483,7 @@ interface BlueprintDefinition {
   markets?: MarketKey[];
 }
 
-const commonTrustMetrics: TrustMetric[] = [
-  { label: "Trusted by bettors", value: "15,000+" },
-  { label: "Historical qualified win rate", value: platformStats.qualifiedWinRateLabel },
-  { label: "Qualified picks tracked", value: "3,700+" },
-  { label: "Current win streak", value: `${platformStats.streakCurrent} wins` },
-];
+const commonTrustMetrics: TrustMetric[] = [];
 
 const buildSeoSections = (definition: BlueprintDefinition): SeoSection[] => [
   {

@@ -20,7 +20,8 @@ interface Props { locale: Exclude<Locale, 'en'>; }
 const LocalizedIndex = ({ locale }: Props) => {
   const t = getTranslations(locale).homepage;
   const lp = (path: string) => getLocalePath(locale, path);
-  const { winRate, currentStreak } = useWinRate();
+  const { winRate, currentStreak, totalBets, isLoading: isLoadingWinRate } = useWinRate({ useFallback: false });
+  const hasRecord = !isLoadingWinRate && totalBets > 0;
 
   const [viewerCount, setViewerCount] = useState(847);
   useEffect(() => {
@@ -81,7 +82,7 @@ const LocalizedIndex = ({ locale }: Props) => {
                   <span className="text-xs md:text-sm font-semibold text-emerald-400">{t.liveBadge}</span>
                 </div>
                 <div className="hidden sm:block w-px h-4 bg-border" />
-                <span className="text-xs md:text-sm font-medium text-foreground"><span className="text-primary font-bold">{winRate}%</span> {t.winRate}</span>
+                {hasRecord && <span className="text-xs md:text-sm font-medium text-foreground"><span className="text-primary font-bold">{winRate}%</span> {t.winRate}</span>}
               </div>
 
               <h1 className="text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight mb-6 animate-slide-up leading-[1.1]">
@@ -135,7 +136,7 @@ const LocalizedIndex = ({ locale }: Props) => {
                 { value: '$2.4M+', label: t.statUserWinnings, sublabel: t.statTrackedYear, icon: DollarSign, color: 'text-amber-400' },
                 { value: `${currentStreak}`, label: t.statWinStreak, sublabel: t.statAndCounting, icon: TrendingUp, color: 'text-primary' },
                 { value: '15+', label: t.statSports, sublabel: t.statCoveredDaily, icon: Trophy, color: 'text-purple-400' },
-              ].map((stat, i) => (
+              ].filter(stat => hasRecord || (stat.label !== t.statWinRate && stat.label !== t.statWinStreak)).map((stat, i) => (
                 <div key={stat.label} className="relative group bg-card/50 border border-border/50 rounded-2xl p-6 text-center hover:border-primary/40 transition-all duration-300 animate-slide-up" style={{ animationDelay: `${i * 100}ms` }}>
                   <stat.icon className={`h-6 w-6 mx-auto mb-3 ${stat.color}`} />
                   <div className="text-3xl md:text-4xl font-extrabold text-foreground mb-1">{stat.value}</div>
