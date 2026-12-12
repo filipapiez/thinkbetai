@@ -89,7 +89,7 @@ const Index = () => {
         <section className="home-shell home-hero">
           <div className="home-intro">
             <p className="home-eyebrow"><span className="h-px w-5 bg-primary" />Sports, seen differently</p>
-            <h1>A clearer read<br /><span className="text-primary">on every game.</span></h1>
+            <h1>Smarter Picks.<br /><span className="text-primary">Bigger Wins.</span></h1>
             <p className="home-description">Compare the market. Understand the model.<br className="hidden sm:block" /> See the context behind your next pick.</p>
             <div className="flex flex-wrap items-center gap-5 mt-8">
               <Button size="lg" asChild className="home-button"><Link to="/games">Explore the platform <ArrowRight /></Link></Button>
