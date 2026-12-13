@@ -59,7 +59,7 @@ export default function SportsBettingPredictiveModelingPage() {
   </section>
   <section>
     <h2>Consistent Grading and Qualification Rules</h2>
-<p>Predictive models must be held accountable through rigorous tracking and consistent grading. Any performance figure presented by a modeling system should be accompanied by its sample size, date range, and qualification rules. ThinkBetAI is backed by a verified 83.3% win rate on qualified plays. By defining strict parameters for what constitutes a qualified play, the system filters out statistical noise and provides a clear, transparent view of its historical performance. This methodical grading process allows users to trust the data and the methodology behind it.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Making Your Own Informed Decisions</h2>
@@ -84,7 +84,7 @@ export default function SportsBettingPredictiveModelingPage() {
     <h3>How does ThinkBetAI handle fragmented sports data?</h3>
     <p>ThinkBetAI organizes fragmented inputs—such as statistics, injury news, and market prices—into one centralized, reviewable workflow.</p>
     <h3>What is a qualified play in sports betting?</h3>
-    <p>A qualified play is a specific prediction that meets a model's strict data requirements. ThinkBetAI has a verified 83.3% win rate on these qualified plays, tracked with transparent sample sizes and date ranges.</p>
+    <p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
     <h3>Why is it important to compare data with market-implied odds?</h3>
     <p>Comparing a model's probability estimates against market-implied odds helps identify mathematical differences between what the data suggests and what the market expects.</p>
   </section>

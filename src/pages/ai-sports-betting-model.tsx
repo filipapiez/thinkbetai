@@ -32,7 +32,7 @@ export default function AiSportsBettingModelPage() {
   </section>
   <section>
     <h2>Performance and Grading Transparency</h2>
-<p>Results should always be graded consistently. ThinkBetAI operates with full transparency, ensuring any performance figure is accompanied by its required context, including the sample size, date range, and specific qualification rules. The system is backed by a verified 83.3% win rate on qualified plays, demonstrating how strict qualification rules can refine your overall strategy.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Coverage Across Major Sports</h2>

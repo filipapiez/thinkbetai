@@ -12,7 +12,7 @@ export default function AiSportsPicksPage() {
   <header>
     <p>Data-Driven Betting Analysis</p>
     <h1>AI Sports Picks and Probability Analysis</h1>
-    <p>ThinkBetAI delivers AI-powered picks backed by an 83.3% win rate on qualified plays. Consolidate statistics, injury news, and market prices into a single, reviewable workflow.</p>
+    <p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
     <p><a href="https://thinkbetai.com">Explore ThinkBetAI</a></p>
   </header>
   <section>
@@ -24,7 +24,7 @@ export default function AiSportsPicksPage() {
   </section>
   <section>
     <h2>Verified Win Rates and Transparent Grading</h2>
-<p>Performance transparency requires consistent grading and clear qualification rules. ThinkBetAI operates with a verified 83.3% win rate on qualified plays. To ensure users understand the context behind this metric, every performance figure presented within the platform is accompanied by its underlying sample size, date range, and the specific rules used to qualify the play. Results are graded consistently to maintain analytical integrity.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Coverage Across Major Sports Leagues</h2>
@@ -52,7 +52,7 @@ export default function AiSportsPicksPage() {
     <h3>What sports does ThinkBetAI cover?</h3>
     <p>ThinkBetAI provides AI-powered picks and analysis for every major sport, including comprehensive coverage of the NFL, NBA, and UFC.</p>
     <h3>What is the historical win rate of ThinkBetAI's qualified plays?</h3>
-    <p>ThinkBetAI operates with a verified 83.3% win rate on qualified plays. All performance figures include the accompanying sample size, date range, and qualification rules used for consistent grading.</p>
+    <p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
     <h3>Does ThinkBetAI guarantee winning sports bets?</h3>
     <p>No. ThinkBetAI focuses purely on probability rather than certainty. No mathematical model removes uncertainty from sports; the platform is designed to help users review data clearly and make their own informed decisions.</p>
     <h3>How does the platform handle changing market prices and injuries?</h3>

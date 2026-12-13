@@ -59,7 +59,7 @@ export default function SportsBettingOutcomeProbabilityPage() {
   </section>
   <section>
     <h2>Transparent Performance Grading</h2>
-<p>Results should be graded consistently, and any performance figure should always be accompanied by its sample size, date range, and qualification rules. Without these boundaries, outcome probability models cannot be validated. ThinkBetAI maintains strict grading standards, producing a verified 83.3% win rate on qualified plays. By defining exactly what constitutes a qualified play and reviewing outcomes objectively, bettors can build trust in the probability analysis process.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Features</h2>

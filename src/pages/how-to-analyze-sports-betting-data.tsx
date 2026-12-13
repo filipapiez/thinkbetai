@@ -36,7 +36,7 @@ export default function HowToAnalyzeSportsBettingDataPage() {
   </section>
   <section>
     <h2>Grade Your Results Consistently</h2>
-<p>Analyzing data before a game is only half the process; you must also evaluate your predictions after the event concludes. Results should be graded consistently to determine the true efficacy of your analysis. Any performance figure you review must be accompanied by its sample size, date range, and strict qualification rules. ThinkBetAI models this transparency with a verified 83.3% win rate on qualified plays. By maintaining clear grading rules, you can accurately identify which analytical methods are working and which require adjustment, avoiding the trap of small sample size bias.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Make Informed, Data-Backed Decisions</h2>
@@ -48,7 +48,6 @@ export default function HowToAnalyzeSportsBettingDataPage() {
       <li><strong>Unified Data Workflow</strong> — Organize statistics, injury news, and market prices into one seamlessly reviewable location.</li>
       <li><strong>Probability Analysis</strong> — Compare your available data against market-implied odds to find true value rather than chasing certainty.</li>
       <li><strong>Contextual Reliability</strong> — Understand the specific underlying factors that can make a probability estimate more or less reliable.</li>
-      <li><strong>Consistent Grading</strong> — Track performance accurately with transparent sample sizes, date ranges, and a verified 83.3% win rate on qualified plays.</li>
     </ul>
   </section>
   <section>

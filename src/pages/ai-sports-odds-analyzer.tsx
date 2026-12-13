@@ -32,7 +32,7 @@ export default function AiSportsOddsAnalyzerPage() {
   </section>
   <section>
     <h2>Transparent Grading and Performance</h2>
-<p>A reliable AI sports odds analyzer must be accountable for its historical performance. At ThinkBetAI, results are graded consistently. Any performance figure presented by our system is accompanied by its required context: the sample size, the specific date range, and the qualification rules used for those predictions. This strict grading methodology backs our verified 83.3% win rate on qualified plays, ensuring that users have a clear, honest view of how the system has performed under specific, documented conditions.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Coverage Across Major Sports</h2>
@@ -59,8 +59,8 @@ export default function AiSportsOddsAnalyzerPage() {
     <p>No. No model removes uncertainty from sports. ThinkBetAI focuses strictly on probability rather than certainty, providing data to help you make informed decisions.</p>
     <h3>What sports can I analyze with this tool?</h3>
     <p>ThinkBetAI provides AI-powered analysis and picks across every major sport, including comprehensive coverage for the NFL, NBA, and UFC.</p>
-    <h3>How is the 83.3% win rate calculated?</h3>
-    <p>The 83.3% win rate applies exclusively to qualified plays. All results are graded consistently, and every performance figure is accompanied by its specific sample size, date range, and qualification rules.</p>
+    <h3>How can I review recorded performance?</h3>
+    <p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
     <h3>Why is it important to consolidate sports data?</h3>
     <p>Sports analysis is often fragmented. By organizing statistics, injury news, and market prices into one workflow, you can review the data more clearly without switching between multiple platforms.</p>
   </section>

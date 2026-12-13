@@ -1,4 +1,4 @@
-const jsonLd = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What sports does the AI sports betting system cover?","acceptedAnswer":{"@type":"Answer","text":"ThinkBetAI provides AI-powered picks and analysis across the NFL, NBA, UFC, and every major sport."}},{"@type":"Question","name":"How does the system evaluate odds?","acceptedAnswer":{"@type":"Answer","text":"The system compares available sports data—such as statistics and injury news—against market-implied odds to explain the factors that make an estimate more or less reliable."}},{"@type":"Question","name":"Does the system guarantee a win?","acceptedAnswer":{"@type":"Answer","text":"No. No model removes uncertainty from sports. ThinkBetAI focuses on probability rather than certainty to help you make your own informed decisions."}},{"@type":"Question","name":"What is the win rate of the qualified plays?","acceptedAnswer":{"@type":"Answer","text":"ThinkBetAI is backed by a verified 83.3% win rate on qualified plays. All performance figures include the sample size, date range, and specific qualification rules for complete transparency."}},{"@type":"Question","name":"How does ThinkBetAI organize sports data?","acceptedAnswer":{"@type":"Answer","text":"The platform consolidates fragmented inputs—like scattered statistics, injury news, and market prices—into one reviewable workflow so you can analyze all your data in a single location."}}]};
+const jsonLd = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What sports does the AI sports betting system cover?","acceptedAnswer":{"@type":"Answer","text":"ThinkBetAI provides AI-powered picks and analysis across the NFL, NBA, UFC, and every major sport."}},{"@type":"Question","name":"How does the system evaluate odds?","acceptedAnswer":{"@type":"Answer","text":"The system compares available sports data—such as statistics and injury news—against market-implied odds to explain the factors that make an estimate more or less reliable."}},{"@type":"Question","name":"Does the system guarantee a win?","acceptedAnswer":{"@type":"Answer","text":"No. No model removes uncertainty from sports. ThinkBetAI focuses on probability rather than certainty to help you make your own informed decisions."}},{"@type":"Question","name":"What is the win rate of the qualified plays?","acceptedAnswer":{"@type":"Answer","text":"See every graded pick and how we measure results on the Track Record page."}},{"@type":"Question","name":"How does ThinkBetAI organize sports data?","acceptedAnswer":{"@type":"Answer","text":"The platform consolidates fragmented inputs—like scattered statistics, injury news, and market prices—into one reviewable workflow so you can analyze all your data in a single location."}}]};
 
 export default function AiSportsBettingSystemPage() {
   return (
@@ -36,7 +36,7 @@ export default function AiSportsBettingSystemPage() {
   </section>
   <section>
     <h2>Transparent Grading and Performance Tracking</h2>
-<p>Results should be graded consistently. ThinkBetAI is backed by a verified 83.3% win rate on qualified plays. Crucially, every performance figure produced by the system is accompanied by its specific sample size, date range, and qualification rules. We believe in transparency so you can accurately assess historical data without ambiguity.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Reviewable Workflows for Informed Decisions</h2>
@@ -59,7 +59,7 @@ export default function AiSportsBettingSystemPage() {
     <h3>Does the system guarantee a win?</h3>
     <p>No. No model removes uncertainty from sports. ThinkBetAI focuses on probability rather than certainty to help you make your own informed decisions.</p>
     <h3>What is the win rate of the qualified plays?</h3>
-    <p>ThinkBetAI is backed by a verified 83.3% win rate on qualified plays. All performance figures include the sample size, date range, and specific qualification rules for complete transparency.</p>
+    <p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
     <h3>How does ThinkBetAI organize sports data?</h3>
     <p>The platform consolidates fragmented inputs—like scattered statistics, injury news, and market prices—into one reviewable workflow so you can analyze all your data in a single location.</p>
   </section>

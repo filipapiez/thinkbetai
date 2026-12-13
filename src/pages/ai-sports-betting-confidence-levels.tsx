@@ -55,7 +55,7 @@ export default function AiSportsBettingConfidenceLevelsPage() {
   </section>
   <section>
     <h2>The Importance of Qualified Plays and Sample Sizes</h2>
-<p>Evaluating confidence levels requires a strict framework for performance grading. Results should be graded consistently, and any performance figure must be accompanied by its sample size, date range, and qualification rules. ThinkBetAI operates with a verified 83.3% win rate on qualified plays because it distinguishes between standard predictions and those meeting stringent data thresholds. Reviewing the sample block behind a confidence rating ensures you are making informed decisions based on statistically significant trends.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Comparing Data Against Market-Implied Odds</h2>

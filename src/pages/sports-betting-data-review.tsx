@@ -59,7 +59,7 @@ export default function SportsBettingDataReviewPage() {
   </section>
   <section>
     <h2>Transparent Grading and Qualified Plays</h2>
-<p>Accurate data review relies heavily on transparent performance tracking. Results should be graded consistently so you know exactly how past data was evaluated. Every performance figure presented by ThinkBetAI is accompanied by its sample size, date range, and qualification rules. Operating on these transparent principles, ThinkBetAI is backed by a verified 83.3% win rate on qualified plays, ensuring that the historical data you review is rigorously tested.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Features</h2>
@@ -79,7 +79,7 @@ export default function SportsBettingDataReviewPage() {
     <h3>How does ThinkBetAI evaluate matchup reliability?</h3>
     <p>The platform compares available data with market-implied odds and explicitly explains the factors that make a specific probability estimate more or less reliable.</p>
     <h3>How are performance figures and past results graded?</h3>
-    <p>Results are graded consistently. Every performance figure includes its exact sample size, date range, and specific qualification rules. ThinkBetAI relies on this transparent grading for its verified 83.3% win rate on qualified plays.</p>
+    <p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Related</h2>

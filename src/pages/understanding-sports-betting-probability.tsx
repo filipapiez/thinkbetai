@@ -55,7 +55,7 @@ export default function UnderstandingSportsBettingProbabilityPage() {
   </section>
   <section>
     <h2>Evaluating Performance and Sample Sizes</h2>
-<p>Understanding probability also means understanding how to grade results accurately over time. Any performance figure in sports analytics should be accompanied by its sample size, specific date range, and strict qualification rules. For example, ThinkBetAI features a verified 83.3% win rate on qualified plays. This figure is tracked through consistent grading, ensuring that users can transparently review past performance and understand the exact parameters that qualify a specific play.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Using AI to Make Informed Decisions</h2>

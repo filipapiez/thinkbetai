@@ -1,4 +1,4 @@
-const jsonLd = {"@context":"https://schema.org","@type":"WebPage","name":"AI Generated Sports Picks Rooted in Probability","description":"Get AI generated sports picks across the NFL, NBA, and UFC. Compare fragmented data against market-implied odds with a verified 83.3% win rate on qualified plays.","publisher":{"@type":"Organization","name":"ThinkBetAI","url":"https://thinkbetai.com"}};
+const jsonLd = {"@context":"https://schema.org","@type":"WebPage","name":"AI Generated Sports Picks Rooted in Probability","description":"See every graded pick and how we measure results on the Track Record page.","publisher":{"@type":"Organization","name":"ThinkBetAI","url":"https://thinkbetai.com"}};
 
 export default function AiGeneratedSportsPicksPage() {
   return (
@@ -32,7 +32,7 @@ export default function AiGeneratedSportsPicksPage() {
   </section>
   <section>
     <h2>Consistent Grading and Verified Performance</h2>
-<p>Transparency in performance tracking is essential for any sports data tool. Results should be graded consistently, and any performance figure must be accompanied by strict context. ThinkBetAI is backed by a verified 83.3% win rate on qualified plays. However, we emphasize that any performance metric requires full disclosure of its sample size, date range, and the qualification rules that define a valid play. AI generated sports picks are only as reliable as the grading system used to evaluate them. By strictly defining what constitutes a qualified play and logging results without bias, users can clearly review past performance and understand how the system adapts to different market conditions over time.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Analyzing the NFL, NBA, UFC, and Major Sports</h2>
@@ -45,7 +45,6 @@ export default function AiGeneratedSportsPicksPage() {
   <section>
     <h2>Features</h2>
     <ul>
-      <li><strong>Verified 83.3% Win Rate</strong> — Backed by a verified 83.3% win rate on qualified plays, accompanied by clear sample sizes, date ranges, and strict qualification rules.</li>
       <li><strong>Market-Implied Odds Comparison</strong> — Automatically compares organized statistical inputs against current market-implied odds to find mathematical disparities.</li>
       <li><strong>Probability Engine</strong> — Focuses on the mathematical likelihood of outcomes, explaining the specific factors that can make an estimate more or less reliable.</li>
       <li><strong>Multi-Sport Coverage</strong> — Delivers AI-powered analysis tailored to the unique variables of the NFL, NBA, UFC, and every major sport.</li>
@@ -59,7 +58,7 @@ export default function AiGeneratedSportsPicksPage() {
     <h3>Are AI sports picks guaranteed to win?</h3>
     <p>No. No model removes uncertainty from sports. ThinkBetAI focuses entirely on probability rather than certainty, explaining the factors that make an estimate more or less reliable so you can make an informed decision.</p>
     <h3>What is the historical performance of ThinkBetAI's qualified plays?</h3>
-    <p>ThinkBetAI is backed by a verified 83.3% win rate on qualified plays. We believe that any performance figure should be accompanied by its sample, date range, and the specific qualification rules used to grade it consistently.</p>
+    <p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
     <h3>Which sports are covered by the AI picks?</h3>
     <p>ThinkBetAI provides AI-powered picks across the NFL, NBA, UFC, and every major sport, tailoring its data inputs to the unique rules and statistical frameworks of each league.</p>
     <h3>Why is it important to compare data against market-implied odds?</h3>

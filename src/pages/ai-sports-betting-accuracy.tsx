@@ -1,4 +1,4 @@
-const jsonLd = {"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://thinkbetai.com/ai-sports-betting-accuracy","url":"https://thinkbetai.com/ai-sports-betting-accuracy","name":"Evaluating AI Sports Betting Accuracy and Probability","description":"Understand how to evaluate AI sports betting accuracy. ThinkBetAI uses probability and transparent grading to analyze data against market-implied odds.","publisher":{"@type":"Organization","name":"ThinkBetAI","url":"https://thinkbetai.com"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does ThinkBetAI measure its betting accuracy?","acceptedAnswer":{"@type":"Answer","text":"ThinkBetAI measures accuracy through rigorous, transparent standards. It is backed by a verified 83.3% win rate on qualified plays. Any performance figure provided is accompanied by its exact sample size, date range, and the specific qualification rules used to grade the results."}},{"@type":"Question","name":"Does AI remove the uncertainty from sports betting?","acceptedAnswer":{"@type":"Answer","text":"No. No model removes uncertainty from sports. ThinkBetAI explicitly focuses on probability rather than certainty, helping users evaluate the likelihood of outcomes rather than promising guaranteed results."}},{"@type":"Question","name":"What kind of data does the AI organize to improve accuracy?","acceptedAnswer":{"@type":"Answer","text":"Sports analysis is often fragmented, with statistics in one place, injury news in another, and market prices somewhere else. ThinkBetAI is designed to organize all of those disparate inputs into one reviewable workflow for clearer analysis."}},{"@type":"Question","name":"Why is it important to compare data to market-implied odds?","acceptedAnswer":{"@type":"Answer","text":"Comparing available data against market-implied odds is crucial for identifying value. It helps you understand what the market expects to happen versus what the statistical probability suggests, and the AI explains the factors that make those estimates more or less reliable."}},{"@type":"Question","name":"Which sports can I analyze using this methodology?","acceptedAnswer":{"@type":"Answer","text":"ThinkBetAI provides AI-powered picks and data organization across the NFL, NBA, UFC, and every major sport, applying the same consistent grading and probability logic to each."}}]}]};
+const jsonLd = {"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://thinkbetai.com/ai-sports-betting-accuracy","url":"https://thinkbetai.com/ai-sports-betting-accuracy","name":"Evaluating AI Sports Betting Accuracy and Probability","description":"Understand how to evaluate AI sports betting accuracy. ThinkBetAI uses probability and transparent grading to analyze data against market-implied odds.","publisher":{"@type":"Organization","name":"ThinkBetAI","url":"https://thinkbetai.com"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does ThinkBetAI measure its betting accuracy?","acceptedAnswer":{"@type":"Answer","text":"See every graded pick and how we measure results on the Track Record page."}},{"@type":"Question","name":"Does AI remove the uncertainty from sports betting?","acceptedAnswer":{"@type":"Answer","text":"No. No model removes uncertainty from sports. ThinkBetAI explicitly focuses on probability rather than certainty, helping users evaluate the likelihood of outcomes rather than promising guaranteed results."}},{"@type":"Question","name":"What kind of data does the AI organize to improve accuracy?","acceptedAnswer":{"@type":"Answer","text":"Sports analysis is often fragmented, with statistics in one place, injury news in another, and market prices somewhere else. ThinkBetAI is designed to organize all of those disparate inputs into one reviewable workflow for clearer analysis."}},{"@type":"Question","name":"Why is it important to compare data to market-implied odds?","acceptedAnswer":{"@type":"Answer","text":"Comparing available data against market-implied odds is crucial for identifying value. It helps you understand what the market expects to happen versus what the statistical probability suggests, and the AI explains the factors that make those estimates more or less reliable."}},{"@type":"Question","name":"Which sports can I analyze using this methodology?","acceptedAnswer":{"@type":"Answer","text":"ThinkBetAI provides AI-powered picks and data organization across the NFL, NBA, UFC, and every major sport, applying the same consistent grading and probability logic to each."}}]}]};
 
 export default function AiSportsBettingAccuracyPage() {
   return (
@@ -20,7 +20,7 @@ export default function AiSportsBettingAccuracyPage() {
   </section>
   <section>
     <h2>The Foundation of AI Betting Accuracy</h2>
-<p>Measuring AI sports betting accuracy requires strict definitions of what constitutes a valid prediction. Without clear qualification rules, performance metrics lack the context necessary for rigorous analysis. At ThinkBetAI, accuracy is evaluated by tracking specific, rule-based criteria rather than arbitrary selections. This methodology has resulted in a verified 83.3% win rate on qualified plays. Establishing a high standard for accuracy means demanding that every performance figure is accompanied by its corresponding sample size, exact date range, and the specific qualification rules that generated the play. This transparent approach ensures that users can objectively evaluate the historical reliability of the system's outputs.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Probability Versus Certainty in Sports Analysis</h2>
@@ -45,7 +45,6 @@ export default function AiSportsBettingAccuracyPage() {
   <section>
     <h2>Features</h2>
     <ul>
-      <li><strong>Verified Performance Tracking</strong> — Backed by a verified 83.3% win rate on qualified plays, with all performance figures accompanied by their sample, date range, and qualification rules.</li>
       <li><strong>Probability-Focused AI</strong> — Focuses on probability rather than certainty, explaining the specific factors that make an estimate more or less reliable.</li>
       <li><strong>Unified Data Workflow</strong> — Organizes fragmented inputs—statistics, injury news, and market prices—into one centralized and reviewable workflow.</li>
       <li><strong>Market-Implied Odds Comparison</strong> — Compares aggregated statistical data directly against market-implied odds to help you make informed decisions.</li>
@@ -54,7 +53,7 @@ export default function AiSportsBettingAccuracyPage() {
   <section>
     <h2>Frequently asked questions</h2>
     <h3>How does ThinkBetAI measure its betting accuracy?</h3>
-    <p>ThinkBetAI measures accuracy through rigorous, transparent standards. It is backed by a verified 83.3% win rate on qualified plays. Any performance figure provided is accompanied by its exact sample size, date range, and the specific qualification rules used to grade the results.</p>
+    <p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
     <h3>Does AI remove the uncertainty from sports betting?</h3>
     <p>No. No model removes uncertainty from sports. ThinkBetAI explicitly focuses on probability rather than certainty, helping users evaluate the likelihood of outcomes rather than promising guaranteed results.</p>
     <h3>What kind of data does the AI organize to improve accuracy?</h3>
@@ -76,7 +75,7 @@ export default function AiSportsBettingAccuracyPage() {
   </section>
   <section>
     <h2>Evaluate Probability. Stop Guessing.</h2>
-    <p>Review sports data more clearly with AI-powered picks backed by a verified 83.3% win rate on qualified plays. Start analyzing your data in one unified workflow today.</p>
+    <p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
     <p><a href="https://thinkbetai.com/sports-betting-research-tool">Start Analyzing Now</a></p>
   </section>
 </article>` }} />

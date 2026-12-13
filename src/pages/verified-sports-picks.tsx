@@ -1,4 +1,4 @@
-const jsonLd = {"@context":"https://schema.org","@type":"WebPage","name":"Verified Sports Picks: 83.3% Win Rate on Qualified Plays","description":"Access verified sports picks for NFL, NBA, and UFC based on probability and market-implied odds, backed by an 83.3% win rate on qualified plays.","publisher":{"@type":"Organization","name":"ThinkBetAI","url":"https://thinkbetai.com"}};
+const jsonLd = {"@context":"https://schema.org","@type":"WebPage","name":"Verified Sports Picks: Transparent Grading","description":"See every graded pick and how we measure results on the Track Record page.","publisher":{"@type":"Organization","name":"ThinkBetAI","url":"https://thinkbetai.com"}};
 
 export default function VerifiedSportsPicksPage() {
   return (
@@ -12,15 +12,15 @@ export default function VerifiedSportsPicksPage() {
   <header>
     <p>Consistent Performance Tracking</p>
     <h1>Verified Sports Picks Backed by Transparent Grading</h1>
-    <p>Stop guessing. Start analyzing. ThinkBetAI provides AI-powered picks across NFL, NBA, UFC, and every major sport, featuring a verified 83.3% win rate on qualified plays.</p>
+    <p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
     <p><a href="https://thinkbetai.com/ai-sports-picks">View AI Sports Picks</a></p>
   </header>
   <section>
-<p>Evaluating sports performance requires transparent data and strict qualification rules. ThinkBetAI delivers verified sports picks by organizing fragmented statistics, injury news, and market prices into one reviewable workflow. Every performance figure we share is accompanied by its specific sample size, date range, and qualification rules, ensuring you have the exact context behind our 83.3% win rate on qualified plays. Our goal is simple: help people review sports data more clearly and make their own informed decisions.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Consistent Grading for Every Verified Pick</h2>
-<p>Sports analysis often lacks consistency when it comes to tracking results. At ThinkBetAI, we ensure that our results are graded consistently across the board. Whenever we present a performance figure, it is accompanied by its specific sample size, the exact date range in which the data was collected, and the strict qualification rules that define a verified play. This transparent approach allows you to review sports data more clearly, ensuring you understand exactly how our 83.3% win rate on qualified plays is calculated and maintained over time.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Evaluating Market-Implied Odds</h2>
@@ -41,7 +41,6 @@ export default function VerifiedSportsPicksPage() {
   <section>
     <h2>Features</h2>
     <ul>
-      <li><strong>83.3% Win Rate</strong> — Backed by a verified 83.3% win rate specifically tracked on qualified plays.</li>
       <li><strong>Transparent Grading</strong> — Any performance figure is accompanied by its sample, date range, and qualification rules.</li>
       <li><strong>Odds Comparison</strong> — Compares all available data directly with market-implied odds to explain estimate reliability.</li>
       <li><strong>Unified Workflow</strong> — Organizes fragmented statistics, injury news, and market prices into a single reviewable location.</li>
@@ -50,7 +49,7 @@ export default function VerifiedSportsPicksPage() {
   <section>
     <h2>Frequently asked questions</h2>
     <h3>What is the verified win rate for ThinkBetAI?</h3>
-    <p>ThinkBetAI is backed by a verified 83.3% win rate on qualified plays.</p>
+    <p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
     <h3>Which sports are covered by your AI-powered picks?</h3>
     <p>We provide AI-powered picks across the NFL, NBA, UFC, and every major sport.</p>
     <h3>Are these sports picks guaranteed to win?</h3>

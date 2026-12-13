@@ -32,7 +32,7 @@ export default function AiSportsBettingSoftwarePage() {
   </section>
   <section>
     <h2>Verified Grading and Performance</h2>
-<p>Accountability is critical when evaluating any sports analysis system. Results should be graded consistently. ThinkBetAI is backed by a verified 83.3% win rate on qualified plays. Furthermore, any performance figure presented within our platform is strictly accompanied by its sample size, date range, and the qualification rules used to log the play. This transparent tracking allows you to properly contextualize the historical performance of the AI.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Coverage Across Major Sports</h2>
@@ -47,7 +47,6 @@ export default function AiSportsBettingSoftwarePage() {
     <ul>
       <li><strong>Data Consolidation</strong> — Organizes fragmented inputs like statistics, injury news, and market prices into one distinct workflow.</li>
       <li><strong>Probability Focus</strong> — Compares matchup data directly with market-implied odds to highlight probability rather than claiming certainty.</li>
-      <li><strong>Transparent Grading</strong> — Tracks a verified 83.3% win rate on qualified plays, accompanied by sample size, date ranges, and qualification rules.</li>
       <li><strong>Multi-Sport Analysis</strong> — Delivers AI-powered insights across NFL, NBA, UFC, and all other major sports.</li>
     </ul>
   </section>
@@ -60,7 +59,7 @@ export default function AiSportsBettingSoftwarePage() {
     <h3>What sports does the software analyze?</h3>
     <p>ThinkBetAI provides AI-powered picks and probability analysis across every major sport, including the NFL, NBA, and UFC.</p>
     <h3>How is the historical performance of the AI graded?</h3>
-    <p>Results are graded consistently and transparently. ThinkBetAI maintains a verified 83.3% win rate on qualified plays, and every performance figure is shown alongside its sample size, date range, and qualification rules.</p>
+    <p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
     <h3>Will the software tell me why a certain pick is highlighted?</h3>
     <p>Yes. Beyond just comparing data against market-implied odds, ThinkBetAI explains the specific factors that make a given estimate more or less reliable.</p>
   </section>

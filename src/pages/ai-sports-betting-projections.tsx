@@ -55,7 +55,7 @@ export default function AiSportsBettingProjectionsPage() {
   </section>
   <section>
     <h2>Transparent Grading and Verified Results</h2>
-<p>Any performance figure in sports betting should be accompanied by its sample size, date range, and qualification rules. Results must be graded consistently to provide an accurate picture of a model's long-term viability. ThinkBetAI provides AI-powered picks backed by a verified 83.3% win rate on qualified plays. By adhering to strict, transparent grading standards, the platform ensures that users can objectively review the historical performance of the projections. This transparency is critical for evaluating the effectiveness of any AI sports betting model over time.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>A Unified Workflow for Matchup Research</h2>
@@ -66,7 +66,6 @@ export default function AiSportsBettingProjectionsPage() {
     <ul>
       <li><strong>Consolidated Data Inputs</strong> Organizes statistics, injury news, and market prices into a single, reviewable workflow for streamlined analysis.</li>
       <li><strong>Market-Implied Odds Comparison</strong> Compares available data with market-implied odds to explain the factors that make a projection more or less reliable.</li>
-      <li><strong>Transparent Performance Grading</strong> Verified 83.3% win rate on qualified plays, accompanied by sample sizes, date ranges, and strict qualification rules.</li>
       <li><strong>Multi-Sport Coverage</strong> Generates data-driven projections for the NFL, NBA, MLB, NHL, UFC, and major soccer leagues.</li>
     </ul>
   </section>
@@ -79,7 +78,7 @@ export default function AiSportsBettingProjectionsPage() {
     <h3>How does the AI handle injury news and statistics?</h3>
     <p>The platform is designed to organize fragmented inputs—including statistics, injury news, and market prices—into one reviewable workflow, ensuring all relevant data is factored into the projection.</p>
     <h3>How are the results of the projections graded?</h3>
-    <p>Results are graded consistently. Any performance figure is accompanied by its sample size, date range, and specific qualification rules. ThinkBetAI is backed by a verified 83.3% win rate on qualified plays.</p>
+    <p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
     <h3>Why is comparing projections to market-implied odds important?</h3>
     <p>Comparing available data with market-implied odds helps explain the factors that make an estimate more or less reliable, allowing you to clearly review the data before making a decision.</p>
   </section>

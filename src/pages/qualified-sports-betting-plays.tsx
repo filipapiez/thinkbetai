@@ -1,4 +1,4 @@
-const jsonLd = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a qualified play in sports betting?","acceptedAnswer":{"@type":"Answer","text":"A qualified play is a specific matchup or prediction that meets predetermined, rule-based criteria for data validity and probability before a decision is made."}},{"@type":"Question","name":"Are results guaranteed with qualified plays?","acceptedAnswer":{"@type":"Answer","text":"No. No model removes uncertainty from sports, and results are not guaranteed. The product focuses purely on probability rather than certainty."}},{"@type":"Question","name":"What is the historical win rate for qualified plays on ThinkBetAI?","acceptedAnswer":{"@type":"Answer","text":"ThinkBetAI is backed by a verified 83.3% win rate on qualified plays, and all performance figures are accompanied by their specific sample size, date range, and qualification rules."}},{"@type":"Question","name":"Does the software account for player injuries?","acceptedAnswer":{"@type":"Answer","text":"Yes. ThinkBetAI is designed to organize fragmented inputs—including statistics, injury news, and market prices—into one reviewable workflow."}},{"@type":"Question","name":"Which sports does ThinkBetAI analyze for qualified plays?","acceptedAnswer":{"@type":"Answer","text":"The platform provides AI-powered analysis and picks across the NFL, NBA, MLB, NHL, UFC, soccer, and every major sport."}}]};
+const jsonLd = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a qualified play in sports betting?","acceptedAnswer":{"@type":"Answer","text":"A qualified play is a specific matchup or prediction that meets predetermined, rule-based criteria for data validity and probability before a decision is made."}},{"@type":"Question","name":"Are results guaranteed with qualified plays?","acceptedAnswer":{"@type":"Answer","text":"No. No model removes uncertainty from sports, and results are not guaranteed. The product focuses purely on probability rather than certainty."}},{"@type":"Question","name":"What is the historical win rate for qualified plays on ThinkBetAI?","acceptedAnswer":{"@type":"Answer","text":"See every graded pick and how we measure results on the Track Record page."}},{"@type":"Question","name":"Does the software account for player injuries?","acceptedAnswer":{"@type":"Answer","text":"Yes. ThinkBetAI is designed to organize fragmented inputs—including statistics, injury news, and market prices—into one reviewable workflow."}},{"@type":"Question","name":"Which sports does ThinkBetAI analyze for qualified plays?","acceptedAnswer":{"@type":"Answer","text":"The platform provides AI-powered analysis and picks across the NFL, NBA, MLB, NHL, UFC, soccer, and every major sport."}}]};
 
 export default function QualifiedSportsBettingPlaysPage() {
   return (
@@ -51,7 +51,7 @@ export default function QualifiedSportsBettingPlaysPage() {
   </section>
   <section>
     <h2>Transparent Grading and Qualification Rules</h2>
-<p>Results should be graded consistently, and any performance figure should be accompanied by its sample, date range and qualification rules. ThinkBetAI operates with full transparency, backed by a verified 83.3% win rate on qualified plays. This level of clarity is critical because isolated results do not define analytical success. By explicitly defining the exact qualification rules required to trigger a play, the system prevents retroactive adjustments. Bettors can review the exact date ranges and sample sizes to understand how the AI model evaluates historical performance metrics.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Evaluating Probability Over Certainty</h2>
@@ -77,7 +77,7 @@ export default function QualifiedSportsBettingPlaysPage() {
     <h3>Are results guaranteed with qualified plays?</h3>
     <p>No. No model removes uncertainty from sports, and results are not guaranteed. The product focuses purely on probability rather than certainty.</p>
     <h3>What is the historical win rate for qualified plays on ThinkBetAI?</h3>
-    <p>ThinkBetAI is backed by a verified 83.3% win rate on qualified plays, and all performance figures are accompanied by their specific sample size, date range, and qualification rules.</p>
+    <p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
     <h3>Does the software account for player injuries?</h3>
     <p>Yes. ThinkBetAI is designed to organize fragmented inputs—including statistics, injury news, and market prices—into one reviewable workflow.</p>
     <h3>Which sports does ThinkBetAI analyze for qualified plays?</h3>
@@ -90,7 +90,7 @@ export default function QualifiedSportsBettingPlaysPage() {
       <li><a href="https://thinkbetai.com/probability-based-sports-betting">probability rather than certainty</a></li>
       <li><a href="https://thinkbetai.com/sports-betting-market-implied-probability">market-implied odds</a></li>
       <li><a href="https://thinkbetai.com/grading-sports-betting-results">graded consistently</a></li>
-      <li><a href="https://thinkbetai.com/ai-sports-betting-win-rate">verified 83.3% win rate</a></li>
+      <li><a href="https://thinkbetai.com/ai-sports-betting-win-rate">recorded performance</a></li>
     </ul>
   </section>
   <section>

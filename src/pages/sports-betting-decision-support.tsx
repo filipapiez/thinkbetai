@@ -1,4 +1,4 @@
-const jsonLd = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is an AI sports betting decision support system?","acceptedAnswer":{"@type":"Answer","text":"A sports betting decision support system is a tool that organizes fragmented inputs—such as statistics, injury news, and market prices—into a single workflow. This helps you review the data clearly and make informed, data-driven decisions."}},{"@type":"Question","name":"Does ThinkBetAI guarantee winning picks?","acceptedAnswer":{"@type":"Answer","text":"No. No model removes uncertainty from sports. ThinkBetAI focuses entirely on probability rather than certainty, explaining the factors that make an estimate more or less reliable so you can understand the variance."}},{"@type":"Question","name":"How does ThinkBetAI compare odds?","acceptedAnswer":{"@type":"Answer","text":"The platform analyzes available sports data and compares it directly with market-implied odds. This comparison helps you see how the statistical probability of an event measures up against the expectations set by current market prices."}},{"@type":"Question","name":"What sports does the decision support system cover?","acceptedAnswer":{"@type":"Answer","text":"ThinkBetAI provides AI-powered picks and organized data workflows across every major sport, including comprehensive coverage for the NFL, NBA, and UFC."}},{"@type":"Question","name":"How are results graded on the platform?","acceptedAnswer":{"@type":"Answer","text":"Results are graded consistently and transparently. Any performance figure, such as the verified 83.3% win rate on qualified plays, is always accompanied by its specific sample size, date range, and the qualification rules required for the play."}}]};
+const jsonLd = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is an AI sports betting decision support system?","acceptedAnswer":{"@type":"Answer","text":"A sports betting decision support system is a tool that organizes fragmented inputs—such as statistics, injury news, and market prices—into a single workflow. This helps you review the data clearly and make informed, data-driven decisions."}},{"@type":"Question","name":"Does ThinkBetAI guarantee winning picks?","acceptedAnswer":{"@type":"Answer","text":"No. No model removes uncertainty from sports. ThinkBetAI focuses entirely on probability rather than certainty, explaining the factors that make an estimate more or less reliable so you can understand the variance."}},{"@type":"Question","name":"How does ThinkBetAI compare odds?","acceptedAnswer":{"@type":"Answer","text":"The platform analyzes available sports data and compares it directly with market-implied odds. This comparison helps you see how the statistical probability of an event measures up against the expectations set by current market prices."}},{"@type":"Question","name":"What sports does the decision support system cover?","acceptedAnswer":{"@type":"Answer","text":"ThinkBetAI provides AI-powered picks and organized data workflows across every major sport, including comprehensive coverage for the NFL, NBA, and UFC."}},{"@type":"Question","name":"How are results graded on the platform?","acceptedAnswer":{"@type":"Answer","text":"See every graded pick and how we measure results on the Track Record page."}}]};
 
 export default function SportsBettingDecisionSupportPage() {
   return (
@@ -36,7 +36,7 @@ export default function SportsBettingDecisionSupportPage() {
   </section>
   <section>
     <h2>Evaluating Decisions With Transparent Grading</h2>
-<p>Decision support does not end once a play is made; evaluating the outcome is equally important for long-term refinement. Results should be graded consistently, and any performance figure must be accompanied by strict context. ThinkBetAI provides AI-powered picks backed by a verified 83.3% win rate on qualified plays. To ensure transparency, any performance metric evaluated within the system is accompanied by its specific sample size, date range, and the qualification rules required to register the play. This rigorous grading process ensures that you are measuring your decision-making against clear, objective standards.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Coverage Across Every Major Sport</h2>
@@ -52,7 +52,6 @@ export default function SportsBettingDecisionSupportPage() {
       <li><strong>Data Consolidation</strong> — Organizes statistics, injury news, and market prices into one reviewable workflow to streamline your analysis.</li>
       <li><strong>Probability Analysis</strong> — Focuses on mathematical probability rather than certainty, explaining the factors that impact the reliability of an estimate.</li>
       <li><strong>Market-Implied Odds Comparison</strong> — Compares available performance data directly with market-implied odds to contextualize the current market prices.</li>
-      <li><strong>Transparent Grading</strong> — Provides performance figures accompanied by exact sample sizes, date ranges, and qualification rules, backing an 83.3% win rate on qualified plays.</li>
     </ul>
   </section>
   <section>
@@ -66,7 +65,7 @@ export default function SportsBettingDecisionSupportPage() {
     <h3>What sports does the decision support system cover?</h3>
     <p>ThinkBetAI provides AI-powered picks and organized data workflows across every major sport, including comprehensive coverage for the NFL, NBA, and UFC.</p>
     <h3>How are results graded on the platform?</h3>
-    <p>Results are graded consistently and transparently. Any performance figure, such as the verified 83.3% win rate on qualified plays, is always accompanied by its specific sample size, date range, and the qualification rules required for the play.</p>
+    <p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Related</h2>

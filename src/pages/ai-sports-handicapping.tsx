@@ -1,4 +1,4 @@
-const jsonLd = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does AI improve sports handicapping?","acceptedAnswer":{"@type":"Answer","text":"AI improves sports handicapping by rapidly organizing and processing vast amounts of data—such as historical statistics, injury reports, and market prices—into one reviewable workflow. This allows you to evaluate matchups based on calculated probability rather than emotion."}},{"@type":"Question","name":"What sports does ThinkBetAI analyze?","acceptedAnswer":{"@type":"Answer","text":"ThinkBetAI provides AI-powered analysis and picks across major sports, specifically tailored for the NFL, NBA, and UFC."}},{"@type":"Question","name":"Does ThinkBetAI guarantee winning picks?","acceptedAnswer":{"@type":"Answer","text":"No model removes uncertainty from sports. ThinkBetAI focuses entirely on probability rather than certainty. While we feature a verified 83.3% win rate on qualified plays, our primary goal is to help you review data clearly and understand the factors that make an estimate reliable."}},{"@type":"Question","name":"What does a market-implied odds comparison mean?","acceptedAnswer":{"@type":"Answer","text":"A market-implied odds comparison evaluates the probability derived from our AI's statistical data against the probability implied by the current market prices. This helps highlight where the data agrees or disagrees with the broader betting market."}},{"@type":"Question","name":"How is the performance of the AI graded?","acceptedAnswer":{"@type":"Answer","text":"Results are graded consistently with strict accountability. Any performance figure is accompanied by its specific sample size, date range, and the qualification rules required for a play to be counted toward our verified 83.3% win rate on qualified plays."}}]};
+const jsonLd = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does AI improve sports handicapping?","acceptedAnswer":{"@type":"Answer","text":"AI improves sports handicapping by rapidly organizing and processing vast amounts of data—such as historical statistics, injury reports, and market prices—into one reviewable workflow. This allows you to evaluate matchups based on calculated probability rather than emotion."}},{"@type":"Question","name":"What sports does ThinkBetAI analyze?","acceptedAnswer":{"@type":"Answer","text":"ThinkBetAI provides AI-powered analysis and picks across major sports, specifically tailored for the NFL, NBA, and UFC."}},{"@type":"Question","name":"Does ThinkBetAI guarantee winning picks?","acceptedAnswer":{"@type":"Answer","text":"See every graded pick and how we measure results on the Track Record page."}},{"@type":"Question","name":"What does a market-implied odds comparison mean?","acceptedAnswer":{"@type":"Answer","text":"A market-implied odds comparison evaluates the probability derived from our AI's statistical data against the probability implied by the current market prices. This helps highlight where the data agrees or disagrees with the broader betting market."}},{"@type":"Question","name":"How is the performance of the AI graded?","acceptedAnswer":{"@type":"Answer","text":"See every graded pick and how we measure results on the Track Record page."}}]};
 
 export default function AiSportsHandicappingPage() {
   return (
@@ -32,7 +32,7 @@ export default function AiSportsHandicappingPage() {
   </section>
   <section>
     <h2>Transparent Grading and Verified Results</h2>
-<p>Accountability is a critical component of any handicapping methodology. Performance claims mean very little without strict qualification rules and transparent grading criteria. ThinkBetAI adheres to a rigorous grading system where every result is graded consistently. Our AI-powered picks are backed by a verified 83.3% win rate on qualified plays. To ensure full transparency, any performance figure we present is accompanied by its specific sample size, the date range during which the data was collected, and the exact qualification rules used to define a play. We believe that clear, honest grading is the only way to build a reliable sports analysis workflow.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Cross-Sport Analysis: NFL, NBA, and UFC</h2>
@@ -48,7 +48,6 @@ export default function AiSportsHandicappingPage() {
       <li><strong>Unified Data Workflow</strong> — Organize statistics, injury news, and market prices into a single, reviewable workflow to eliminate fragmented research.</li>
       <li><strong>Market-Implied Odds Comparison</strong> — Compare AI-generated probabilities directly against market-implied odds to identify statistical discrepancies.</li>
       <li><strong>Probability Focus</strong> — Evaluate events based on calculated probabilities and reliability factors, acknowledging that no model removes uncertainty from sports.</li>
-      <li><strong>Transparent Result Grading</strong> — Access performance figures backed by transparent sample sizes, date ranges, and a verified 83.3% win rate on qualified plays.</li>
     </ul>
   </section>
   <section>
@@ -58,11 +57,11 @@ export default function AiSportsHandicappingPage() {
     <h3>What sports does ThinkBetAI analyze?</h3>
     <p>ThinkBetAI provides AI-powered analysis and picks across major sports, specifically tailored for the NFL, NBA, and UFC.</p>
     <h3>Does ThinkBetAI guarantee winning picks?</h3>
-    <p>No model removes uncertainty from sports. ThinkBetAI focuses entirely on probability rather than certainty. While we feature a verified 83.3% win rate on qualified plays, our primary goal is to help you review data clearly and understand the factors that make an estimate reliable.</p>
+    <p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
     <h3>What does a market-implied odds comparison mean?</h3>
     <p>A market-implied odds comparison evaluates the probability derived from our AI's statistical data against the probability implied by the current market prices. This helps highlight where the data agrees or disagrees with the broader betting market.</p>
     <h3>How is the performance of the AI graded?</h3>
-    <p>Results are graded consistently with strict accountability. Any performance figure is accompanied by its specific sample size, date range, and the qualification rules required for a play to be counted toward our verified 83.3% win rate on qualified plays.</p>
+    <p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Related</h2>

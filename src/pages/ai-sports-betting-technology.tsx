@@ -32,7 +32,7 @@ export default function AiSportsBettingTechnologyPage() {
   </section>
   <section>
     <h2>Transparent Performance Grading</h2>
-<p>Accountability is critical when using AI-powered picks. Results should be graded consistently. Whenever a performance figure is presented, it must be accompanied by its sample size, date range, and specific qualification rules. ThinkBetAI is backed by a verified 83.3% win rate on qualified plays, maintaining transparent grading standards so users can evaluate the technology's historical performance accurately. Without strict grading rules, evaluating a model's success is impossible. Clear documentation of qualified plays ensures that you are looking at relevant, contextual data when reviewing the system's past performance.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>AI Picks for Major Sports</h2>
@@ -60,7 +60,7 @@ export default function AiSportsBettingTechnologyPage() {
     <h3>What sports are analyzed by ThinkBetAI?</h3>
     <p>ThinkBetAI provides AI-powered picks across the NFL, NBA, UFC, and every major sport.</p>
     <h3>How is the performance of AI picks evaluated?</h3>
-    <p>Results are graded consistently. Any performance figure, such as our verified 83.3% win rate on qualified plays, is accompanied by its sample size, date range, and qualification rules.</p>
+    <p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
     <h3>What makes an estimate more or less reliable?</h3>
     <p>The technology compares available data with market-implied odds and explains the specific factors that influence an estimate's reliability, empowering you to make informed decisions.</p>
   </section>

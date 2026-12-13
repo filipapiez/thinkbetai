@@ -55,7 +55,7 @@ export default function SportsBettingDataSciencePage() {
   </section>
   <section>
     <h2>Rigorous Validation and Consistent Grading</h2>
-<p>Data science requires rigorous validation protocols. Without strict grading criteria, performance metrics lack meaning. Results should be graded consistently, and any performance figure must be accompanied by its sample size, date range, and qualification rules. ThinkBetAI provides a transparent framework for this validation, highlighted by a verified 83.3% win rate on qualified plays. This level of transparency ensures that you understand exactly how historical performance is measured and qualified.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Deploying Data Science Across Multiple Sports</h2>
@@ -67,7 +67,6 @@ export default function SportsBettingDataSciencePage() {
       <li><strong>Data Consolidation</strong> Organize fragmented statistics, injury news, and market prices into one accessible workflow.</li>
       <li><strong>Probability Focus</strong> Evaluate matchups based on mathematical probability rather than attempting to predict certainties.</li>
       <li><strong>Odds Evaluation</strong> Compare your available data directly against market-implied odds to find variations.</li>
-      <li><strong>Transparent Grading</strong> Review results graded with strict rules, including sample sizes and date ranges, backing an 83.3% win rate on qualified plays.</li>
     </ul>
   </section>
   <section>

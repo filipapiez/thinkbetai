@@ -55,7 +55,7 @@ export default function AiSoccerPicksPage() {
   </section>
   <section>
     <h2>Transparent and Verified Grading</h2>
-<p>Results should be graded consistently, which is why ThinkBetAI enforces strict qualification rules. Any performance figure presented by the platform is accompanied by its precise sample size and date range. This rigorous approach to tracking is backed by a verified 83.3% win rate on qualified plays across our supported sports, ensuring that you evaluate performance based on facts.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Cross-Sport Analytical Consistency</h2>
@@ -76,7 +76,7 @@ export default function AiSoccerPicksPage() {
     <h3>Are these AI soccer predictions guaranteed?</h3>
     <p>No. No model removes uncertainty from sports. ThinkBetAI focuses strictly on probability rather than certainty, helping you understand the factors that make a specific outcome more or less likely.</p>
     <h3>How do you track the performance of your AI picks?</h3>
-    <p>Results are graded consistently. Any performance figure is always accompanied by its sample size, date range, and specific qualification rules. ThinkBetAI is backed by a verified 83.3% win rate on qualified plays.</p>
+    <p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
     <h3>Why is comparing market-implied odds important for soccer?</h3>
     <p>Comparing statistical data against market-implied odds allows you to identify discrepancies between expected outcomes and how the market prices a match. This context explains the factors that make an estimate reliable.</p>
     <h3>Does ThinkBetAI analyze sports other than soccer?</h3>

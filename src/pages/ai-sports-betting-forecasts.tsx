@@ -55,7 +55,7 @@ export default function AiSportsBettingForecastsPage() {
   </section>
   <section>
     <h2>Tracking Performance on Qualified Plays</h2>
-<p>Results should be graded consistently. Any performance figure related to AI sports betting forecasts must be accompanied by its sample, date range, and qualification rules. ThinkBetAI tracks its performance meticulously, backed by a verified 83.3% win rate on qualified plays. Transparent grading rules ensure that you understand exactly which forecasts meet the criteria for a qualified play and how those outcomes are measured over time. This structured approach to evaluating results prevents the cherry-picking of data and provides a realistic view of historical performance.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Applying Forecasts Across Multiple Sports</h2>
@@ -71,7 +71,6 @@ export default function AiSportsBettingForecastsPage() {
       <li><strong>Data Consolidation</strong> Organize fragmented statistics, injury news, and market prices into a single, reviewable workflow for clearer analysis.</li>
       <li><strong>Probability Analysis</strong> Focus your forecasts on calculated probabilities rather than chasing impossible certainties in sports outcomes.</li>
       <li><strong>Market Price Comparison</strong> Compare your data-driven estimates directly against market-implied odds to evaluate reliability.</li>
-      <li><strong>Transparent Grading</strong> Review historical performance backed by a verified 83.3% win rate on qualified plays, complete with clear qualification rules.</li>
     </ul>
   </section>
   <section>
@@ -81,7 +80,7 @@ export default function AiSportsBettingForecastsPage() {
     <h3>Does forecasting with AI guarantee winning results?</h3>
     <p>No. No model removes uncertainty from sports. ThinkBetAI focuses on probability rather than certainty, helping users review data clearly to make their own informed decisions. Results are never guaranteed.</p>
     <h3>How does ThinkBetAI grade its forecasting performance?</h3>
-    <p>Results are graded consistently with transparent rules. ThinkBetAI backs its analysis with a verified 83.3% win rate on qualified plays, and all performance figures are accompanied by their specific sample size, date range, and qualification criteria.</p>
+    <p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
     <h3>Why is it important to compare forecasts against market-implied odds?</h3>
     <p>Comparing data against market-implied odds allows you to see how your forecast aligns with the expectations of the broader market, helping explain factors that make an estimate more or less reliable.</p>
     <h3>Which sports can I evaluate using ThinkBetAI forecasts?</h3>

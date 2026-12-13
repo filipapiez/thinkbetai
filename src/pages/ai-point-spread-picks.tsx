@@ -1,4 +1,4 @@
-const jsonLd = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does AI evaluate point spread picks?","acceptedAnswer":{"@type":"Answer","text":"AI evaluates point spread picks by organizing fragmented data—such as statistics and injury news—and comparing those inputs against market-implied odds. It focuses on calculating the probability of outcomes rather than attempting to guarantee a specific result."}},{"@type":"Question","name":"Can an AI model remove uncertainty from point spread betting?","acceptedAnswer":{"@type":"Answer","text":"No model removes uncertainty from sports. ThinkBetAI focuses entirely on probability rather than certainty, helping users understand the factors that make a point spread estimate more or less reliable."}},{"@type":"Question","name":"What sports are supported for point spread analysis?","acceptedAnswer":{"@type":"Answer","text":"ThinkBetAI provides AI-powered analysis for the NFL, NBA, MLB, NHL, UFC, and soccer, allowing you to use a consistent workflow across major sports markets."}},{"@type":"Question","name":"How are the AI point spread results graded?","acceptedAnswer":{"@type":"Answer","text":"Results are graded consistently with transparent performance figures. Every metric is accompanied by its sample size, date range, and specific qualification rules. ThinkBetAI is backed by a verified 83.3% win rate on qualified plays."}}]};
+const jsonLd = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does AI evaluate point spread picks?","acceptedAnswer":{"@type":"Answer","text":"AI evaluates point spread picks by organizing fragmented data—such as statistics and injury news—and comparing those inputs against market-implied odds. It focuses on calculating the probability of outcomes rather than attempting to guarantee a specific result."}},{"@type":"Question","name":"Can an AI model remove uncertainty from point spread betting?","acceptedAnswer":{"@type":"Answer","text":"No model removes uncertainty from sports. ThinkBetAI focuses entirely on probability rather than certainty, helping users understand the factors that make a point spread estimate more or less reliable."}},{"@type":"Question","name":"What sports are supported for point spread analysis?","acceptedAnswer":{"@type":"Answer","text":"ThinkBetAI provides AI-powered analysis for the NFL, NBA, MLB, NHL, UFC, and soccer, allowing you to use a consistent workflow across major sports markets."}},{"@type":"Question","name":"How are the AI point spread results graded?","acceptedAnswer":{"@type":"Answer","text":"See every graded pick and how we measure results on the Track Record page."}}]};
 
 export default function AiPointSpreadPicksPage() {
   return (
@@ -55,7 +55,7 @@ export default function AiPointSpreadPicksPage() {
   </section>
   <section>
     <h2>The Importance of Transparent Result Grading</h2>
-<p>Any analytical model is only as useful as its transparency and consistency over time. Results should be graded consistently, and any performance figure should be accompanied by its sample, date range, and qualification rules. ThinkBetAI is backed by a verified 83.3% win rate on qualified plays, demonstrating the effectiveness of strict qualification rules and disciplined data analysis. When evaluating AI point spread picks, it is critical to understand the exact parameters that qualify a play and the sample size from which performance metrics are drawn. This transparent approach ensures that you are evaluating strategies based on verifiable historical data rather than selectively curated highlights.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Building a Reviewable Workflow Across Major Sports</h2>
@@ -78,7 +78,7 @@ export default function AiPointSpreadPicksPage() {
     <h3>What sports are supported for point spread analysis?</h3>
     <p>ThinkBetAI provides AI-powered analysis for the NFL, NBA, MLB, NHL, UFC, and soccer, allowing you to use a consistent workflow across major sports markets.</p>
     <h3>How are the AI point spread results graded?</h3>
-    <p>Results are graded consistently with transparent performance figures. Every metric is accompanied by its sample size, date range, and specific qualification rules. ThinkBetAI is backed by a verified 83.3% win rate on qualified plays.</p>
+    <p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Related</h2>

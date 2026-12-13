@@ -55,7 +55,7 @@ export default function AiSportsBettingOptimizerPage() {
   </section>
   <section>
     <h2>Verified Performance and Consistent Grading</h2>
-<p>Any analytical tool must be transparent about its historical performance. A verified 83.3% win rate on qualified plays is only meaningful because the qualification rules are strictly defined and publicly tracked. ThinkBetAI grades its results consistently, ensuring every performance figure is accompanied by its required sample size, active date range, and specific qualification parameters. This transparent grading system allows users to understand exactly how the AI sports betting optimizer performs across different historical data sets.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Multi-Sport Analysis Capabilities</h2>
@@ -70,7 +70,6 @@ export default function AiSportsBettingOptimizerPage() {
     <ul>
       <li><strong>Unified Data Consolidation</strong> Combine statistics, active injury news, and live market prices into a single interface for faster, more organized research.</li>
       <li><strong>Market-Implied Odds Comparison</strong> Evaluate how calculated probabilities stack up against current market prices to find mathematical differences in the data.</li>
-      <li><strong>Transparent Result Grading</strong> Review performance figures backed by strict sample sizes, date ranges, and a verified 83.3% win rate on qualified plays.</li>
     </ul>
   </section>
   <section>
@@ -82,7 +81,7 @@ export default function AiSportsBettingOptimizerPage() {
     <h3>What sports are supported by the ThinkBetAI optimizer?</h3>
     <p>ThinkBetAI provides data consolidation and AI-powered analytics for the NFL, NBA, MLB, NHL, UFC, and soccer.</p>
     <h3>How are the platform's results graded?</h3>
-    <p>Results are graded consistently, and all performance figures are accompanied by their specific sample size, date range, and qualification rules. ThinkBetAI currently tracks a verified 83.3% win rate on qualified plays.</p>
+    <p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
     <h3>How does the system handle market odds?</h3>
     <p>The optimizer compares available statistical data and injury inputs directly against market-implied odds. It then explains the specific factors that make a probability estimate more or less reliable compared to the current market price.</p>
   </section>

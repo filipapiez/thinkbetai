@@ -1,4 +1,4 @@
-const jsonLd = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does AI assist with sports betting analysis?","acceptedAnswer":{"@type":"Answer","text":"AI assists with sports betting by organizing fragmented inputs—like team statistics, injury news, and market prices—into a single workflow. It then compares this data against market-implied odds to evaluate the probability of specific outcomes."}},{"@type":"Question","name":"Can an AI model remove uncertainty from sports?","acceptedAnswer":{"@type":"Answer","text":"No model removes uncertainty from sports. AI focuses on calculating probability rather than guaranteeing certainty, highlighting the factors that make a specific estimate more or less reliable."}},{"@type":"Question","name":"How does ThinkBetAI grade its performance?","acceptedAnswer":{"@type":"Answer","text":"Results are graded consistently, ensuring any performance figure is accompanied by its exact sample, date range, and qualification rules. The platform maintains a verified 83.3% win rate on qualified plays."}},{"@type":"Question","name":"What sports can I analyze with AI-assisted betting tools?","acceptedAnswer":{"@type":"Answer","text":"ThinkBetAI provides AI-powered picks, parlays, and matchup research across the NFL, NBA, MLB, NHL, UFC, and soccer."}}]};
+const jsonLd = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does AI assist with sports betting analysis?","acceptedAnswer":{"@type":"Answer","text":"AI assists with sports betting by organizing fragmented inputs—like team statistics, injury news, and market prices—into a single workflow. It then compares this data against market-implied odds to evaluate the probability of specific outcomes."}},{"@type":"Question","name":"Can an AI model remove uncertainty from sports?","acceptedAnswer":{"@type":"Answer","text":"No model removes uncertainty from sports. AI focuses on calculating probability rather than guaranteeing certainty, highlighting the factors that make a specific estimate more or less reliable."}},{"@type":"Question","name":"How does ThinkBetAI grade its performance?","acceptedAnswer":{"@type":"Answer","text":"See every graded pick and how we measure results on the Track Record page."}},{"@type":"Question","name":"What sports can I analyze with AI-assisted betting tools?","acceptedAnswer":{"@type":"Answer","text":"ThinkBetAI provides AI-powered picks, parlays, and matchup research across the NFL, NBA, MLB, NHL, UFC, and soccer."}}]};
 
 export default function AiAssistedSportsBettingPage() {
   return (
@@ -55,7 +55,7 @@ export default function AiAssistedSportsBettingPage() {
   </section>
   <section>
     <h2>Transparent Grading and Validation</h2>
-<p>Performance figures in sports betting mean little without context. Results must be graded consistently, and any performance figure should be accompanied by its sample size, date range, and specific qualification rules. ThinkBetAI operates on this principle of transparency, offering a verified 83.3% win rate on qualified plays. This level of rigorous, rule-based grading is essential for validating an AI betting system.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Supporting Multiple Major Sports</h2>
@@ -76,7 +76,7 @@ export default function AiAssistedSportsBettingPage() {
     <h3>Can an AI model remove uncertainty from sports?</h3>
     <p>No model removes uncertainty from sports. AI focuses on calculating probability rather than guaranteeing certainty, highlighting the factors that make a specific estimate more or less reliable.</p>
     <h3>How does ThinkBetAI grade its performance?</h3>
-    <p>Results are graded consistently, ensuring any performance figure is accompanied by its exact sample, date range, and qualification rules. The platform maintains a verified 83.3% win rate on qualified plays.</p>
+    <p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
     <h3>What sports can I analyze with AI-assisted betting tools?</h3>
     <p>ThinkBetAI provides AI-powered picks, parlays, and matchup research across the NFL, NBA, MLB, NHL, UFC, and soccer.</p>
   </section>

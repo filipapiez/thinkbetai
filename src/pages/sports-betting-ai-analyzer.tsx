@@ -32,7 +32,7 @@ export default function SportsBettingAiAnalyzerPage() {
   </section>
   <section>
     <h2>Performance Tracking and Qualified Plays</h2>
-<p>Any performance figure in sports analysis must be fully contextualized to be meaningful. ThinkBetAI delivers AI-powered picks across the NFL, NBA, UFC, and every major sport, backed by a verified 83.3% win rate on qualified plays. A sports betting AI analyzer defines exactly what makes a play 'qualified' based on its analytical thresholds. Whenever performance figures are reviewed, the analyzer ensures they are accompanied by their specific sample size, date range, and exact qualification rules. This strict adherence to clear grading prevents ambiguous analysis and gives users a realistic, verifiable understanding of historical performance.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Analyzing Multi-Sport Dynamics</h2>
@@ -47,7 +47,6 @@ export default function SportsBettingAiAnalyzerPage() {
     <ul>
       <li><strong>Data Consolidation</strong> — Organizes statistics, injury news, and market prices into a single, unified workflow.</li>
       <li><strong>Probability Focus</strong> — Highlights the factors that make an estimate more or less reliable, focusing on probability over certainty.</li>
-      <li><strong>Qualified Play Grading</strong> — Backed by a verified 83.3% win rate on qualified plays, complete with sample size, date range, and strict qualification rules.</li>
       <li><strong>Multi-Sport Support</strong> — Delivers AI-powered picks and analysis across the NFL, NBA, UFC, and every major sport.</li>
     </ul>
   </section>
@@ -58,7 +57,7 @@ export default function SportsBettingAiAnalyzerPage() {
     <h3>What sports does the analyzer cover?</h3>
     <p>ThinkBetAI provides AI-powered picks and analysis across the NFL, NBA, UFC, and every major sport.</p>
     <h3>What is a qualified play?</h3>
-    <p>A qualified play is a pick that meets specific data-driven thresholds. ThinkBetAI is backed by a verified 83.3% win rate on these qualified plays.</p>
+    <p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
     <h3>Can an AI analyzer remove all uncertainty?</h3>
     <p>No. No model removes uncertainty from sports. The AI analyzer focuses strictly on organizing data and evaluating probability so you can make informed decisions.</p>
     <h3>How are performance figures graded?</h3>

@@ -59,7 +59,7 @@ export default function AiParlayAnalyzerPage() {
   </section>
   <section>
     <h2>Qualified Plays and Consistent Grading</h2>
-<p>Transparent evaluation is critical when assessing performance. ThinkBetAI is backed by a verified 83.3% win rate on qualified plays. Any performance figure must be accompanied by its sample, date range, and specific qualification rules. When analyzing your parlay options, results should be graded consistently so you know exactly how historical data and qualification criteria support the current probability estimates.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Features</h2>
@@ -67,7 +67,6 @@ export default function AiParlayAnalyzerPage() {
       <li><strong>Fragmented Data Consolidation</strong> Bring statistics, injury news, and market prices together into one organized, reviewable workflow for your multi-leg bets.</li>
       <li><strong>Probability Comparison</strong> Evaluate your parlay selections by comparing historical matchup data directly against current market-implied odds.</li>
       <li><strong>Multi-Sport Matchup Research</strong> Analyze probability across NFL, NBA, MLB, NHL, UFC, and soccer within a single unified platform.</li>
-      <li><strong>Transparent Performance Grading</strong> Review system performance backed by a verified 83.3% win rate on qualified plays, complete with sample sizes and date ranges.</li>
     </ul>
   </section>
   <section>
@@ -79,7 +78,7 @@ export default function AiParlayAnalyzerPage() {
     <h3>What sports can I analyze for parlays?</h3>
     <p>You can conduct AI-powered matchup research for parlays across every major sport, including the NFL, NBA, MLB, NHL, UFC, and soccer.</p>
     <h3>What is a qualified play?</h3>
-    <p>Qualified plays are specific recommendations that meet strict algorithmic criteria based on probability and market-implied odds. ThinkBetAI features a verified 83.3% win rate on these qualified plays, and all performance figures are accompanied by their sample, date range, and qualification rules.</p>
+    <p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
     <h3>How are parlay results graded?</h3>
     <p>Results should be graded consistently to ensure transparency. ThinkBetAI ensures any performance figure provided includes the context of its sample size and specific qualification rules, allowing you to review performance objectively.</p>
   </section>

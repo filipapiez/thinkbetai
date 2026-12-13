@@ -55,7 +55,7 @@ export default function AiNhlPicksPage() {
   </section>
   <section>
     <h2>Strict Grading and Qualified Plays</h2>
-<p>Accountability is a mandatory component of responsible sports data analysis. Results must be graded consistently to provide a realistic, verifiable assessment of an analytical model's performance. ThinkBetAI maintains strict grading rules for all of its outputs. Any performance figure presented by the platform is accompanied by its corresponding sample size, specific date range, and the qualification rules utilized to define the play. Across all major sports evaluated by the platform—including the NFL, NBA, MLB, NHL, UFC, and soccer—ThinkBetAI operates with a verified 83.3% win rate on qualified plays. This metric is not positioned as a future guarantee, but rather as a transparent, documented record of specific evaluations graded under rigorous, consistent parameters.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Building a Reviewable Workflow for Your Analysis</h2>
@@ -80,8 +80,8 @@ export default function AiNhlPicksPage() {
     <p>ThinkBetAI generates analysis by organizing team statistics, injury news, and historical data into one workflow. It evaluates the probability of specific outcomes and compares those estimates against market-implied odds, explaining the factors that influence reliability.</p>
     <h3>Does this AI model guarantee winning hockey bets?</h3>
     <p>No. No model removes uncertainty from sports. ThinkBetAI explicitly focuses on probability rather than certainty, acknowledging that unexpected variables routinely impact NHL games. Results are never guaranteed.</p>
-    <h3>What does an 83.3% win rate on qualified plays mean?</h3>
-    <p>ThinkBetAI holds a verified 83.3% win rate on qualified plays across the major sports it analyzes (NFL, NBA, MLB, NHL, UFC, soccer). A qualified play is one that meets specific, documented parameters. All performance figures are accompanied by their sample size, date range, and strict qualification rules.</p>
+    <h3>How can I review recorded performance?</h3>
+    <p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
     <h3>Why is it important to compare data with market-implied odds?</h3>
     <p>Comparing probability data against market-implied odds allows you to evaluate whether the market price accurately reflects the likelihood of an event occurring. ThinkBetAI highlights these disparities to help you make informed analytical decisions.</p>
     <h3>Can I use ThinkBetAI for sports other than the NHL?</h3>

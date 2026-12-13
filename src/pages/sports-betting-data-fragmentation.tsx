@@ -63,13 +63,12 @@ export default function SportsBettingDataFragmentationPage() {
   </section>
   <section>
     <h2>Grading Results on Qualified Plays</h2>
-<p>Consistent evaluation is impossible if the underlying data inputs were fragmented at the time of analysis. Once data is organized into a single workflow, results should be graded strictly and consistently. Any performance figure must be accompanied by its sample size, the exact date range, and the rules used to qualify the play. ThinkBetAI operates on this principle of transparency, maintaining a verified 83.3% win rate on qualified sports betting plays. This performance metric is clearly documented with its underlying qualification rules, demonstrating the value of structured, organized sports analysis.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Features</h2>
     <ul>
       <li><strong>Unified Data Workflow</strong> Combine player statistics, breaking injury news, and live market prices into one organized interface for clearer probability analysis.</li>
-      <li><strong>Transparent Result Grading</strong> Evaluate performance with strict consistency, backed by transparent sample sizes, date ranges, and a verified 83.3% win rate on qualified plays.</li>
       <li><strong>Probability and Odds Comparison</strong> Compare available matchup data directly with market-implied odds to understand the factors that impact estimate reliability.</li>
     </ul>
   </section>
@@ -84,7 +83,7 @@ export default function SportsBettingDataFragmentationPage() {
     <h3>What sports does ThinkBetAI provide data organization for?</h3>
     <p>ThinkBetAI organizes data and provides AI-powered analysis across the NFL, NBA, MLB, NHL, UFC, soccer, and every other major sport.</p>
     <h3>How are results graded within a consolidated workflow?</h3>
-    <p>Results must be graded consistently. Performance figures should always be accompanied by the sample size, date range, and specific qualification rules. ThinkBetAI utilizes these strict grading standards, verifying an 83.3% win rate on qualified plays.</p>
+    <p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Related</h2>

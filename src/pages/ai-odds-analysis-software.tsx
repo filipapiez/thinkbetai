@@ -12,7 +12,7 @@ export default function AiOddsAnalysisSoftwarePage() {
   <header>
     <p>Smarter Picks. Clearer Odds.</p>
     <h1>AI Odds Analysis Software for Market-Implied Probability</h1>
-    <p>Stop guessing and start analyzing. Our AI odds analysis software compares available data directly with market-implied odds, backed by a verified 83.3% win rate on qualified plays across every major sport.</p>
+    <p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
     <p><a href="https://thinkbetai.com/">Explore ThinkBetAI</a></p>
   </header>
   <section>
@@ -32,7 +32,7 @@ export default function AiOddsAnalysisSoftwarePage() {
   </section>
   <section>
     <h2>Transparent Grading and Performance Tracking</h2>
-<p>Transparent performance tracking is essential when utilizing AI odds analysis software. Any performance figure must always be accompanied by its sample size, specific date range, and strict qualification rules. ThinkBetAI is backed by a verified 83.3% win rate on qualified plays, demonstrating the effectiveness of probability-based data evaluation. Results should always be graded consistently so that users can accurately measure the historical accuracy of the model. Clear, uncompromising grading rules prevent data manipulation and ensure that the analysis remains objective, reliable, and verifiable over long-term usage.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Application Across Major Sports</h2>
@@ -59,7 +59,7 @@ export default function AiOddsAnalysisSoftwarePage() {
     <h3>What sports are supported by the AI odds analysis software?</h3>
     <p>The software provides AI-powered analysis across the NFL, NBA, UFC, and every major sport, applying the same consistent, probability-focused workflow to each.</p>
     <h3>How is the performance of the AI analysis graded?</h3>
-    <p>Results are graded consistently. The software features a verified 83.3% win rate on qualified plays, and all performance figures are accompanied by their sample, date range, and qualification rules.</p>
+    <p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
     <h3>What are market-implied odds?</h3>
     <p>Market-implied odds represent the probability of an outcome as dictated by current market prices. The AI software compares its own data-driven estimates against these prices to highlight differences in probability.</p>
   </section>

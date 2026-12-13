@@ -55,7 +55,7 @@ export default function AiUfcBettingAnalyticsPage() {
   </section>
   <section>
     <h2>Evaluating Qualified Plays and Consistent Grading</h2>
-<p>Transparency is a fundamental requirement for any AI-powered betting analytics platform. Results must be graded consistently, and any performance figure should be accompanied by its sample size, date range, and clear qualification rules. ThinkBetAI operates with a verified 83.3% win rate on qualified plays across the major sports it covers, including NFL, NBA, and UFC. By establishing strict criteria for what constitutes a qualified play, the platform ensures that bettors are looking at reliable, consistently graded performance data rather than selective or misleading sample sizes.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Building a Reviewable Betting Workflow</h2>
@@ -76,7 +76,7 @@ export default function AiUfcBettingAnalyticsPage() {
     <h3>What inputs does the AI use for UFC analysis?</h3>
     <p>The platform organizes available statistics, injury news, and market prices into one reviewable workflow so you can compare the data against current betting odds.</p>
     <h3>What is a qualified play?</h3>
-    <p>A qualified play is a prediction that meets specific analytical criteria set by the model. ThinkBetAI relies on clear qualification rules, date ranges, and sample sizes to consistently grade its verified 83.3% win rate on qualified plays.</p>
+    <p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
     <h3>How do market-implied odds factor into the analysis?</h3>
     <p>Market-implied odds represent the probability of an outcome as dictated by the betting market. ThinkBetAI compares available data with these odds and explains the factors that make an estimate more or less reliable.</p>
   </section>

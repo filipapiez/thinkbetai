@@ -1,4 +1,4 @@
-const jsonLd = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does an AI sports betting assistant do?","acceptedAnswer":{"@type":"Answer","text":"An AI sports betting assistant organizes fragmented inputs—like statistics, injury news, and market prices—into one reviewable workflow, allowing you to analyze data clearly and efficiently."}},{"@type":"Question","name":"Can an AI assistant guarantee a winning bet?","acceptedAnswer":{"@type":"Answer","text":"No. No model removes uncertainty from sports. ThinkBetAI focuses on probability rather than certainty, helping you understand the factors that make an estimate more or less reliable."}},{"@type":"Question","name":"Which sports are supported by the assistant?","acceptedAnswer":{"@type":"Answer","text":"ThinkBetAI provides AI-powered analysis across the NFL, NBA, UFC, and every major sport."}},{"@type":"Question","name":"How is the performance of the AI assistant tracked?","acceptedAnswer":{"@type":"Answer","text":"Results are graded consistently. ThinkBetAI features a verified 83.3% win rate on qualified plays, and any performance figure is accompanied by its sample size, date range, and qualification rules."}}]};
+const jsonLd = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does an AI sports betting assistant do?","acceptedAnswer":{"@type":"Answer","text":"An AI sports betting assistant organizes fragmented inputs—like statistics, injury news, and market prices—into one reviewable workflow, allowing you to analyze data clearly and efficiently."}},{"@type":"Question","name":"Can an AI assistant guarantee a winning bet?","acceptedAnswer":{"@type":"Answer","text":"No. No model removes uncertainty from sports. ThinkBetAI focuses on probability rather than certainty, helping you understand the factors that make an estimate more or less reliable."}},{"@type":"Question","name":"Which sports are supported by the assistant?","acceptedAnswer":{"@type":"Answer","text":"ThinkBetAI provides AI-powered analysis across the NFL, NBA, UFC, and every major sport."}},{"@type":"Question","name":"How is the performance of the AI assistant tracked?","acceptedAnswer":{"@type":"Answer","text":"See every graded pick and how we measure results on the Track Record page."}}]};
 
 export default function AiSportsBettingAssistantPage() {
   return (
@@ -28,7 +28,7 @@ export default function AiSportsBettingAssistantPage() {
   </section>
   <section>
     <h2>Transparent Grading and Verified Results</h2>
-<p>When evaluating an AI sports betting assistant, understanding the methodology behind its performance tracking is essential. Results must be graded consistently. ThinkBetAI supports its analysis with a verified 83.3% win rate on qualified plays. However, a percentage alone lacks necessary context. To maintain transparency, any performance figure provided by the assistant is always accompanied by its specific sample size, date range, and the qualification rules used to grade the outcome.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Support for Major Sports Leagues</h2>
@@ -43,7 +43,6 @@ export default function AiSportsBettingAssistantPage() {
     <ul>
       <li><strong>Data Consolidation</strong> — Organize statistics, injury news, and market prices into one unified, reviewable workflow.</li>
       <li><strong>Probability Focus</strong> — Compare available data directly against market-implied odds to evaluate actual probabilities.</li>
-      <li><strong>Transparent Grading</strong> — Access performance metrics backed by a verified 83.3% win rate on qualified plays, complete with sample size and date range.</li>
       <li><strong>Cross-Sport Analysis</strong> — Utilize AI-powered picks and data aggregation across the NFL, NBA, UFC, and every major sport.</li>
     </ul>
   </section>
@@ -56,7 +55,7 @@ export default function AiSportsBettingAssistantPage() {
     <h3>Which sports are supported by the assistant?</h3>
     <p>ThinkBetAI provides AI-powered analysis across the NFL, NBA, UFC, and every major sport.</p>
     <h3>How is the performance of the AI assistant tracked?</h3>
-    <p>Results are graded consistently. ThinkBetAI features a verified 83.3% win rate on qualified plays, and any performance figure is accompanied by its sample size, date range, and qualification rules.</p>
+    <p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Related</h2>

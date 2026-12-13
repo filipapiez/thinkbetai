@@ -1,4 +1,4 @@
-const jsonLd = {"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"ThinkBetAI","applicationCategory":"SportsApplication","description":"AI-powered sports analysis tool that organizes statistics, injury news, and market prices into one workflow to calculate probabilities."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does ThinkBetAI generate its NBA analysis?","acceptedAnswer":{"@type":"Answer","text":"The platform organizes raw statistics, injury news, and market prices into one workflow. It then compares this combined data with market-implied odds to determine the probability of specific outcomes."}},{"@type":"Question","name":"Does the AI guarantee winning NBA picks?","acceptedAnswer":{"@type":"Answer","text":"No. No model removes uncertainty from sports. ThinkBetAI focuses entirely on probability rather than certainty, explaining the factors that make an estimate more or less reliable."}},{"@type":"Question","name":"What is the historical win rate for qualified plays?","acceptedAnswer":{"@type":"Answer","text":"ThinkBetAI is backed by a verified 83.3% win rate on qualified plays across major sports, including the NFL, NBA, and UFC."}},{"@type":"Question","name":"How do you track and display performance results?","acceptedAnswer":{"@type":"Answer","text":"All results are graded consistently. Any performance figure presented on the platform includes the underlying sample size, date range, and the specific qualification rules used."}},{"@type":"Question","name":"Can I use ThinkBetAI for sports other than basketball?","acceptedAnswer":{"@type":"Answer","text":"Yes. The platform provides AI-powered picks and data analysis across the NFL, NBA, UFC, and every other major sport."}}]}]};
+const jsonLd = {"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"ThinkBetAI","applicationCategory":"SportsApplication","description":"AI-powered sports analysis tool that organizes statistics, injury news, and market prices into one workflow to calculate probabilities."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does ThinkBetAI generate its NBA analysis?","acceptedAnswer":{"@type":"Answer","text":"The platform organizes raw statistics, injury news, and market prices into one workflow. It then compares this combined data with market-implied odds to determine the probability of specific outcomes."}},{"@type":"Question","name":"Does the AI guarantee winning NBA picks?","acceptedAnswer":{"@type":"Answer","text":"No. No model removes uncertainty from sports. ThinkBetAI focuses entirely on probability rather than certainty, explaining the factors that make an estimate more or less reliable."}},{"@type":"Question","name":"What is the historical win rate for qualified plays?","acceptedAnswer":{"@type":"Answer","text":"See every graded pick and how we measure results on the Track Record page."}},{"@type":"Question","name":"How do you track and display performance results?","acceptedAnswer":{"@type":"Answer","text":"All results are graded consistently. Any performance figure presented on the platform includes the underlying sample size, date range, and the specific qualification rules used."}},{"@type":"Question","name":"Can I use ThinkBetAI for sports other than basketball?","acceptedAnswer":{"@type":"Answer","text":"Yes. The platform provides AI-powered picks and data analysis across the NFL, NBA, UFC, and every other major sport."}}]}]};
 
 export default function AiNbaPicksPage() {
   return (
@@ -32,7 +32,7 @@ export default function AiNbaPicksPage() {
   </section>
   <section>
     <h2>Transparent Grading on Qualified Plays</h2>
-<p>Accountability is a critical component when evaluating any sports analysis tool. Across all major sports—including the NBA, NFL, and UFC—ThinkBetAI is backed by a verified 83.3% win rate on qualified plays. Results are graded consistently across the platform. Any performance figure you review is always accompanied by its specific sample size, date range, and strict qualification rules, ensuring complete transparency in how historical accuracy is measured.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Empowering Your Own Informed Decisions</h2>
@@ -53,7 +53,7 @@ export default function AiNbaPicksPage() {
     <h3>Does the AI guarantee winning NBA picks?</h3>
     <p>No. No model removes uncertainty from sports. ThinkBetAI focuses entirely on probability rather than certainty, explaining the factors that make an estimate more or less reliable.</p>
     <h3>What is the historical win rate for qualified plays?</h3>
-    <p>ThinkBetAI is backed by a verified 83.3% win rate on qualified plays across major sports, including the NFL, NBA, and UFC.</p>
+    <p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
     <h3>How do you track and display performance results?</h3>
     <p>All results are graded consistently. Any performance figure presented on the platform includes the underlying sample size, date range, and the specific qualification rules used.</p>
     <h3>Can I use ThinkBetAI for sports other than basketball?</h3>
@@ -65,7 +65,7 @@ export default function AiNbaPicksPage() {
       <li><a href="https://thinkbetai.com/sports-betting-workflow">one reviewable workflow</a></li>
       <li><a href="https://thinkbetai.com/probability-based-sports-betting">probability rather than certainty</a></li>
       <li><a href="https://thinkbetai.com/market-implied-odds-analysis">market-implied odds</a></li>
-      <li><a href="https://thinkbetai.com/verified-sports-picks">verified 83.3% win rate on qualified plays</a></li>
+      <li><a href="https://thinkbetai.com/verified-sports-picks">recorded performance</a></li>
       <li><a href="https://thinkbetai.com/ai-sports-analysis">review sports data more clearly</a></li>
     </ul>
   </section>

@@ -28,7 +28,7 @@ export default function AiSportsBettingStrategyPage() {
   </section>
   <section>
     <h2>Backing Strategy with Qualified Plays</h2>
-<p>Consistent execution is the foundation of any long-term sports betting strategy. ThinkBetAI relies on a verified 83.3% win rate on qualified plays. This figure is not the result of guesswork, but rather a disciplined approach to identifying specific criteria that must be met before a play qualifies for selection. By establishing clear qualification rules, you can maintain strict standards for every decision you make during the season.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Transparent Grading and Performance Metrics</h2>
@@ -64,7 +64,7 @@ export default function AiSportsBettingStrategyPage() {
     <h3>What sports are covered by this AI strategy?</h3>
     <p>ThinkBetAI delivers AI-powered picks and probability analysis across the NFL, NBA, UFC, and every major sport.</p>
     <h3>What does a qualified play mean?</h3>
-    <p>A qualified play meets specific analytical criteria set by the AI model. ThinkBetAI has a verified 83.3% win rate on these specific qualified plays.</p>
+    <p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
     <h3>How are the results of the AI picks graded?</h3>
     <p>Results are graded consistently. Every performance figure is accompanied by its specific sample size, date range, and qualification rules for complete transparency.</p>
   </section>

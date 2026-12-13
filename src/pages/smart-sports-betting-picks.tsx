@@ -1,4 +1,4 @@
-const jsonLd = {"@context":"https://schema.org","@type":"WebPage","name":"Smart Sports Betting Picks Powered by AI","description":"Stop guessing and start analyzing. Get smart sports betting picks powered by AI, backed by a verified 83.3% win rate on qualified plays.","url":"https://thinkbetai.com/smart-sports-betting-picks","publisher":{"@type":"Organization","name":"ThinkBetAI","url":"https://thinkbetai.com"},"mainEntity":{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What sports are included in your smart sports picks?","acceptedAnswer":{"@type":"Answer","text":"ThinkBetAI provides AI-powered picks and analysis across the NFL, NBA, UFC, and every major sport."}},{"@type":"Question","name":"What is the win rate of the AI on qualified plays?","acceptedAnswer":{"@type":"Answer","text":"ThinkBetAI is backed by a verified 83.3% win rate on qualified plays. All performance figures are accompanied by their sample size, date range, and specific qualification rules."}},{"@type":"Question","name":"Does the AI guarantee a winning pick?","acceptedAnswer":{"@type":"Answer","text":"No model removes uncertainty from sports. ThinkBetAI focuses entirely on probability rather than certainty, helping you review data clearly to make your own informed decisions."}},{"@type":"Question","name":"What kind of data does the platform organize?","acceptedAnswer":{"@type":"Answer","text":"The platform is designed to organize fragmented inputs such as game statistics, injury news, and market prices into one cohesive, reviewable workflow."}},{"@type":"Question","name":"How do you evaluate market prices?","acceptedAnswer":{"@type":"Answer","text":"ThinkBetAI compares available statistical data with market-implied odds. It explains the underlying factors that can make a given estimate more or less reliable."}}]}};
+const jsonLd = {"@context":"https://schema.org","@type":"WebPage","name":"Smart Sports Betting Picks Powered by AI","description":"See every graded pick and how we measure results on the Track Record page.","url":"https://thinkbetai.com/smart-sports-betting-picks","publisher":{"@type":"Organization","name":"ThinkBetAI","url":"https://thinkbetai.com"},"mainEntity":{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What sports are included in your smart sports picks?","acceptedAnswer":{"@type":"Answer","text":"ThinkBetAI provides AI-powered picks and analysis across the NFL, NBA, UFC, and every major sport."}},{"@type":"Question","name":"What is the win rate of the AI on qualified plays?","acceptedAnswer":{"@type":"Answer","text":"See every graded pick and how we measure results on the Track Record page."}},{"@type":"Question","name":"Does the AI guarantee a winning pick?","acceptedAnswer":{"@type":"Answer","text":"No model removes uncertainty from sports. ThinkBetAI focuses entirely on probability rather than certainty, helping you review data clearly to make your own informed decisions."}},{"@type":"Question","name":"What kind of data does the platform organize?","acceptedAnswer":{"@type":"Answer","text":"The platform is designed to organize fragmented inputs such as game statistics, injury news, and market prices into one cohesive, reviewable workflow."}},{"@type":"Question","name":"How do you evaluate market prices?","acceptedAnswer":{"@type":"Answer","text":"ThinkBetAI compares available statistical data with market-implied odds. It explains the underlying factors that can make a given estimate more or less reliable."}}]}};
 
 export default function SmartSportsBettingPicksPage() {
   return (
@@ -28,7 +28,7 @@ export default function SmartSportsBettingPicksPage() {
   </section>
   <section>
     <h2>Verified Win Rates and Transparent Grading</h2>
-<p>Performance claims in sports analysis require strict parameters to be meaningful. ThinkBetAI is backed by a verified 83.3% win rate on qualified plays. To ensure transparency, results are graded consistently across the platform. Any performance figure presented by the system is explicitly accompanied by its specific sample size, the exact date range, and the qualification rules used to generate that pick. This level of detail ensures that you know exactly how historical performance is calculated.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Comprehensive Coverage Across Major Sports</h2>
@@ -46,7 +46,6 @@ export default function SmartSportsBettingPicksPage() {
     <h2>Features</h2>
     <ul>
       <li><strong>Unified Data Workflow</strong> — Organize fragmented statistics, injury news, and market prices into a single reviewable interface.</li>
-      <li><strong>Verified Performance Metrics</strong> — Access picks backed by a verified 83.3% win rate on qualified plays, complete with transparent sample sizes and date ranges.</li>
       <li><strong>Market-Implied Odds Evaluation</strong> — Compare AI probability data directly against current market-implied odds to find discrepancies and reliable estimates.</li>
     </ul>
   </section>
@@ -55,7 +54,7 @@ export default function SmartSportsBettingPicksPage() {
     <h3>What sports are included in your smart sports picks?</h3>
     <p>ThinkBetAI provides AI-powered picks and analysis across the NFL, NBA, UFC, and every major sport.</p>
     <h3>What is the win rate of the AI on qualified plays?</h3>
-    <p>ThinkBetAI is backed by a verified 83.3% win rate on qualified plays. All performance figures are accompanied by their sample size, date range, and specific qualification rules.</p>
+    <p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
     <h3>Does the AI guarantee a winning pick?</h3>
     <p>No model removes uncertainty from sports. ThinkBetAI focuses entirely on probability rather than certainty, helping you review data clearly to make your own informed decisions.</p>
     <h3>What kind of data does the platform organize?</h3>

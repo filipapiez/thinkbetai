@@ -1,4 +1,4 @@
-const jsonLd = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can statistical analysis guarantee a win in sports betting?","acceptedAnswer":{"@type":"Answer","text":"No. No model removes uncertainty from sports. Statistical analysis focuses on probability rather than certainty, helping users make informed decisions based on data rather than emotion or guesswork."}},{"@type":"Question","name":"What inputs are necessary for accurate sports betting statistical analysis?","acceptedAnswer":{"@type":"Answer","text":"Effective analysis requires bringing together multiple inputs, primarily historical and current statistics, real-time injury news, and up-to-date market prices. Organizing these into one reviewable workflow is critical."}},{"@type":"Question","name":"How are ThinkBetAI's results graded?","acceptedAnswer":{"@type":"Answer","text":"Results should be graded consistently. Any performance figure on our platform, such as our verified 83.3% win rate on qualified plays, is accompanied by its required sample, date range, and strict qualification rules."}},{"@type":"Question","name":"Which sports are covered by this type of statistical analysis?","acceptedAnswer":{"@type":"Answer","text":"Our AI-powered probability analysis supports every major sport, providing smarter picks and clearer odds across the NFL, NBA, and UFC."}},{"@type":"Question","name":"Why is it important to compare data against market-implied odds?","acceptedAnswer":{"@type":"Answer","text":"Evaluating statistics without looking at the market only gives you half the picture. Comparing your data with market-implied odds allows you to see if your probability assessments differ from what the current market pricing reflects."}}]};
+const jsonLd = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can statistical analysis guarantee a win in sports betting?","acceptedAnswer":{"@type":"Answer","text":"No. No model removes uncertainty from sports. Statistical analysis focuses on probability rather than certainty, helping users make informed decisions based on data rather than emotion or guesswork."}},{"@type":"Question","name":"What inputs are necessary for accurate sports betting statistical analysis?","acceptedAnswer":{"@type":"Answer","text":"Effective analysis requires bringing together multiple inputs, primarily historical and current statistics, real-time injury news, and up-to-date market prices. Organizing these into one reviewable workflow is critical."}},{"@type":"Question","name":"How are ThinkBetAI's results graded?","acceptedAnswer":{"@type":"Answer","text":"See every graded pick and how we measure results on the Track Record page."}},{"@type":"Question","name":"Which sports are covered by this type of statistical analysis?","acceptedAnswer":{"@type":"Answer","text":"Our AI-powered probability analysis supports every major sport, providing smarter picks and clearer odds across the NFL, NBA, and UFC."}},{"@type":"Question","name":"Why is it important to compare data against market-implied odds?","acceptedAnswer":{"@type":"Answer","text":"Evaluating statistics without looking at the market only gives you half the picture. Comparing your data with market-implied odds allows you to see if your probability assessments differ from what the current market pricing reflects."}}]};
 
 export default function SportsBettingStatisticalAnalysisPage() {
   return (
@@ -36,7 +36,7 @@ export default function SportsBettingStatisticalAnalysisPage() {
   </section>
   <section>
     <h2>Consistent Grading and Performance Tracking</h2>
-<p>Results should always be graded consistently. In the sports analysis space, performance figures are frequently cited without context. We believe that any performance figure must be accompanied by its sample size, date range, and strict qualification rules. For example, our AI-powered picks have a verified 83.3% win rate on qualified plays. Because these plays adhere to specific qualification parameters, users can review the outcomes with clarity, understanding exactly how the model performed under those defined conditions over a set period.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Applying Statistical Analysis Across Major Sports</h2>
@@ -58,7 +58,7 @@ export default function SportsBettingStatisticalAnalysisPage() {
     <h3>What inputs are necessary for accurate sports betting statistical analysis?</h3>
     <p>Effective analysis requires bringing together multiple inputs, primarily historical and current statistics, real-time injury news, and up-to-date market prices. Organizing these into one reviewable workflow is critical.</p>
     <h3>How are ThinkBetAI's results graded?</h3>
-    <p>Results should be graded consistently. Any performance figure on our platform, such as our verified 83.3% win rate on qualified plays, is accompanied by its required sample, date range, and strict qualification rules.</p>
+    <p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
     <h3>Which sports are covered by this type of statistical analysis?</h3>
     <p>Our AI-powered probability analysis supports every major sport, providing smarter picks and clearer odds across the NFL, NBA, and UFC.</p>
     <h3>Why is it important to compare data against market-implied odds?</h3>
@@ -71,7 +71,7 @@ export default function SportsBettingStatisticalAnalysisPage() {
       <li><a href="https://thinkbetai.com/probability-based-sports-betting">probability rather than certainty</a></li>
       <li><a href="https://thinkbetai.com/sports-betting-workflow">single, reviewable workflow</a></li>
       <li><a href="https://thinkbetai.com/grading-sports-betting-results">graded consistently</a></li>
-      <li><a href="https://thinkbetai.com/ai-sports-betting-win-rate">verified 83.3% win rate</a></li>
+      <li><a href="https://thinkbetai.com/ai-sports-betting-win-rate">recorded performance</a></li>
     </ul>
   </section>
   <section>

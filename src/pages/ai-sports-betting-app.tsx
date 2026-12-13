@@ -32,7 +32,7 @@ export default function AiSportsBettingAppPage() {
   </section>
   <section>
     <h2>Transparent Performance Grading and Verified Win Rates</h2>
-<p>Evaluating the success of any sports analysis requires stringent, consistent grading. Any performance figure presented by the application is accompanied by its full context, including the precise sample size, the relevant date range, and the specific qualification rules that define a given play. ThinkBetAI is backed by a verified 83.3% win rate on qualified plays. By maintaining this strict level of transparency, the app ensures that users understand exactly how historical performance is calculated without ambiguity.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Adapting to Major Sports Markets</h2>
@@ -60,7 +60,7 @@ export default function AiSportsBettingAppPage() {
     <h3>How does the app evaluate market prices?</h3>
     <p>ThinkBetAI compares available statistical and qualitative data against market-implied odds, explaining the specific factors that can make an estimate more or less reliable.</p>
     <h3>How are results and performance metrics graded?</h3>
-    <p>Results are graded consistently. Any performance figure, such as our verified 83.3% win rate on qualified plays, is always accompanied by its specific sample size, date range, and qualification rules.</p>
+    <p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
     <h3>Which sports are supported by the application?</h3>
     <p>The application provides AI-powered analysis and structured workflows for the NFL, NBA, UFC, and every major sport.</p>
   </section>

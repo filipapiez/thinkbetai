@@ -1,4 +1,4 @@
-const jsonLd = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does data-driven sports betting guarantee wins?","acceptedAnswer":{"@type":"Answer","text":"No model removes uncertainty from sports. ThinkBetAI focuses on probability rather than certainty, helping users review data clearly to make informed decisions."}},{"@type":"Question","name":"What data inputs are used in the workflow?","acceptedAnswer":{"@type":"Answer","text":"The platform consolidates team and player statistics, injury news, and market prices into a single reviewable workspace."}},{"@type":"Question","name":"How does the system evaluate betting odds?","acceptedAnswer":{"@type":"Answer","text":"It compares the consolidated data inputs with market-implied odds, explaining the specific factors that can make an estimate more or less reliable."}},{"@type":"Question","name":"How is performance tracked and reported?","acceptedAnswer":{"@type":"Answer","text":"Results are graded consistently. Any performance figure displayed is accompanied by its sample size, date range, and qualification rules. Qualified plays are backed by a verified 83.3% win rate."}},{"@type":"Question","name":"Which sports does ThinkBetAI analyze?","acceptedAnswer":{"@type":"Answer","text":"The platform provides AI-powered picks and analysis across the NFL, NBA, UFC, and every major sport."}}]};
+const jsonLd = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does data-driven sports betting guarantee wins?","acceptedAnswer":{"@type":"Answer","text":"No model removes uncertainty from sports. ThinkBetAI focuses on probability rather than certainty, helping users review data clearly to make informed decisions."}},{"@type":"Question","name":"What data inputs are used in the workflow?","acceptedAnswer":{"@type":"Answer","text":"The platform consolidates team and player statistics, injury news, and market prices into a single reviewable workspace."}},{"@type":"Question","name":"How does the system evaluate betting odds?","acceptedAnswer":{"@type":"Answer","text":"It compares the consolidated data inputs with market-implied odds, explaining the specific factors that can make an estimate more or less reliable."}},{"@type":"Question","name":"How is performance tracked and reported?","acceptedAnswer":{"@type":"Answer","text":"See every graded pick and how we measure results on the Track Record page."}},{"@type":"Question","name":"Which sports does ThinkBetAI analyze?","acceptedAnswer":{"@type":"Answer","text":"The platform provides AI-powered picks and analysis across the NFL, NBA, UFC, and every major sport."}}]};
 
 export default function DataDrivenSportsBettingPage() {
   return (
@@ -36,7 +36,7 @@ export default function DataDrivenSportsBettingPage() {
   </section>
   <section>
     <h2>Application Across Major Sports</h2>
-<p>The principles of probability and data consolidation apply to all athletic competitions. ThinkBetAI provides AI-powered analysis across the NFL, NBA, UFC, and every major sport. When specific qualification rules are met within this workflow, the resulting plays are backed by a verified 83.3% win rate.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Making Informed Betting Decisions</h2>
@@ -60,7 +60,7 @@ export default function DataDrivenSportsBettingPage() {
     <h3>How does the system evaluate betting odds?</h3>
     <p>It compares the consolidated data inputs with market-implied odds, explaining the specific factors that can make an estimate more or less reliable.</p>
     <h3>How is performance tracked and reported?</h3>
-    <p>Results are graded consistently. Any performance figure displayed is accompanied by its sample size, date range, and qualification rules. Qualified plays are backed by a verified 83.3% win rate.</p>
+    <p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
     <h3>Which sports does ThinkBetAI analyze?</h3>
     <p>The platform provides AI-powered picks and analysis across the NFL, NBA, UFC, and every major sport.</p>
   </section>

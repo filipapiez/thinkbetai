@@ -1,4 +1,4 @@
-const jsonLd = {"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Machine Learning Sports Betting: Data & Probability","description":"ThinkBetAI applies machine learning sports betting models to NFL, NBA, and UFC data. Compare stats against market-implied odds in one unified workflow.","url":"https://thinkbetai.com/machine-learning-sports-betting"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does machine learning remove the risk from sports betting?","acceptedAnswer":{"@type":"Answer","text":"No. No model removes uncertainty from sports. Machine learning focuses on calculating probabilities and organizing data, not guaranteeing specific outcomes."}},{"@type":"Question","name":"What is included in ThinkBetAI's machine learning workflow?","acceptedAnswer":{"@type":"Answer","text":"The workflow consolidates raw statistics, injury news, and market prices into a single interface. It compares available data with market-implied odds to explain the factors that make an estimate reliable."}},{"@type":"Question","name":"How are the results of the machine learning model graded?","acceptedAnswer":{"@type":"Answer","text":"Results are graded consistently and transparently. ThinkBetAI features a verified 83.3% win rate on qualified plays, and every performance figure is accompanied by its sample size, date range, and qualification rules."}},{"@type":"Question","name":"Which sports are covered by the machine learning models?","acceptedAnswer":{"@type":"Answer","text":"ThinkBetAI currently provides AI-powered analysis and picks across the NFL, NBA, and UFC."}},{"@type":"Question","name":"How do market-implied odds factor into the analysis?","acceptedAnswer":{"@type":"Answer","text":"The system determines its own calculated probability for a matchup and compares it directly against the market-implied odds, highlighting the variables that drive the model's estimate."}}]}]};
+const jsonLd = {"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Machine Learning Sports Betting: Data & Probability","description":"ThinkBetAI applies machine learning sports betting models to NFL, NBA, and UFC data. Compare stats against market-implied odds in one unified workflow.","url":"https://thinkbetai.com/machine-learning-sports-betting"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does machine learning remove the risk from sports betting?","acceptedAnswer":{"@type":"Answer","text":"No. No model removes uncertainty from sports. Machine learning focuses on calculating probabilities and organizing data, not guaranteeing specific outcomes."}},{"@type":"Question","name":"What is included in ThinkBetAI's machine learning workflow?","acceptedAnswer":{"@type":"Answer","text":"The workflow consolidates raw statistics, injury news, and market prices into a single interface. It compares available data with market-implied odds to explain the factors that make an estimate reliable."}},{"@type":"Question","name":"How are the results of the machine learning model graded?","acceptedAnswer":{"@type":"Answer","text":"See every graded pick and how we measure results on the Track Record page."}},{"@type":"Question","name":"Which sports are covered by the machine learning models?","acceptedAnswer":{"@type":"Answer","text":"ThinkBetAI currently provides AI-powered analysis and picks across the NFL, NBA, and UFC."}},{"@type":"Question","name":"How do market-implied odds factor into the analysis?","acceptedAnswer":{"@type":"Answer","text":"The system determines its own calculated probability for a matchup and compares it directly against the market-implied odds, highlighting the variables that drive the model's estimate."}}]}]};
 
 export default function MachineLearningSportsBettingPage() {
   return (
@@ -32,7 +32,7 @@ export default function MachineLearningSportsBettingPage() {
   </section>
   <section>
     <h2>Transparent Grading and Performance Tracking</h2>
-<p>Results in machine learning sports betting should always be graded consistently. Trusting an analytical tool requires full transparency regarding how its past performance is measured. ThinkBetAI operates with a verified 83.3% win rate on qualified plays. However, any performance figure must be contextualized. We ensure that our tracking is accompanied by its precise sample size, specific date range, and the qualification rules that define a valid play. Consistent grading protocols are what separate reliable analytical tools from opaque prediction generators.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Applying Machine Learning Across the NFL, NBA, and UFC</h2>
@@ -48,7 +48,6 @@ export default function MachineLearningSportsBettingPage() {
       <li><strong>Unified Data Workflow</strong> — Consolidate statistics, injury news, and market prices into one organized and reviewable interface.</li>
       <li><strong>Probability-Based Output</strong> — Focus strictly on calculating probabilities rather than dealing in absolute certainties.</li>
       <li><strong>Market-Implied Odds Comparison</strong> — Directly compare our machine learning data with current market prices to identify analytical discrepancies.</li>
-      <li><strong>Transparent Grading Protocols</strong> — Review our verified 83.3% win rate on qualified plays, complete with sample sizes, date ranges, and qualification rules.</li>
       <li><strong>Multi-Sport Analysis</strong> — Access tailored machine learning analysis specifically built for NFL, NBA, and UFC markets.</li>
     </ul>
   </section>
@@ -59,7 +58,7 @@ export default function MachineLearningSportsBettingPage() {
     <h3>What is included in ThinkBetAI's machine learning workflow?</h3>
     <p>The workflow consolidates raw statistics, injury news, and market prices into a single interface. It compares available data with market-implied odds to explain the factors that make an estimate reliable.</p>
     <h3>How are the results of the machine learning model graded?</h3>
-    <p>Results are graded consistently and transparently. ThinkBetAI features a verified 83.3% win rate on qualified plays, and every performance figure is accompanied by its sample size, date range, and qualification rules.</p>
+    <p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
     <h3>Which sports are covered by the machine learning models?</h3>
     <p>ThinkBetAI currently provides AI-powered analysis and picks across the NFL, NBA, and UFC.</p>
     <h3>How do market-implied odds factor into the analysis?</h3>
@@ -71,7 +70,7 @@ export default function MachineLearningSportsBettingPage() {
       <li><a href="https://thinkbetai.com/probability-based-sports-betting">probability-based</a></li>
       <li><a href="https://thinkbetai.com/sports-betting-workflow">reviewable workflow</a></li>
       <li><a href="https://thinkbetai.com/market-implied-odds-analysis">market-implied odds</a></li>
-      <li><a href="https://thinkbetai.com/verified-sports-picks">verified 83.3% win rate</a></li>
+      <li><a href="https://thinkbetai.com/verified-sports-picks">recorded performance</a></li>
       <li><a href="https://thinkbetai.com/ai-sports-analysis">AI-powered analysis</a></li>
     </ul>
   </section>

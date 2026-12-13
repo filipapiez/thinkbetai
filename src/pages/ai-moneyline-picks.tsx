@@ -1,4 +1,4 @@
-const jsonLd = {"@context":"https://schema.org","@graph":[{"@type":"WebPage","url":"https://thinkbetai.com/ai-moneyline-picks","name":"AI Moneyline Picks & Predictions | ThinkBetAI","description":"Evaluate moneyline odds with AI. ThinkBetAI consolidates statistics, injury news, and market prices to uncover probability-based sports betting picks.","publisher":{"@type":"Organization","name":"ThinkBetAI","url":"https://thinkbetai.com"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does ThinkBetAI evaluate moneyline picks?","acceptedAnswer":{"@type":"Answer","text":"ThinkBetAI evaluates moneyline picks by organizing statistics, injury news, and market prices into one workflow. It then compares its own probability estimates against the market-implied odds to identify statistical edges."}},{"@type":"Question","name":"What sports are included in the AI moneyline analysis?","acceptedAnswer":{"@type":"Answer","text":"The platform provides AI-powered matchup research and analytics across the NFL, NBA, MLB, NHL, UFC, and soccer."}},{"@type":"Question","name":"Are ThinkBetAI's moneyline picks guaranteed to win?","acceptedAnswer":{"@type":"Answer","text":"No. No model removes uncertainty from sports. ThinkBetAI focuses on probability rather than certainty, helping you review data clearly to make informed decisions."}},{"@type":"Question","name":"What does the 83.3% win rate refer to?","acceptedAnswer":{"@type":"Answer","text":"The platform has a verified 83.3% win rate specifically on qualified plays. ThinkBetAI grades results consistently, meaning this performance figure is always accompanied by its corresponding sample size, date range, and strict qualification rules."}}]}]};
+const jsonLd = {"@context":"https://schema.org","@graph":[{"@type":"WebPage","url":"https://thinkbetai.com/ai-moneyline-picks","name":"AI Moneyline Picks & Predictions | ThinkBetAI","description":"Evaluate moneyline odds with AI. ThinkBetAI consolidates statistics, injury news, and market prices to uncover probability-based sports betting picks.","publisher":{"@type":"Organization","name":"ThinkBetAI","url":"https://thinkbetai.com"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does ThinkBetAI evaluate moneyline picks?","acceptedAnswer":{"@type":"Answer","text":"ThinkBetAI evaluates moneyline picks by organizing statistics, injury news, and market prices into one workflow. It then compares its own probability estimates against the market-implied odds to identify statistical edges."}},{"@type":"Question","name":"What sports are included in the AI moneyline analysis?","acceptedAnswer":{"@type":"Answer","text":"The platform provides AI-powered matchup research and analytics across the NFL, NBA, MLB, NHL, UFC, and soccer."}},{"@type":"Question","name":"Are ThinkBetAI's moneyline picks guaranteed to win?","acceptedAnswer":{"@type":"Answer","text":"No. No model removes uncertainty from sports. ThinkBetAI focuses on probability rather than certainty, helping you review data clearly to make informed decisions."}},{"@type":"Question","name":"How can I review recorded performance?","acceptedAnswer":{"@type":"Answer","text":"See every graded pick and how we measure results on the Track Record page."}}]}]};
 
 export default function AiMoneylinePicksPage() {
   return (
@@ -51,7 +51,7 @@ export default function AiMoneylinePicksPage() {
   </section>
   <section>
     <h2>Verified Win Rates on Qualified Plays</h2>
-<p>Performance metrics in sports analytics are only useful when they are transparent and contextualized. ThinkBetAI is backed by a verified 83.3% win rate on qualified plays. To ensure consistent grading, any performance figure presented by the platform is accompanied by its specific sample size, the exact date range of the analysis, and the strict qualification rules that define a valid play. This methodical approach to grading results means that you are evaluating moneyline picks based on structured historical performance rather than selectively chosen winning streaks.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Focusing on Probability Rather Than Certainty</h2>
@@ -78,15 +78,15 @@ export default function AiMoneylinePicksPage() {
     <p>The platform provides AI-powered matchup research and analytics across the NFL, NBA, MLB, NHL, UFC, and soccer.</p>
     <h3>Are ThinkBetAI's moneyline picks guaranteed to win?</h3>
     <p>No. No model removes uncertainty from sports. ThinkBetAI focuses on probability rather than certainty, helping you review data clearly to make informed decisions.</p>
-    <h3>What does the 83.3% win rate refer to?</h3>
-    <p>The platform has a verified 83.3% win rate specifically on qualified plays. ThinkBetAI grades results consistently, meaning this performance figure is always accompanied by its corresponding sample size, date range, and strict qualification rules.</p>
+    <h3>How can I review recorded performance?</h3>
+    <p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Related</h2>
     <ul>
       <li><a href="https://thinkbetai.com/sports-betting-data-fragmentation">sports analysis feels fragmented</a></li>
       <li><a href="https://thinkbetai.com/sports-betting-market-implied-probability">compare historical data against market-implied odds</a></li>
-      <li><a href="https://thinkbetai.com/qualified-sports-betting-plays">verified 83.3% win rate on qualified plays</a></li>
+      <li><a href="https://thinkbetai.com/qualified-sports-betting-plays">recorded performance</a></li>
       <li><a href="https://thinkbetai.com/grading-sports-betting-results">consistent grading</a></li>
       <li><a href="https://thinkbetai.com/sports-betting-probability-vs-certainty">focuses entirely on probability rather than certainty</a></li>
     </ul>

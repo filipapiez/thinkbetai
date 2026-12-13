@@ -55,7 +55,7 @@ export default function SportsBettingProbabilityVsCertaintyPage() {
   </section>
   <section>
     <h2>Tracking Performance and Sample Sizes</h2>
-<p>Results should be graded consistently to ensure transparency. Any performance figure must be accompanied by its sample, date range, and qualification rules. Without these exact parameters, it is impossible to know whether a win rate is grounded in sound probability or is merely the result of short-term variance. For example, ThinkBetAI operates with a verified 83.3% win rate on qualified plays, demonstrating the impact of strict, transparent qualification rules.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Making Your Own Informed Decisions</h2>
@@ -81,7 +81,7 @@ export default function SportsBettingProbabilityVsCertaintyPage() {
     <h3>What data inputs does ThinkBetAI organize?</h3>
     <p>ThinkBetAI organizes fragmented inputs like statistics, injury news, and market prices into one clear, reviewable workflow.</p>
     <h3>What is the win rate for ThinkBetAI on qualified plays?</h3>
-    <p>ThinkBetAI features a verified 83.3% win rate on qualified plays, backed by consistent grading and transparent qualification rules.</p>
+    <p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Related</h2>

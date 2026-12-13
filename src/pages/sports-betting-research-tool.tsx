@@ -32,7 +32,7 @@ export default function SportsBettingResearchToolPage() {
   </section>
   <section>
     <h2>Transparent Grading and Verified Performance</h2>
-<p>Analyzing the effectiveness of any betting model requires strict adherence to historical grading. ThinkBetAI tracks performance with complete transparency, utilizing a verified 83.3% win rate on qualified plays. However, any performance figure must be accurately contextualized. The platform ensures that all results are accompanied by their specific sample size, date range, and the qualification rules used to identify the play. This rigorous grading process ensures that users are reviewing statistically significant data rather than isolated, anecdotal successes.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>A Reviewable Workflow for Major Sports</h2>
@@ -54,7 +54,7 @@ export default function SportsBettingResearchToolPage() {
     <h3>Does the tool guarantee accurate sports predictions?</h3>
     <p>No model removes uncertainty from sports. ThinkBetAI focuses entirely on evaluating probability and comparing data against market-implied odds, rather than making certain guarantees.</p>
     <h3>How does ThinkBetAI track the success of its qualified plays?</h3>
-    <p>Results are graded consistently. Any performance figure, such as the verified 83.3% win rate on qualified plays, is accompanied by its sample size, date range, and strict qualification rules.</p>
+    <p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
     <h3>Which sports can I analyze using this tool?</h3>
     <p>ThinkBetAI provides AI-powered analysis for the NFL, NBA, UFC, and every major sport, allowing you to use a consistent research methodology across different markets.</p>
   </section>
@@ -63,7 +63,7 @@ export default function SportsBettingResearchToolPage() {
     <ul>
       <li><a href="https://thinkbetai.com/sports-betting-workflow">sports betting workflow</a></li>
       <li><a href="https://thinkbetai.com/ai-sports-odds-analyzer">market-implied odds</a></li>
-      <li><a href="https://thinkbetai.com/verified-sports-picks">verified 83.3% win rate</a></li>
+      <li><a href="https://thinkbetai.com/verified-sports-picks">recorded performance</a></li>
       <li><a href="https://thinkbetai.com/data-driven-sports-betting">data driven sports betting</a></li>
     </ul>
   </section>

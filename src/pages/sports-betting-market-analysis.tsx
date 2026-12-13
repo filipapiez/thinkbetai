@@ -1,4 +1,4 @@
-const jsonLd = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does sports betting market analysis involve?","acceptedAnswer":{"@type":"Answer","text":"It involves evaluating fragmented inputs like statistics, injury news, and market prices in one place to determine probabilities. ThinkBetAI organizes these inputs into a reviewable workflow."}},{"@type":"Question","name":"Does the AI model remove uncertainty from sports betting markets?","acceptedAnswer":{"@type":"Answer","text":"No model removes uncertainty from sports. ThinkBetAI focuses on probability rather than certainty to help you make your own informed decisions."}},{"@type":"Question","name":"How does ThinkBetAI evaluate market prices?","acceptedAnswer":{"@type":"Answer","text":"The product compares available data with market-implied odds and explains the specific factors that can make an estimate more or less reliable."}},{"@type":"Question","name":"Which sports markets can I analyze with this tool?","acceptedAnswer":{"@type":"Answer","text":"ThinkBetAI provides AI-powered picks and data consolidation across the NFL, NBA, UFC, and every major sport."}},{"@type":"Question","name":"Are the AI-powered picks verified?","acceptedAnswer":{"@type":"Answer","text":"Yes, ThinkBetAI features AI-powered picks backed by a verified 83.3% win rate on qualified plays. All results are graded consistently with clear qualification rules, samples, and date ranges."}}]};
+const jsonLd = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does sports betting market analysis involve?","acceptedAnswer":{"@type":"Answer","text":"It involves evaluating fragmented inputs like statistics, injury news, and market prices in one place to determine probabilities. ThinkBetAI organizes these inputs into a reviewable workflow."}},{"@type":"Question","name":"Does the AI model remove uncertainty from sports betting markets?","acceptedAnswer":{"@type":"Answer","text":"No model removes uncertainty from sports. ThinkBetAI focuses on probability rather than certainty to help you make your own informed decisions."}},{"@type":"Question","name":"How does ThinkBetAI evaluate market prices?","acceptedAnswer":{"@type":"Answer","text":"The product compares available data with market-implied odds and explains the specific factors that can make an estimate more or less reliable."}},{"@type":"Question","name":"Which sports markets can I analyze with this tool?","acceptedAnswer":{"@type":"Answer","text":"ThinkBetAI provides AI-powered picks and data consolidation across the NFL, NBA, UFC, and every major sport."}},{"@type":"Question","name":"Are the AI-powered picks verified?","acceptedAnswer":{"@type":"Answer","text":"See every graded pick and how we measure results on the Track Record page."}}]};
 
 export default function SportsBettingMarketAnalysisPage() {
   return (
@@ -36,7 +36,7 @@ export default function SportsBettingMarketAnalysisPage() {
   </section>
   <section>
     <h2>The Importance of Transparent Grading</h2>
-<p>Any credible sports betting market analysis must include a clear mechanism for reviewing past performance. Results should be graded consistently, and any performance figure must be accompanied by its sample, date range, and qualification rules. ThinkBetAI provides AI-powered picks backed by a verified 83.3% win rate on qualified plays. This figure demonstrates the importance of relying on stringent qualification rules. This level of transparency ensures that users understand exactly how the system performs under specific conditions, allowing them to review sports data more clearly and trust the inputs they are analyzing.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Building a Reviewable Workflow</h2>
@@ -62,7 +62,7 @@ export default function SportsBettingMarketAnalysisPage() {
     <h3>Which sports markets can I analyze with this tool?</h3>
     <p>ThinkBetAI provides AI-powered picks and data consolidation across the NFL, NBA, UFC, and every major sport.</p>
     <h3>Are the AI-powered picks verified?</h3>
-    <p>Yes, ThinkBetAI features AI-powered picks backed by a verified 83.3% win rate on qualified plays. All results are graded consistently with clear qualification rules, samples, and date ranges.</p>
+    <p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Related</h2>

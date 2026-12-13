@@ -1,4 +1,4 @@
-const jsonLd = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does ThinkBetAI compare sports odds?","acceptedAnswer":{"@type":"Answer","text":"ThinkBetAI compares available sports data, such as statistics and injury news, directly with market-implied odds to explain the factors that make an estimate more or less reliable."}},{"@type":"Question","name":"Does the AI guarantee winning bets?","acceptedAnswer":{"@type":"Answer","text":"No model removes uncertainty from sports. ThinkBetAI focuses strictly on probability rather than certainty, helping users review data clearly to make their own informed decisions."}},{"@type":"Question","name":"What sports are supported for odds comparison?","acceptedAnswer":{"@type":"Answer","text":"The platform provides AI-powered analysis and odds comparison across the NFL, NBA, UFC, and every major sport."}},{"@type":"Question","name":"How is the performance of the AI graded?","acceptedAnswer":{"@type":"Answer","text":"Results are graded consistently. ThinkBetAI backs its analysis with a verified 83.3% win rate on qualified plays, and accompanies all performance figures with their exact sample, date range, and qualification rules."}}]};
+const jsonLd = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does ThinkBetAI compare sports odds?","acceptedAnswer":{"@type":"Answer","text":"ThinkBetAI compares available sports data, such as statistics and injury news, directly with market-implied odds to explain the factors that make an estimate more or less reliable."}},{"@type":"Question","name":"Does the AI guarantee winning bets?","acceptedAnswer":{"@type":"Answer","text":"No model removes uncertainty from sports. ThinkBetAI focuses strictly on probability rather than certainty, helping users review data clearly to make their own informed decisions."}},{"@type":"Question","name":"What sports are supported for odds comparison?","acceptedAnswer":{"@type":"Answer","text":"The platform provides AI-powered analysis and odds comparison across the NFL, NBA, UFC, and every major sport."}},{"@type":"Question","name":"How is the performance of the AI graded?","acceptedAnswer":{"@type":"Answer","text":"See every graded pick and how we measure results on the Track Record page."}}]};
 
 export default function AiSportsOddsComparisonPage() {
   return (
@@ -36,7 +36,7 @@ export default function AiSportsOddsComparisonPage() {
   </section>
   <section>
     <h2>Consistent Grading on Qualified Plays</h2>
-<p>Any performance figure requires strict context to be useful. ThinkBetAI is backed by a verified 83.3% win rate on qualified plays. To maintain this standard, results should be graded consistently. Any performance figure presented by the platform is accompanied by its exact sample size, date range, and specific qualification rules. This transparency ensures that you understand exactly how the AI evaluates and records its performance.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Features</h2>
@@ -55,7 +55,7 @@ export default function AiSportsOddsComparisonPage() {
     <h3>What sports are supported for odds comparison?</h3>
     <p>The platform provides AI-powered analysis and odds comparison across the NFL, NBA, UFC, and every major sport.</p>
     <h3>How is the performance of the AI graded?</h3>
-    <p>Results are graded consistently. ThinkBetAI backs its analysis with a verified 83.3% win rate on qualified plays, and accompanies all performance figures with their exact sample, date range, and qualification rules.</p>
+    <p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Related</h2>

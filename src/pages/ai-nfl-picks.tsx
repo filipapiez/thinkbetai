@@ -1,4 +1,4 @@
-const jsonLd = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does ThinkBetAI generate NFL picks?","acceptedAnswer":{"@type":"Answer","text":"The platform generates picks by organizing statistics, injury reports, and market prices into one workflow, then comparing this data against market-implied odds to calculate probability."}},{"@type":"Question","name":"What is the historical win rate for the AI on qualified plays?","acceptedAnswer":{"@type":"Answer","text":"ThinkBetAI has a verified 83.3% win rate on qualified plays. All performance figures include their specific sample size, date range, and qualification rules for full transparency."}},{"@type":"Question","name":"Does the AI model remove uncertainty from NFL betting?","acceptedAnswer":{"@type":"Answer","text":"No. No model removes uncertainty from sports. ThinkBetAI focuses purely on probability rather than absolute certainty, helping you make informed decisions based on clear data analysis."}},{"@type":"Question","name":"What specific data points does the system analyze for football?","acceptedAnswer":{"@type":"Answer","text":"The workflow consolidates various essential inputs, including historical statistics, current injury news, and real-time market prices, to form a complete picture of the matchup."}}]};
+const jsonLd = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does ThinkBetAI generate NFL picks?","acceptedAnswer":{"@type":"Answer","text":"The platform generates picks by organizing statistics, injury reports, and market prices into one workflow, then comparing this data against market-implied odds to calculate probability."}},{"@type":"Question","name":"What is the historical win rate for the AI on qualified plays?","acceptedAnswer":{"@type":"Answer","text":"See every graded pick and how we measure results on the Track Record page."}},{"@type":"Question","name":"Does the AI model remove uncertainty from NFL betting?","acceptedAnswer":{"@type":"Answer","text":"No. No model removes uncertainty from sports. ThinkBetAI focuses purely on probability rather than absolute certainty, helping you make informed decisions based on clear data analysis."}},{"@type":"Question","name":"What specific data points does the system analyze for football?","acceptedAnswer":{"@type":"Answer","text":"The workflow consolidates various essential inputs, including historical statistics, current injury news, and real-time market prices, to form a complete picture of the matchup."}}]};
 
 export default function AiNflPicksPage() {
   return (
@@ -28,7 +28,7 @@ export default function AiNflPicksPage() {
   </section>
   <section>
     <h2>Transparent Grading and Verified Win Rates</h2>
-<p>Results in sports analysis should always be graded consistently. ThinkBetAI operates with a verified 83.3% win rate on qualified plays. Any performance figure presented in our platform is explicitly accompanied by its required sample size, date range, and specific qualification rules. This transparency ensures you can review the exact context behind the numbers before making a decision.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Comparing Market-Implied Odds</h2>
@@ -51,7 +51,7 @@ export default function AiNflPicksPage() {
     <h3>How does ThinkBetAI generate NFL picks?</h3>
     <p>The platform generates picks by organizing statistics, injury reports, and market prices into one workflow, then comparing this data against market-implied odds to calculate probability.</p>
     <h3>What is the historical win rate for the AI on qualified plays?</h3>
-    <p>ThinkBetAI has a verified 83.3% win rate on qualified plays. All performance figures include their specific sample size, date range, and qualification rules for full transparency.</p>
+    <p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
     <h3>Does the AI model remove uncertainty from NFL betting?</h3>
     <p>No. No model removes uncertainty from sports. ThinkBetAI focuses purely on probability rather than absolute certainty, helping you make informed decisions based on clear data analysis.</p>
     <h3>What specific data points does the system analyze for football?</h3>
@@ -61,7 +61,7 @@ export default function AiNflPicksPage() {
     <h2>Related</h2>
     <ul>
       <li><a href="https://thinkbetai.com/sports-betting-workflow">unified workflow</a></li>
-      <li><a href="https://thinkbetai.com/verified-sports-picks">verified 83.3% win rate</a></li>
+      <li><a href="https://thinkbetai.com/verified-sports-picks">recorded performance</a></li>
       <li><a href="https://thinkbetai.com/probability-based-sports-betting">probability rather than absolute certainty</a></li>
       <li><a href="https://thinkbetai.com/market-implied-odds-analysis">market-implied odds</a></li>
     </ul>

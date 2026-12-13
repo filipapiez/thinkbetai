@@ -36,7 +36,7 @@ export default function SportsBettingDataConsolidationPage() {
   </section>
   <section>
     <h2>Transparent Grading for Consolidated Results</h2>
-<p>True data consolidation requires tracking outcomes with the same rigor used to generate the initial analysis. Results should be graded consistently to provide a clear picture of long-term performance. ThinkBetAI ensures that any performance figure is accompanied by its exact sample, date range, and qualification rules. This commitment to transparent grading and organized inputs is what backs the platform's verified 83.3% win rate on qualified plays.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Cross-Sport Coverage for Major Leagues</h2>
@@ -48,7 +48,6 @@ export default function SportsBettingDataConsolidationPage() {
       <li><strong>Organized Workflow</strong> — Consolidates statistics, injury news, and market prices into a single, reviewable environment.</li>
       <li><strong>Market-Implied Odds Comparison</strong> — Directly compares your organized data inputs with current market-implied odds to evaluate reliability.</li>
       <li><strong>Probability Analysis</strong> — Focuses strictly on the probability of outcomes rather than attempting to claim certainty in unpredictable sports markets.</li>
-      <li><strong>Verified Performance Tracking</strong> — Backs its analysis with a verified 83.3% win rate on qualified plays, accompanied by sample sizes and qualification rules.</li>
     </ul>
   </section>
   <section>
@@ -71,7 +70,7 @@ export default function SportsBettingDataConsolidationPage() {
       <li><a href="https://thinkbetai.com/market-implied-odds-analysis">market-implied odds</a></li>
       <li><a href="https://thinkbetai.com/probability-based-sports-betting">focuses purely on probability</a></li>
       <li><a href="https://thinkbetai.com/grading-sports-betting-results">graded consistently</a></li>
-      <li><a href="https://thinkbetai.com/verified-sports-picks">verified 83.3% win rate</a></li>
+      <li><a href="https://thinkbetai.com/verified-sports-picks">recorded performance</a></li>
     </ul>
   </section>
   <section>

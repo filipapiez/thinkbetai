@@ -59,7 +59,7 @@ export default function SportsBettingModelReliabilityPage() {
   </section>
   <section>
     <h2>Consistent Grading and Verification Rules</h2>
-<p>Evaluating the historical success of a model requires consistent grading and transparent reporting. Any performance figure should be accompanied by its specific sample size, the date range during which the data was collected, and the exact qualification rules used to log the plays. ThinkBetAI operates on this principle, utilizing clear qualification rules to track performance, resulting in a verified 83.3% win rate on qualified plays. Without strict grading criteria, performance metrics lack the necessary context to determine true model reliability.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Building a Reviewable Workflow</h2>

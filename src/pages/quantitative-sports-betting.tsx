@@ -1,4 +1,4 @@
-const jsonLd = {"@context":"https://schema.org","@type":"WebPage","name":"Quantitative Sports Betting Analysis with AI","description":"Organize your quantitative sports betting analysis. ThinkBetAI uses AI to compare fragmented sports data against market-implied odds based on probability.","publisher":{"@type":"Organization","name":"ThinkBetAI","url":"https://thinkbetai.com"},"mainEntity":{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does quantitative sports betting guarantee wins?","acceptedAnswer":{"@type":"Answer","text":"No. No model removes uncertainty from sports. ThinkBetAI focuses on probability rather than certainty, helping you make informed decisions based on data rather than attempting to guarantee outcomes."}},{"@type":"Question","name":"What sports does ThinkBetAI analyze?","acceptedAnswer":{"@type":"Answer","text":"ThinkBetAI provides AI-powered analysis across the NFL, NBA, UFC, and every major sport, tailoring its approach to the specific data available for each league."}},{"@type":"Question","name":"How does the platform handle fragmented sports data?","acceptedAnswer":{"@type":"Answer","text":"ThinkBetAI is designed to organize disparate inputs—such as raw statistics, injury news, and market prices—into one centralized and reviewable workflow."}},{"@type":"Question","name":"What does the 83.3% win rate mean?","acceptedAnswer":{"@type":"Answer","text":"The 83.3% win rate is a verified performance figure based strictly on qualified plays. All performance metrics on ThinkBetAI are consistently graded and accompanied by their specific sample size, date range, and qualification rules."}},{"@type":"Question","name":"Why does ThinkBetAI compare data to market-implied odds?","acceptedAnswer":{"@type":"Answer","text":"Comparing data against market-implied odds provides crucial context. It helps identify how underlying statistics match up against market expectations, explaining the factors that make an estimate more or less reliable."}}]}};
+const jsonLd = {"@context":"https://schema.org","@type":"WebPage","name":"Quantitative Sports Betting Analysis with AI","description":"Organize your quantitative sports betting analysis. ThinkBetAI uses AI to compare fragmented sports data against market-implied odds based on probability.","publisher":{"@type":"Organization","name":"ThinkBetAI","url":"https://thinkbetai.com"},"mainEntity":{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does quantitative sports betting guarantee wins?","acceptedAnswer":{"@type":"Answer","text":"No. No model removes uncertainty from sports. ThinkBetAI focuses on probability rather than certainty, helping you make informed decisions based on data rather than attempting to guarantee outcomes."}},{"@type":"Question","name":"What sports does ThinkBetAI analyze?","acceptedAnswer":{"@type":"Answer","text":"ThinkBetAI provides AI-powered analysis across the NFL, NBA, UFC, and every major sport, tailoring its approach to the specific data available for each league."}},{"@type":"Question","name":"How does the platform handle fragmented sports data?","acceptedAnswer":{"@type":"Answer","text":"ThinkBetAI is designed to organize disparate inputs—such as raw statistics, injury news, and market prices—into one centralized and reviewable workflow."}},{"@type":"Question","name":"How can I review recorded performance?","acceptedAnswer":{"@type":"Answer","text":"See every graded pick and how we measure results on the Track Record page."}},{"@type":"Question","name":"Why does ThinkBetAI compare data to market-implied odds?","acceptedAnswer":{"@type":"Answer","text":"Comparing data against market-implied odds provides crucial context. It helps identify how underlying statistics match up against market expectations, explaining the factors that make an estimate more or less reliable."}}]}};
 
 export default function QuantitativeSportsBettingPage() {
   return (
@@ -32,7 +32,7 @@ export default function QuantitativeSportsBettingPage() {
   </section>
   <section>
     <h2>Consistent Grading and Verification</h2>
-<p>Any quantitative model must be held accountable to strict performance grading. Without transparent qualification rules and distinct date ranges, win rates hold little value. ThinkBetAI enforces consistent grading standards for all results. Our AI-powered picks are backed by a verified 83.3% win rate on qualified plays. Every performance figure provided is accompanied by its corresponding sample size, specific date range, and the qualification rules required to achieve that metric, ensuring complete clarity in how performance is measured.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>AI Analysis for Major Sports</h2>
@@ -59,8 +59,8 @@ export default function QuantitativeSportsBettingPage() {
     <p>ThinkBetAI provides AI-powered analysis across the NFL, NBA, UFC, and every major sport, tailoring its approach to the specific data available for each league.</p>
     <h3>How does the platform handle fragmented sports data?</h3>
     <p>ThinkBetAI is designed to organize disparate inputs—such as raw statistics, injury news, and market prices—into one centralized and reviewable workflow.</p>
-    <h3>What does the 83.3% win rate mean?</h3>
-    <p>The 83.3% win rate is a verified performance figure based strictly on qualified plays. All performance metrics on ThinkBetAI are consistently graded and accompanied by their specific sample size, date range, and qualification rules.</p>
+    <h3>How can I review recorded performance?</h3>
+    <p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
     <h3>Why does ThinkBetAI compare data to market-implied odds?</h3>
     <p>Comparing data against market-implied odds provides crucial context. It helps identify how underlying statistics match up against market expectations, explaining the factors that make an estimate more or less reliable.</p>
   </section>
@@ -69,7 +69,7 @@ export default function QuantitativeSportsBettingPage() {
     <ul>
       <li><a href="https://thinkbetai.com/probability-based-sports-betting">probability-based</a></li>
       <li><a href="https://thinkbetai.com/market-implied-odds-analysis">market-implied odds</a></li>
-      <li><a href="https://thinkbetai.com/verified-sports-picks">verified 83.3% win rate on qualified plays</a></li>
+      <li><a href="https://thinkbetai.com/verified-sports-picks">recorded performance</a></li>
       <li><a href="https://thinkbetai.com/sports-betting-workflow">reviewable workflow</a></li>
     </ul>
   </section>

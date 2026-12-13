@@ -1,4 +1,4 @@
-const jsonLd = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does ThinkBetAI analyze soccer matchups?","acceptedAnswer":{"@type":"Answer","text":"ThinkBetAI organizes fragmented soccer statistics, injury news, and market prices into one workflow. It compares this data against market-implied odds to provide probability estimates."}},{"@type":"Question","name":"Does the AI guarantee winning soccer picks?","acceptedAnswer":{"@type":"Answer","text":"No. Results are not guaranteed, and no model removes uncertainty from sports. ThinkBetAI focuses purely on probability rather than certainty."}},{"@type":"Question","name":"What is the win rate for qualified plays?","acceptedAnswer":{"@type":"Answer","text":"ThinkBetAI is backed by a verified 83.3% win rate on qualified plays. Any performance figure is always accompanied by its specific sample, date range, and qualification rules."}},{"@type":"Question","name":"Can I use the platform for soccer parlays?","acceptedAnswer":{"@type":"Answer","text":"Yes, ThinkBetAI provides AI-powered sports betting analytics for picks, parlays, and matchup research across major sports, including soccer."}},{"@type":"Question","name":"Why is it important to compare probability against market odds?","acceptedAnswer":{"@type":"Answer","text":"Comparing data against market-implied odds helps you understand how the market views a match versus what the underlying statistical probability suggests."}}]};
+const jsonLd = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does ThinkBetAI analyze soccer matchups?","acceptedAnswer":{"@type":"Answer","text":"ThinkBetAI organizes fragmented soccer statistics, injury news, and market prices into one workflow. It compares this data against market-implied odds to provide probability estimates."}},{"@type":"Question","name":"Does the AI guarantee winning soccer picks?","acceptedAnswer":{"@type":"Answer","text":"No. Results are not guaranteed, and no model removes uncertainty from sports. ThinkBetAI focuses purely on probability rather than certainty."}},{"@type":"Question","name":"What is the win rate for qualified plays?","acceptedAnswer":{"@type":"Answer","text":"See every graded pick and how we measure results on the Track Record page."}},{"@type":"Question","name":"Can I use the platform for soccer parlays?","acceptedAnswer":{"@type":"Answer","text":"Yes, ThinkBetAI provides AI-powered sports betting analytics for picks, parlays, and matchup research across major sports, including soccer."}},{"@type":"Question","name":"Why is it important to compare probability against market odds?","acceptedAnswer":{"@type":"Answer","text":"Comparing data against market-implied odds helps you understand how the market views a match versus what the underlying statistical probability suggests."}}]};
 
 export default function AiSoccerBettingAnalyticsPage() {
   return (
@@ -51,7 +51,7 @@ export default function AiSoccerBettingAnalyticsPage() {
   </section>
   <section>
     <h2>Consistent Grading on Qualified Soccer Plays</h2>
-<p>Sports betting results must be graded consistently to evaluate a model's effectiveness. Any performance figure on ThinkBetAI is accompanied by its precise sample size, date range, and qualification rules. Our platform is backed by a verified 83.3% win rate on qualified plays, ensuring that you can review historical performance data transparently when analyzing soccer matchups.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Maintaining Realistic Expectations</h2>
@@ -73,7 +73,7 @@ export default function AiSoccerBettingAnalyticsPage() {
     <h3>Does the AI guarantee winning soccer picks?</h3>
     <p>No. Results are not guaranteed, and no model removes uncertainty from sports. ThinkBetAI focuses purely on probability rather than certainty.</p>
     <h3>What is the win rate for qualified plays?</h3>
-    <p>ThinkBetAI is backed by a verified 83.3% win rate on qualified plays. Any performance figure is always accompanied by its specific sample, date range, and qualification rules.</p>
+    <p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
     <h3>Can I use the platform for soccer parlays?</h3>
     <p>Yes, ThinkBetAI provides AI-powered sports betting analytics for picks, parlays, and matchup research across major sports, including soccer.</p>
     <h3>Why is it important to compare probability against market odds?</h3>

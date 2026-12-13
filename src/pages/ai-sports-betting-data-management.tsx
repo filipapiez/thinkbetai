@@ -55,7 +55,7 @@ export default function AiSportsBettingDataManagementPage() {
   </section>
   <section>
     <h2>Transparent Grading and Performance Tracking</h2>
-<p>Managing data also means managing your historical results. Results should be graded consistently, and any performance figure must be accompanied by its sample size, date range, and qualification rules. ThinkBetAI operates with a verified 83.3% win rate on qualified plays, demonstrating the value of strict data qualification and transparent performance tracking.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Embracing Uncertainty in Sports</h2>

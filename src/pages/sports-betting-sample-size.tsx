@@ -43,7 +43,7 @@ export default function SportsBettingSampleSizePage() {
   </section>
   <section>
     <h2>Why Sample Size Contextualizes Win Rates</h2>
-<p>Evaluating a sports betting model requires understanding the volume of data behind its results. A verified 83.3% win rate on qualified plays carries weight because it is backed by a specific set of rules over a defined number of events. If a model claims a high win percentage without disclosing how many games were analyzed or what criteria qualified those predictions, the figure is incomplete. A larger sports betting sample size helps separate probability from short-term variance. No model removes uncertainty from sports, but reviewing a transparent sample size allows individuals to make their own informed decisions.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>The Importance of Date Ranges in Performance Metrics</h2>
@@ -76,7 +76,7 @@ export default function SportsBettingSampleSizePage() {
     <h3>Can a large sample size remove uncertainty from sports?</h3>
     <p>No. No model removes uncertainty from sports. However, a large sample size helps focus on probability rather than certainty by highlighting consistent data patterns over time.</p>
     <h3>What are qualified plays in sports betting data?</h3>
-    <p>Qualified plays are specific matchups where the available data, statistics, injury news, and market-implied odds meet a model's strict criteria for analysis. ThinkBetAI tracks a verified 83.3% win rate specifically on these qualified plays.</p>
+    <p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
     <h3>Why are date ranges important for evaluating betting records?</h3>
     <p>Date ranges provide context for the sample size, showing exactly when the performance occurred. This helps evaluate how a model adapts to different parts of a season across the NFL, NBA, UFC, and other sports.</p>
     <h3>How does ThinkBetAI evaluate market-implied odds?</h3>

@@ -51,7 +51,7 @@ export default function AiDrivenSportsBettingPage() {
   </section>
   <section>
     <h2>Transparent Grading and Performance</h2>
-<p>Reliable analytics require consistent accountability. ThinkBetAI ensures that all results are graded consistently. Any performance figure presented is accompanied by its precise sample size, date range, and specific qualification rules. This strict adherence to transparent grading supports our verified 83.3% win rate on qualified plays, ensuring that you understand exactly how historical performance was measured.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Comprehensive Matchup Research Across Major Sports</h2>
@@ -77,7 +77,7 @@ export default function AiDrivenSportsBettingPage() {
     <h3>What sports does the ThinkBetAI platform cover?</h3>
     <p>ThinkBetAI provides AI-powered picks, parlays, and matchup research for the NFL, NBA, MLB, NHL, UFC, and soccer.</p>
     <h3>How are results and win rates graded?</h3>
-    <p>Results are graded consistently. Any performance metric, such as our verified 83.3% win rate on qualified plays, is always accompanied by its specific sample size, date range, and qualification rules for total transparency.</p>
+    <p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
     <h3>How does ThinkBetAI analyze market-implied odds?</h3>
     <p>The software compares consolidated statistical and injury data against current market prices. It then explains the factors that make a probability estimate more or less reliable relative to those market-implied odds.</p>
   </section>

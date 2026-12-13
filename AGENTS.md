@@ -11,3 +11,5 @@
 - Keep language-hub stat labels in countryPages language configuration and homepage primary/secondary CTA destinations aligned between React and prerender. Why: visitors must see consistent localized labels and working actions.
 
 - Resolve historical performance visibility through src/lib/historicalPerformance.ts and useWinRate without marketing fallbacks. Why: loading, failed and empty queries must not produce performance claims.
+
+- Remove fixed performance claims from public React copy, localized SEO metadata and JSON-LD together; retain URL identifiers. Why: crawlers and visitors must receive the same evidence-based claims.

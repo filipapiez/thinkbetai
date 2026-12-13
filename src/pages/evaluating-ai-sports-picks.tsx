@@ -47,7 +47,7 @@ export default function EvaluatingAiSportsPicksPage() {
   </section>
   <section>
     <h2>The Importance of Qualification Rules</h2>
-<p>A core component of evaluating AI sports picks is understanding the criteria used to generate them. This is where qualification rules become critical. Not every game or match presents a viable analytical opportunity. A model might analyze every NBA or NHL game on a given night, but only flag a select few as meeting its criteria for a qualified play. For example, ThinkBetAI utilizes specific qualification rules to filter its outputs, achieving a verified 83.3% win rate on qualified plays. When reviewing performance metrics, it is vital to know whether the data represents every prediction the model has ever made, or a filtered subset that met strict mathematical thresholds.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Consistent Grading and Sample Sizes</h2>

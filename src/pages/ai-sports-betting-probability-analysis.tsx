@@ -55,7 +55,7 @@ export default function AiSportsBettingProbabilityAnalysisPage() {
   </section>
   <section>
     <h2>Consistent Grading and Qualified Plays</h2>
-<p>Results in sports betting should always be graded consistently. Any performance figure cited by a predictive model must be accompanied by its specific sample size, date range, and strict qualification rules. ThinkBetAI adheres to these transparent grading standards, tracking performance data objectively. This disciplined approach to tracking is what backs ThinkBetAI's verified 83.3% win rate on qualified plays. Knowing exactly what constitutes a qualified play allows you to review historical data with complete clarity.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Multi-Sport Probability Analysis</h2>
@@ -81,7 +81,7 @@ export default function AiSportsBettingProbabilityAnalysisPage() {
     <h3>Does AI guarantee a winning sports bet?</h3>
     <p>No. No model removes uncertainty from sports. ThinkBetAI focuses purely on mathematical probability rather than certainty, helping users review data clearly to make their own informed decisions.</p>
     <h3>What is a qualified play in sports betting?</h3>
-    <p>A qualified play is a prediction that meets a specific set of model rules and data thresholds. ThinkBetAI features a verified 83.3% win rate on these qualified plays, which are consistently graded alongside their sample size and date range.</p>
+    <p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
     <h3>Which sports are covered by the probability analysis?</h3>
     <p>ThinkBetAI provides AI-powered picks, matchup research, and probability analysis across every major sport, including the NFL, NBA, MLB, NHL, UFC, and soccer.</p>
     <h3>Why is it important to organize sports betting data?</h3>

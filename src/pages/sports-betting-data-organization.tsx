@@ -32,7 +32,7 @@ export default function SportsBettingDataOrganizationPage() {
   </section>
   <section>
     <h2>Establishing Clear Performance and Grading Rules</h2>
-<p>Organizing your pre-game data is only half of a professional process; you must also track and organize your results systematically. Any performance figure in sports analysis is meaningless without strict context. ThinkBetAI mandates that any performance metric must be accompanied by its exact sample size, specific date range, and clear qualification rules. It is this strict adherence to organized grading that backs our verified 83.3% win rate on qualified plays. Results should be graded consistently, ensuring that your long-term evaluation is as organized and objective as your pre-game analysis.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Applying AI-Powered Workflows Across Major Sports</h2>

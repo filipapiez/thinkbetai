@@ -28,7 +28,7 @@ export default function SportsBettingAnalyticsSoftwarePage() {
   </section>
   <section>
     <h2>Verified Performance and Transparent Grading</h2>
-<p>Any sports betting analytics software should stand by its track record using transparent metrics. ThinkBetAI is backed by a verified 83.3% win rate on qualified plays. Because results should be graded consistently, every performance figure provided on our platform is accompanied by its corresponding sample size, date range, and specific qualification rules. We believe that understanding the context behind a win rate is just as critical as the number itself.</p>
+<p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
   </section>
   <section>
     <h2>Cross-Sport Analysis for Major Leagues</h2>
@@ -43,7 +43,6 @@ export default function SportsBettingAnalyticsSoftwarePage() {
     <ul>
       <li><strong>Unified Data Workflow</strong> — Organize statistics, injury news, and market prices into a single, highly reviewable interface to eliminate fragmented research.</li>
       <li><strong>Probability Comparison</strong> — Compare available sports data directly against market-implied odds to identify value based on realistic probabilities.</li>
-      <li><strong>Transparent Play Grading</strong> — Review historical analytics backed by a verified 83.3% win rate on qualified plays, complete with sample sizes and qualification rules.</li>
       <li><strong>Multi-Sport Coverage</strong> — Access AI-powered analysis and centralized data spanning the NFL, NBA, UFC, and other major sports.</li>
     </ul>
   </section>
@@ -54,7 +53,7 @@ export default function SportsBettingAnalyticsSoftwarePage() {
     <h3>What sports are supported by the analytics software?</h3>
     <p>ThinkBetAI provides data consolidation and AI-powered picks across the NFL, NBA, UFC, and every major sport.</p>
     <h3>How do you calculate the platform's win rate?</h3>
-    <p>Results are graded consistently. The 83.3% win rate is based strictly on qualified plays, and any performance figure is accompanied by its sample size, date range, and qualification rules for total transparency.</p>
+    <p>See every graded pick and how we measure results. <a href="/track-record">View Track Record</a>.</p>
     <h3>What kind of data does the software organize?</h3>
     <p>The software is designed to organize raw statistics, injury news, and current market prices into one unified, reviewable workflow.</p>
     <h3>How does the platform handle betting odds?</h3>
