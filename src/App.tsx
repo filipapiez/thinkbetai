@@ -98,6 +98,7 @@ import MmaSportsBettingDataUnificationPage from "./pages/sports-betting-data-uni
 import MmaAiSportsBettingConfidenceLevelsPage from "./pages/ai-sports-betting-confidence-levels";
 import MmaAiSoccerBettingAnalyticsPage from "./pages/ai-soccer-betting-analytics";
 import MmaAiNhlBettingAnalyticsPage from "./pages/ai-nhl-betting-analytics";
+import MmaAiSportsBettingTrendAnalysisPage from "./pages/ai-sports-betting-trend-analysis";
 // Toast renderers are non-critical and load only after the first paint window.
 const Toaster = lazy(() => import("@/components/ui/toaster").then(m => ({ default: m.Toaster })));
 const Sonner = lazy(() => import("@/components/ui/sonner").then(m => ({ default: m.Toaster })));
@@ -431,6 +432,7 @@ const App = () => (
           <Route path="/ai-sports-betting-confidence-levels" element={<MmaAiSportsBettingConfidenceLevelsPage />} />
           <Route path="/ai-soccer-betting-analytics" element={<MmaAiSoccerBettingAnalyticsPage />} />
           <Route path="/ai-nhl-betting-analytics" element={<MmaAiNhlBettingAnalyticsPage />} />
+          <Route path="/ai-sports-betting-trend-analysis" element={<MmaAiSportsBettingTrendAnalysisPage />} />
           <Route path="*" element={<NotFound />} />
               </Routes>
             </Suspense>
