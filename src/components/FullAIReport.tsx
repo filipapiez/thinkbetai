@@ -4,6 +4,8 @@ import { Button } from '@/components/ui/button';
 import { Loader2, FileText, Sparkles } from 'lucide-react';
 import { LiveGame } from '@/lib/liveTypes';
 import { ScrapedGameData } from '@/lib/api/gameData';
+import { AIGenerateButton } from '@/components/AIGenerateButton';
+import { aiRequestErrorMessage } from '@/lib/aiRequestError';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import ReactMarkdown from 'react-markdown';
@@ -41,7 +43,7 @@ export const FullAIReport = ({ game, scrapedData }: FullAIReportProps) => {
 
       if (error) {
         console.error('Error generating report:', error);
-        toast.error('Failed to generate report');
+        toast.error(await aiRequestErrorMessage(error, 'Failed to generate report'));
         return;
       }
 
@@ -68,24 +70,13 @@ export const FullAIReport = ({ game, scrapedData }: FullAIReportProps) => {
             <p className="text-sm text-muted-foreground mb-4">
               Get a comprehensive AI-powered analysis including odds breakdown, injury impact, form analysis, and betting recommendation.
             </p>
-            <Button 
-              onClick={generateReport} 
-              disabled={isGenerating}
+            <AIGenerateButton
+              label="Generate AI Report"
+              loadingLabel="Generating Report..."
+              isLoading={isGenerating}
+              onGenerate={generateReport}
               size="lg"
-              className="gap-2"
-            >
-              {isGenerating ? (
-                <>
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                  Generating Report...
-                </>
-              ) : (
-                <>
-                  <Sparkles className="h-4 w-4" />
-                  Generate AI Report
-                </>
-              )}
-            </Button>
+            />
           </div>
         </CardContent>
       </Card>

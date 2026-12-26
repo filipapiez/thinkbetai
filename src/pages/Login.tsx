@@ -32,14 +32,17 @@ const Login = () => {
   // Redirect if already logged in
   useEffect(() => {
     if (user) {
-      if (isSubscribed) {
+      if (from.startsWith('/games/')) {
+        // Return to the game they were reading, including the selected matchup
+        navigate(from, { replace: true, state: (location.state as any)?.from?.state });
+      } else if (isSubscribed) {
         navigate(from, { replace: true });
       } else {
         // Non-subscribers go to games page to see the freemium preview
         navigate('/games', { replace: true });
       }
     }
-  }, [user, isSubscribed, navigate, from]);
+  }, [user, isSubscribed, navigate, from, location.state]);
 
   const validateInputs = (isSignup = false): boolean => {
     try {

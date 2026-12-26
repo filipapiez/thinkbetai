@@ -24,6 +24,8 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { AIGenerateButton } from '@/components/AIGenerateButton';
+import { aiRequestErrorMessage } from '@/lib/aiRequestError';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 
@@ -144,7 +146,7 @@ export const AIAnalysisCard = ({ game, qualification, scrapedData, riskAssessmen
 
       if (error) {
         console.error('Error calling analyze-game:', error);
-        toast.error('Failed to generate AI analysis');
+        toast.error(await aiRequestErrorMessage(error, 'Failed to generate AI analysis'));
         return;
       }
 
@@ -176,24 +178,12 @@ export const AIAnalysisCard = ({ game, qualification, scrapedData, riskAssessmen
           <p className="text-sm text-muted-foreground mb-4">
             Get real AI-powered insights analyzing injuries, form, odds, and matchup factors.
           </p>
-          <Button 
-            variant="default" 
-            onClick={generateAnalysis}
-            disabled={isLoading}
-            className="gap-2"
-          >
-            {isLoading ? (
-              <>
-                <Loader2 className="h-4 w-4 animate-spin" />
-                Analyzing...
-              </>
-            ) : (
-              <>
-                <Sparkles className="h-4 w-4" />
-                Generate AI Analysis
-              </>
-            )}
-          </Button>
+          <AIGenerateButton
+            label="Generate AI Analysis"
+            loadingLabel="Analyzing..."
+            isLoading={isLoading}
+            onGenerate={generateAnalysis}
+          />
         </CardContent>
       </Card>
     );
