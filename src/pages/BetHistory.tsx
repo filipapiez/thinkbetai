@@ -1,7 +1,8 @@
 import { useState, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { Link } from "react-router-dom";
 import { format, isWithinInterval, parseISO } from "date-fns";
-import { Calendar as CalendarIcon, Filter, TrendingUp, Trophy, X, Loader2, BarChart3 } from "lucide-react";
+import { Calendar as CalendarIcon, Filter, TrendingUp, Trophy, X, Loader2, BarChart3, Lock } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -94,23 +95,19 @@ const BetHistory = () => {
     staleTime: 60 * 1000,
   });
 
-  const { data: pendingBets = [], isLoading: isPendingLoading } = useQuery({
+  // The server decides how many upcoming picks this visitor may see
+  const { data: upcoming, isLoading: isPendingLoading, isError: isPendingError } = useQuery({
     queryKey: ["active-bets", "pending-qualified"],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from("active_bets")
-        .select("id, game_time, sport, home_team, away_team, pick, odds, confidence, edge")
-        .eq("status", "pending")
-        .gte("confidence", 83)
-        .order("game_time", { ascending: true })
-        .limit(12);
-
+      const { data, error } = await supabase.functions.invoke("get-active-picks");
       if (error) throw error;
-      return data as ActiveBet[];
+      return data as { picks: ActiveBet[]; lockedCount: number };
     },
     refetchInterval: 5 * 60 * 1000,
     staleTime: 60 * 1000,
   });
+  const pendingBets = upcoming?.picks ?? [];
+  const lockedCount = upcoming?.lockedCount ?? 0;
 
   const filteredBets = useMemo(() => {
     return historicalBets.filter((bet) => {
@@ -253,6 +250,10 @@ const BetHistory = () => {
               <div className="flex items-center justify-center py-6">
                 <Loader2 className="h-6 w-6 animate-spin text-primary" />
               </div>
+            ) : isPendingError ? (
+              <p className="text-sm text-muted-foreground py-3">
+                Upcoming picks couldn't be loaded. Please try again shortly.
+              </p>
             ) : pendingBets.length === 0 ? (
               <p className="text-sm text-muted-foreground py-3">
                 No upcoming games currently clear the 83% qualified threshold.
@@ -297,6 +298,17 @@ const BetHistory = () => {
                     ))}
                   </TableBody>
                 </Table>
+              </div>
+            )}
+            {lockedCount > 0 && (
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-border pt-4 mt-3">
+                <p className="text-sm text-muted-foreground flex items-center gap-2">
+                  <Lock className="h-4 w-4 shrink-0" />
+                  {lockedCount} more upcoming {lockedCount === 1 ? "pick is" : "picks are"} for subscribers.
+                </p>
+                <Button asChild size="sm">
+                  <Link to="/pricing">View Plans</Link>
+                </Button>
               </div>
             )}
           </CardContent>

@@ -13,3 +13,5 @@
 - Resolve historical performance visibility through src/lib/historicalPerformance.ts and useWinRate without marketing fallbacks. Why: loading, failed and empty queries must not produce performance claims.
 
 - Remove fixed performance claims from public React copy, localized SEO metadata and JSON-LD together; retain URL identifiers. Why: crawlers and visitors must receive the same evidence-based claims.
+
+- Upcoming picks (active_bets) are admin-read in the database; pages get them through get-active-picks, which applies the free preview server-side. Why: paid picks must not be readable by skipping the screens.

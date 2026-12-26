@@ -1,0 +1,1 @@
+DROP POLICY "Anyone can view active bets" ON public.active_bets;
