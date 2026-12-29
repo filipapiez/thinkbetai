@@ -373,7 +373,7 @@ const corePageUpgrades: Record<string, CorePageUpgrade> = {
     primaryKeyword: "AI sports betting analytics",
     heroHeadline: "AI sports betting analysis for picks, parlays and matchups",
     heroSubheadline:
-      "Use probability-based sports analysis to review today's games, compare model estimates with market prices and understand the risk behind each pick.",
+      "AI-powered picks across NFL, NBA, UFC and more. Compare the market, understand the model and see the context behind your next pick.",
     primaryCTA: { label: "Get free picks", href: "/free-ai-predictions" },
     secondaryCTA: { label: "View Today's Games", href: "/games" },
     statCards: defaultStatCards,
@@ -1462,7 +1462,7 @@ function renderBody(page: CoreSeoPage) {
   <main>
     ${page.path === "/" ? "" : `<nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <span>${escapeHtml(page.h1)}</span></nav>`}
     <span class="seo-eyebrow">${escapeHtml(upgrade.eyebrow)}</span>
-    <h1>${escapeHtml(page.h1)}</h1>
+    <h1>${escapeHtml(page.path === "/" ? "Smarter Picks. Bigger Wins." : page.h1)}</h1>
     <p class="seo-hero-copy">${escapeHtml(upgrade.heroSubheadline || page.intro)}</p>
     <div class="seo-cta-row">
       <a class="seo-button" href="${escapeHtml(upgrade.primaryCTA.href)}">${escapeHtml(upgrade.primaryCTA.label)}</a>

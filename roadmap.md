@@ -9,3 +9,8 @@
 
 - [x] Remove claims from metadata, localized text and legacy public pages without changing URLs.
 - [x] Verify production HTML, SEO audit and browser metadata; save changes without publishing.
+
+# Original homepage restoration
+
+- [x] Restore the original centered layout without reverting security fixes or adding unsupported claims.
+- [x] Verify desktop/mobile appearance, homepage links and the static introduction.

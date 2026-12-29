@@ -2,7 +2,7 @@
 - Edge functions that redirect to Stripe use _shared/safeOrigin.ts; never trust the Origin header directly. Why: blocks open redirects.
 - Trigger-called functions (send-alerts, notify-new-signup) reload the row from the database instead of trusting the request body. Why: they are reachable with the public key.
 - Keep French guide copy in the shared localized page data and use its CTA destination in React and prerender snapshots. Why: search-readable content and visitor navigation must agree.
-- Keep the screenshot-based homepage layout and paper-section token overrides scoped to Index.tsx and homepage.css; reuse the existing public game feed without synthetic match estimates. Why: match the reference without changing other pages or inventing data.
+- Keep the restored original homepage layout scoped to Index.tsx; do not reintroduce screenshot-layout styling, synthetic match estimates or hardcoded performance claims. Why: preserve the owner's familiar design without changing other pages or fabricating results.
 - Keep homepage historical stats inside the existing QueryBoundary and disable useWinRate fallback figures. Why: load recorded figures safely without presenting static defaults as current results.
 - Keep the shared footer's core navigation in balanced columns and long guide/locale lists in native expandable groups. Why: avoid tall empty grid rows while preserving useful links on all screen sizes.
 - Popular-feed matchup links pass the selected real game in navigation state; GameDetail reads the current popular feed cache key as well as legacy keys. Why: normalized popular IDs can differ from the raw live feed IDs.

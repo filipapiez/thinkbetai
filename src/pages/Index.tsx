@@ -1,196 +1,524 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BarChart3, CheckCircle2, FileText, Flame, Globe2, Layers, Shield, Target, Trophy } from 'lucide-react';
+import { useState } from 'react';
+import { Button } from '@/components/ui/button';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
+import { FeatureCard } from '@/components/FeatureCard';
+import { Badge } from '@/components/ui/badge';
 import { SEO } from '@/components/SEO';
-import { Button } from '@/components/ui/button';
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { usePopularGames } from '@/hooks/usePopularGames';
 import { useWinRate } from '@/hooks/useWinRate';
 import QueryBoundary from '@/contexts/QueryBoundary';
 import { englishMarketAlternates } from '@/countryPages';
-import './homepage.css';
 
-const toolkit = [
-  { icon: Target, title: 'Player props', description: 'A closer look at the individual matchup.', heading: 'The line is only part of the story.', text: 'Put a player market alongside recent performance and matchup context before deciding what the number means.', to: '/player-props', cta: 'Explore player props', rows: [['The market', 'Points, rebounds, assists & more'], ['The context', 'Recent form and opponent history'], ['The assessment', 'Reasoning and data limitations']] },
-  { icon: Layers, title: 'Parlay builder', description: 'Bring selections together. Review the whole picture.', heading: 'See how your selections fit together.', text: 'Review the combined odds, individual legs and uncertainty before deciding whether a combination makes sense.', to: '/parlays', cta: 'Explore AI Parlays', rows: [['The selections', 'Review each leg individually'], ['The combination', 'Compare combined odds'], ['The risk', 'More legs, more uncertainty']] },
-  { icon: FileText, title: 'Injury reports', description: 'Keep availability alongside your analysis.', heading: 'The lineup can change the outlook.', text: 'Check available injury information in a matchup report. Missing or late updates are a reason to be cautious, not more confident.', to: '/games', cta: 'Find a matchup', rows: [['Availability', 'Check the information provided'], ['Matchup impact', 'Review who may be missing'], ['Late changes', 'Recheck before making a decision']] },
-  { icon: Shield, title: 'Risk analysis', description: 'Understand what could change your view.', heading: 'A useful assessment includes its limits.', text: 'Look beyond a signal. Review the assumptions, available information and uncertainty behind the analysis.', to: '/how-it-works', cta: 'Explore the methodology', rows: [['The evidence', 'Understand the available data'], ['The assumptions', 'Know what the estimate relies on'], ['The uncertainty', 'Review what could change']] },
-];
 
-const sports = [
-  { title: 'American sports', icon: Globe2, rows: [['NFL', 'Pro football', '/ai-nfl-picks'], ['NBA', 'Pro basketball', '/ai-nba-picks'], ['MLB', 'Baseball', '/games'], ['NHL', 'Ice hockey', '/games'], ['NCAAF', 'College football', '/games'], ['NCAAB', 'College basketball', '/games'], ['WNBA', 'Women’s basketball', '/games']] },
-  { title: 'Soccer', icon: Trophy, rows: [['Premier League', 'England', '/games'], ['La Liga', 'Spain', '/games'], ['Champions League', 'Europe', '/games'], ['Bundesliga', 'Germany', '/games'], ['MLS', 'US & Canada', '/games']] },
-  { title: 'Individual sports', icon: Target, rows: [['UFC', 'Mixed martial arts', '/ai-ufc-picks'], ['Boxing', 'Combat sports', '/games'], ['Tennis', 'On the court', '/games'], ['Golf', 'On the course', '/games']] },
-];
+import { 
+  Search, 
+  TrendingUp, 
+  UserX, 
+  Gauge, 
+  Shield,
+  ArrowRight,
+  BarChart3,
+  Trophy,
+  Target,
+  Zap,
+  CheckCircle2,
+  Layers,
+  Dumbbell,
+  Sparkles,
+  Clock,
+  Brain,
+  Flame
+} from 'lucide-react';
 
-const methodology = [
-  { icon: FileText, title: 'Available information', meaning: 'The matchup, recent form and lineup context shown in the report.', check: 'Are there late updates or missing details?' },
-  { icon: BarChart3, title: 'Model estimate', meaning: 'An estimate of probability based on the information considered.', check: 'What assumptions support the estimate?' },
-  { icon: Target, title: 'Market comparison', meaning: 'The model’s view beside the probability implied by the listed odds.', check: 'Does the assessment still apply at the price available to you?' },
-  { icon: Shield, title: 'Risk notes', meaning: 'The uncertainty and changes that could weaken the assessment.', check: 'What could make you reconsider this signal?' },
-];
-
-const faqs = [
-  ['What does ThinkBetAI help me do?', 'ThinkBetAI brings matchup information, market context and AI analysis together so you can research a game and understand the reasoning behind an assessment. It does not guarantee results.'],
-  ['Which sports can I research?', 'Browse football, basketball, baseball, hockey, soccer, combat sports and more. Match availability follows the sporting calendar and the data feeds; off-season sports may have no upcoming games.'],
-  ['What do GOOD, BORDERLINE and PASS mean?', 'These labels summarize an assessment, not a promise. GOOD suggests a closer look, BORDERLINE calls for caution, and PASS means the available assessment does not support a strong signal. Always read the explanation and risk notes.'],
-  ['Can I review player props and parlays?', 'Yes. Player Props and AI Parlays are separate tools in the app. The pricing page lists the access included in each subscription.'],
-  ['What does a subscription cost?', 'Plans start at $4.99 per month. Compare all three plans on the pricing page for current prices, included features and offer details.'],
-  ['Can I cancel my subscription?', 'Yes. You can deactivate your plan from your account to stop renewal and keep access until the end of your current billing period.'],
-];
-
-const HomepageStats = () => {
+const HistoricalStats = () => {
   const { winRate, totalBets, wins, currentStreak, isLoading } = useWinRate({ useFallback: false });
   const hasRecord = winRate !== '—' && totalBets > 0;
   const value = (stat: string) => isLoading ? '…' : hasRecord ? stat : '—';
   return (
-    <section className="home-shell home-performance" aria-label="Historical performance">
-      <div className="home-stat-grid">
-        {[
-          { icon: Target, label: 'Historical win rate', stat: `${winRate}%`, className: 'home-stat-teal' },
-          { icon: Flame, label: 'Latest recorded win streak', stat: `${currentStreak} wins`, className: 'home-stat-streak' },
-          { icon: BarChart3, label: 'Settled picks', stat: totalBets.toLocaleString(), className: 'home-stat-teal' },
-          { icon: Trophy, label: 'Recorded wins', stat: wins.toLocaleString(), className: 'home-stat-teal' },
-        ].map(({ icon: Icon, label, stat, className }) => (
-          <Link to="/track-record" key={label} className={`home-stat ${className}`}>
-            <span className="home-stat-label"><Icon className="h-4 w-4 shrink-0" />{label}</span>
-            <span className="home-stat-value">{value(stat)}</span>
-          </Link>
-        ))}
+    <section className="py-12 border-t border-border/40 bg-gradient-to-b from-card/50 to-transparent" aria-label="Historical performance">
+      <div className="container">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6">
+          {[
+            { icon: Target, label: 'Historical win rate', stat: `${winRate}%`, color: 'text-primary' },
+            { icon: Flame, label: 'Latest recorded win streak', stat: `${currentStreak} wins`, color: 'text-warning' },
+            { icon: BarChart3, label: 'Settled picks', stat: totalBets.toLocaleString(), color: 'text-primary' },
+            { icon: Trophy, label: 'Recorded wins', stat: wins.toLocaleString(), color: 'text-primary' },
+          ].map(({ icon: Icon, label, stat, color }) => (
+            <Link to="/track-record" key={label} className="min-w-0 rounded-2xl border border-primary/20 bg-card/60 p-4 sm:p-6 text-center hover:border-primary/50 transition-colors">
+              <Icon className={`h-6 w-6 mx-auto mb-3 ${color}`} />
+              <span className={`block text-2xl md:text-4xl font-extrabold break-words ${color}`}>{value(stat)}</span>
+              <span className="block mt-2 text-xs sm:text-sm text-muted-foreground">{label}</span>
+            </Link>
+          ))}
+        </div>
+        <p className="mt-5 text-center text-xs text-muted-foreground">Historical archive—not live results or a guarantee of future performance. <Link to="/track-record" className="text-primary hover:underline">Review the record</Link></p>
       </div>
-      <div className="home-stat-caption"><p>Historical archive—not live results or a guarantee of future performance.</p><Link to="/track-record">Review the record <ArrowRight className="h-3 w-3" /></Link></div>
     </section>
   );
 };
 
+const workflowSteps = [
+  { label: 'Data Processing', title: 'Review the available data', icon: Search, text: 'Start with matchup information, recent form and available lineup updates. Missing or late information is a reason to be cautious.', to: '/games', cta: 'Find a matchup' },
+  { label: 'AI Insights', title: 'Understand the assessment', icon: Brain, text: 'Compare the model estimate with the probability implied by the listed market price. Read the reasoning and assumptions behind the signal.', to: '/how-it-works', cta: 'Explore the methodology' },
+  { label: 'Smart Decisions', title: 'Keep uncertainty in view', icon: Shield, text: 'Review risk notes, check whether the available price has changed and decide whether the assessment supports your own view. No pick guarantees a win.', to: '/responsible-gambling', cta: 'Review responsible limits' },
+];
+
 const Index = () => {
-  const { games, isLoading, error, source } = usePopularGames();
-  const [league, setLeague] = useState('All');
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [activeTool, setActiveTool] = useState(0);
-  const [reportTab, setReportTab] = useState('Overview');
-  // Only display real feed entries; missing data never becomes an illustrative prediction.
-  const available = games.filter(game => game.status !== 'completed' && (game.status === 'live' || new Date(game.startTime).getTime() >= Date.now()));
-  const visibleGames = available.filter(game => league === 'All' || game.league.toUpperCase() === league).slice(0, 3);
-  const selected = visibleGames.find(game => game.id === selectedId) || visibleGames[0];
-  const tool = toolkit[activeTool];
-  const verdictFor = (g: any) => {
-    const h = g?.odds?.moneyline?.home, a = g?.odds?.moneyline?.away;
-    const ip = (o: number) => (o > 0 ? 100 / (o + 100) : -o / (-o + 100));
-    if (typeof h !== 'number' || typeof a !== 'number' || !h || !a) return { label: 'Pass', tone: 'pass', note: 'No complete moneyline yet, so there is nothing to price.' };
-    const margin = (ip(h) + ip(a) - 1) * 100;
-    if (margin <= 4.5) return { label: 'Good Bet', tone: 'good', note: `Low bookmaker margin (${margin.toFixed(1)}%), a fair price worth researching.` };
-    if (margin <= 6.5) return { label: 'Borderline', tone: 'border', note: `Average margin (${margin.toFixed(1)}%). Check the report before acting.` };
-    return { label: 'Pass', tone: 'pass', note: `High margin (${margin.toFixed(1)}%); the price favors the book.` };
-  };
-  const verdict = verdictFor(selected);
-  const homeOdds = selected?.odds?.moneyline?.home;
-  const awayOdds = selected?.odds?.moneyline?.away;
-  const formatOdds = (value: number | undefined) => value && Number.isFinite(value) ? (value > 0 ? `+${value}` : `${value}`) : 'Not available';
-  const matchup = selected ? `${selected.awayTeam} at ${selected.homeTeam}` : 'Your next matchup';
+  const [activeStep, setActiveStep] = useState(0);
+  const step = workflowSteps[activeStep];
+  const features = [
+    {
+      icon: Target,
+      title: 'AI-Powered Picks',
+      description: 'Get moneyline, spread, and player prop picks backed by real-time data analysis and confidence scores.',
+    },
+    {
+      icon: Layers,
+      title: 'Parlay Builder',
+      description: 'Combine multiple picks into parlays with calculated odds and win probability.',
+    },
+    {
+      icon: UserX,
+      title: 'Injury Reports',
+      description: 'Real-time injury updates and how player absences impact game outcomes.',
+    },
+    {
+      icon: Gauge,
+      title: 'Risk Analysis',
+      description: 'Visual risk meters based on line movement, matchup history, and recent form.',
+    },
+  ];
+
+  const allSports = [
+    { name: 'NFL', emoji: '🏈', to: '/ai-nfl-picks' },
+    { name: 'NBA', emoji: '🏀', to: '/ai-nba-picks' },
+    { name: 'MLB', emoji: '⚾', to: '/games' },
+    { name: 'NHL', emoji: '🏒', to: '/games' },
+    { name: 'NCAAF', emoji: '🏈', to: '/games' },
+    { name: 'NCAAB', emoji: '🏀', to: '/games' },
+    { name: 'WNBA', emoji: '🏀', to: '/games' },
+    { name: 'EPL', emoji: '⚽', to: '/games' },
+    { name: 'La Liga', emoji: '⚽', to: '/games' },
+    { name: 'Champions League', emoji: '⚽', to: '/games' },
+    { name: 'Bundesliga', emoji: '⚽', to: '/games' },
+    { name: 'MLS', emoji: '⚽', to: '/games' },
+    { name: 'UFC', emoji: '🥊', to: '/ai-ufc-picks' },
+    { name: 'Boxing', emoji: '🥊', to: '/games' },
+    { name: 'Tennis', emoji: '🎾', to: '/games' },
+    { name: 'Golf', emoji: '⛳', to: '/games' },
+  ];
 
   return (
-    <div className="homepage min-h-screen bg-background text-foreground">
+    <div className="min-h-screen flex flex-col">
       <SEO canonical="/" alternates={englishMarketAlternates} />
       <Header />
-      <main>
-        <section className="home-shell home-hero">
-          <div className="home-intro">
-            <p className="home-eyebrow"><span className="h-px w-5 bg-primary" />Sports, seen differently</p>
-            <h1>Smarter Picks.<br /><span className="text-primary">Bigger Wins.</span></h1>
-            <p className="home-description">Compare the market. Understand the model.<br className="hidden sm:block" /> See the context behind your next pick.</p>
-            <div className="flex flex-wrap items-center gap-5 mt-8">
-              <Button size="lg" asChild className="home-button"><Link to="/free-ai-predictions">Get free picks <ArrowRight /></Link></Button>
-              <Button size="lg" variant="outline" asChild><Link to="/games">View Today's Games <ArrowRight className="h-4 w-4" /></Link></Button>
-            </div>
-            <p className="mt-5 text-xs text-muted-foreground">Plans from <Link to="/pricing" className="text-foreground hover:text-primary">$4.99/month</Link><span className="mx-2">·</span>Cancel anytime</p>
-            <div className="home-intro-note"><Target className="h-5 w-5 shrink-0 text-primary" /><div><p className="text-sm">More context. A more informed call.</p><p className="mt-1 text-xs text-muted-foreground">Probability, market price, and risk in one place.</p></div></div>
+      
+      <main className="flex-1">
+        {/* Hero Section */}
+        <section className="relative overflow-hidden py-16 md:py-28" style={{ contain: 'layout style paint' }}>
+          {/* Background Effects */}
+          <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-primary/15 rounded-full opacity-60 hidden md:block md:blur-3xl" />
           </div>
-          <div className="min-w-0">
-            <div className="home-board">
-              <div className="home-board-heading"><span className="inline-flex items-center gap-2"><BarChart3 className="h-4 w-4 text-primary" /> The matchup desk</span><span className="home-label">Match feed</span></div>
-              <div className="flex flex-wrap gap-1 px-4 py-3" aria-label="Filter matchup desk">
-                {['All', 'NBA', 'NFL', 'NHL', 'MLB'].map(item => <button type="button" key={item} aria-pressed={league === item} onClick={() => { setLeague(item); setSelectedId(null); }} className={`home-filter ${league === item ? 'bg-secondary text-foreground' : 'text-muted-foreground hover:text-foreground'}`}>{item}</button>)}
+
+          <div className="container relative">
+            <div className="max-w-4xl mx-auto text-center">
+              <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-primary/20 to-accent/20 border border-primary/30 mb-8">
+                <Sparkles className="h-4 w-4 text-primary" />
+                <span className="text-xs md:text-sm font-semibold">AI-Powered Sports Analysis</span>
               </div>
-              <div className="home-match-head"><span>Matchup</span><span>Starts</span><span>League</span></div>
-              {isLoading ? <div className="home-board-empty" role="status">Loading available matchups…</div> : visibleGames.length ? visibleGames.map(game => <button type="button" key={game.id} onClick={() => setSelectedId(game.id)} aria-pressed={selected?.id === game.id} className={`home-match-row ${selected?.id === game.id ? 'home-match-selected' : ''}`}><span className="min-w-0"><span className="block text-sm font-medium break-words">{game.awayTeam} <span className="text-muted-foreground">at</span> {game.homeTeam}</span><span className="mt-1 block text-xs text-muted-foreground">{game.sport}</span></span><span className="text-xs text-muted-foreground">{game.status === 'live' ? 'In progress' : new Date(game.startTime).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}<span className="block mt-1">{new Date(game.startTime).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })}</span></span><span className="justify-self-end flex flex-col items-end gap-1"><span className={`home-verdict home-verdict-${verdictFor(game).tone}`}>{verdictFor(game).label}</span><span className="home-label">{game.league}</span></span></button>) : <div className="home-board-empty">{error ? 'Match data is unavailable right now.' : `No upcoming ${league === 'All' ? '' : `${league} `}games in the current feed.`}<Link to="/games" className="block mt-3 text-primary underline">Browse all games</Link></div>}
-              <div className="home-board-detail">
-                <div><p className="text-sm font-medium break-words">{matchup}</p><p className="home-eyebrow mt-5 mb-3">Home moneyline</p><p className="text-3xl tracking-tight text-primary">{formatOdds(homeOdds)}</p><p className="text-xs text-muted-foreground mt-2">Away: {formatOdds(awayOdds)}</p></div>
-                <div><p className="home-eyebrow mb-2">Price check</p>{selected ? <><span className={`home-verdict home-verdict-lg home-verdict-${verdict.tone}`}>{verdict.label}</span><p className="text-xs leading-relaxed text-muted-foreground mt-3">{verdict.note}</p></> : <p className="text-xs text-muted-foreground">Pick a matchup to see its verdict.</p>}<p className="text-[11px] text-muted-foreground mt-2">Good Bet · Borderline · Pass, based on the live moneyline margin. Not a guaranteed outcome.</p><Link to={selected ? `/games/${selected.id}` : '/games'} state={selected ? { game: selected } : undefined} className="inline-flex gap-2 items-center mt-4 text-xs text-primary hover:underline">Open matchup <ArrowRight className="h-3 w-3" /></Link></div>
+
+              {/* Headline */}
+              <h1 className="text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight mb-6 leading-[1.1]">
+                Smarter Picks.{' '}
+                <span className="relative inline-block">
+                  <span className="text-gradient">Bigger Wins.</span>
+                  <Sparkles className="absolute -top-1 -right-4 md:-top-2 md:-right-6 h-4 w-4 md:h-6 md:w-6 text-primary animate-pulse" />
+                </span>
+              </h1>
+
+              {/* Subheadline */}
+              <p className="text-xl md:text-2xl text-muted-foreground mb-10 max-w-3xl mx-auto leading-relaxed">
+                AI-powered picks across NFL, NBA, UFC and more. Compare the market, understand the model and see the context behind your next pick. <Link to="/track-record" className="text-primary font-semibold hover:underline">Review our track record.</Link>
+              </p>
+
+              <div className="flex flex-wrap justify-center gap-3 mb-10">
+                <Badge variant="secondary" className="px-4 py-2 bg-card/80 border-border/50"><Target className="h-4 w-4 mr-2 text-primary" />Matchup Analysis</Badge>
+                <Badge variant="secondary" className="px-4 py-2 bg-card/80 border-border/50"><Shield className="h-4 w-4 mr-2 text-primary" />Risk & Context</Badge>
+                <Badge variant="secondary" className="px-4 py-2 bg-card/80 border-border/50"><CheckCircle2 className="h-4 w-4 mr-2 text-primary" />Cancel Anytime</Badge>
               </div>
-              <div className="home-board-footer"><span>{source.includes('cache') ? 'Available feed · cached data' : 'Available match data'}</span><Link to="/games" className="hover:text-primary">View all games →</Link></div>
+
+              {/* CTAs */}
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <Button variant="hero" size="xl" asChild className="group relative overflow-hidden">
+                  <Link to="/free-ai-predictions" className="flex items-center">
+                    <Sparkles className="h-5 w-5 mr-2 group-hover:animate-pulse" />
+                    Get free picks
+                    <ArrowRight className="h-5 w-5 ml-2 group-hover:translate-x-1 transition-transform" />
+                  </Link>
+                </Button>
+                <Button variant="glass" size="xl" asChild className="group">
+                  <Link to="/games" className="flex items-center">
+                    <Brain className="h-5 w-5 mr-2" />
+                    View Today's Games
+                    <ArrowRight className="h-5 w-5 ml-2 group-hover:translate-x-1 transition-transform" />
+                  </Link>
+                </Button>
+              </div>
+
             </div>
-            <p className="text-right text-[11px] text-muted-foreground mt-3">Real match data. Odds and availability can change.</p>
           </div>
         </section>
 
-        <QueryBoundary><HomepageStats /></QueryBoundary>
-
-        <div className="border-y border-border home-sports-band"><div className="home-shell home-sport-strip"><p className="text-[10px] uppercase tracking-widest text-muted-foreground">One platform.<br />Your sport.</p>{['NFL', 'NBA', 'MLB', 'NHL', 'Soccer', 'UFC'].map(name => <Link to="/games" key={name} className="text-sm sm:text-lg font-medium text-foreground/75 hover:text-primary">{name}</Link>)}<Link to="/games" className="text-xs text-muted-foreground hover:text-primary">& more</Link></div></div>
-
-        <section className="home-paper home-section" id="platform">
-          <div className="home-shell">
-            <div className="home-section-heading"><div><p className="home-eyebrow">The thinking behind the signal</p><h2>Go beyond the pick.</h2></div><p>The number is a starting point. Understand what supports it—and what could change it.</p></div>
-            <div className="home-two-column">
-              <div>
-                {[{ icon: BarChart3, title: 'Probability, in perspective.', text: 'Compare the model estimate with the probability implied by the sportsbook’s price.' }, { icon: Target, title: 'The reasoning, made visible.', text: 'Review recent form, matchup factors and the context behind each assessment.' }, { icon: Shield, title: 'Uncertainty, upfront.', text: 'See injuries, data limitations and late changes that could affect the outcome.' }].map(({ icon: Icon, title, text }) => <div className="home-research-row" key={title}><Icon className="h-5 w-5 shrink-0 text-primary" /><div><h3>{title}</h3><p>{text}</p></div></div>)}
-                <Link to="/how-it-works" className="home-text-link mt-8"><FileText className="h-4 w-4" />Explore the methodology</Link>
-              </div>
-              <div className="home-report">
-                <div className="p-5 sm:p-6"><p className="home-eyebrow">Inside a matchup report</p><h3 className="text-lg font-medium break-words">{matchup}</h3></div>
-                <div className="flex gap-5 border-b border-border px-5 sm:px-6" aria-label="Report preview sections">{['Overview', 'Odds & value', 'Risk notes'].map(tab => <button type="button" key={tab} aria-pressed={reportTab === tab} onClick={() => setReportTab(tab)} className={`py-3 text-xs border-b-2 ${reportTab === tab ? 'border-primary text-primary' : 'border-transparent text-muted-foreground'}`}>{tab}</button>)}</div>
-                <div className="p-5 sm:p-6 min-h-[235px]">
-                  {reportTab === 'Overview' ? <><div className="grid grid-cols-3 gap-3 border-b border-border pb-6">{[['Estimate', 'Probability'], ['Market', 'Listed odds'], ['Context', 'Risk notes']].map(([label, value]) => <div key={label}><p className="text-xs text-muted-foreground mb-2">{label}</p><p className="text-sm sm:text-base font-medium">{value}</p></div>)}</div><h4 className="text-sm mt-5">What the model considers</h4><p className="text-xs text-muted-foreground leading-relaxed mt-2">Recent form, matchup factors and available lineup information help explain the assessment. Read the actual report for the data behind a specific game.</p></> : reportTab === 'Odds & value' ? <><h4 className="text-sm mb-4">Compare the price—not just the team.</h4><p className="text-sm text-muted-foreground leading-relaxed">The available odds matter. Review the model estimate alongside the market’s implied probability and check that the same market and line are being compared.</p><Link to="/odds" className="home-text-link mt-5">Explore the odds board <ArrowRight className="h-4 w-4" /></Link></> : <><h4 className="text-sm mb-4">Know what could change the assessment.</h4><p className="text-sm text-muted-foreground leading-relaxed">Late lineup news, incomplete information and small samples can weaken an estimate. No signal removes the possibility of a loss.</p><Link to="/responsible-gambling" className="home-text-link mt-5">Read about responsible limits <ArrowRight className="h-4 w-4" /></Link></>}
-                  <div className="mt-5 border-l-2 border-warning bg-warning/10 p-3 text-xs leading-relaxed"><p className="font-medium">Risk to this view</p><p className="mt-1 text-muted-foreground">A late lineup change could materially alter an estimate.</p></div>
+        {/* Immediate product proof */}
+        <section className="pb-16 md:pb-20">
+          <div className="container">
+            <div className="mx-auto max-w-5xl rounded-2xl border border-primary/20 bg-card/60 p-6 shadow-xl shadow-primary/5 md:p-8">
+              <div className="mb-6 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+                <div>
+                  <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-primary">Inside a matchup report</p>
+                  <h2 className="text-2xl font-bold md:text-3xl">See the estimate, the market and the uncertainty</h2>
                 </div>
-                <div className="home-board-footer">Report format preview—not a prediction.</div>
+                <Link to="/how-it-works" className="inline-flex items-center text-sm font-medium text-primary hover:underline">
+                  View the full workflow <ArrowRight className="ml-1 h-4 w-4" />
+                </Link>
+              </div>
+              <div className="grid gap-4 md:grid-cols-3">
+                {[
+                  { icon: Target, label: 'Model estimate', text: 'A probability range and recommended interpretation—not a guaranteed outcome.', to: '/ai-sports-betting-model' },
+                  { icon: BarChart3, label: 'Market comparison', text: 'Context for how the estimate compares with the price currently available.', to: '/ai-sports-odds-comparison' },
+                  { icon: Shield, label: 'Risk notes', text: 'Injuries, limited samples, late lineup news and other reasons to lower confidence.', to: '/how-it-works' },
+                ].map(({ icon: Icon, label, text, to }) => (
+                  <Link key={label} to={to} className="rounded-xl border border-border/60 bg-background/50 p-5 block hover:border-primary/50 transition-colors">
+                    <Icon className="mb-3 h-6 w-6 text-primary" />
+                    <h3 className="mb-2 font-semibold">{label}</h3>
+                    <p className="text-sm leading-relaxed text-muted-foreground">{text}</p>
+                  </Link>
+                ))}
               </div>
             </div>
-            <div className="home-section-footer"><span>A consistent approach to moneylines, spreads, totals and player props.</span><Link to="/pricing">Find your plan →</Link></div>
           </div>
         </section>
 
-        <section className="home-section">
-          <div className="home-shell">
-            <div className="home-section-heading"><div><p className="home-eyebrow">The full toolkit</p><h2>Built for the way<br />you research.</h2></div><p>A single matchup is just the beginning. Explore the player markets, combinations and details that shape the game.</p></div>
-            <div className="home-two-column">
-              <div className="flex flex-col" aria-label="Research tools">{toolkit.map(({ icon: Icon, title, description }, index) => <button type="button" key={title} onClick={() => setActiveTool(index)} aria-pressed={activeTool === index} className={`home-tool ${activeTool === index ? 'home-tool-active' : ''}`}><Icon className="h-5 w-5 shrink-0 text-primary" /><span><span className="block font-medium text-sm">{title}</span><span className="block text-sm text-muted-foreground mt-2 leading-relaxed">{description}</span></span></button>)}</div>
-              <div><div className="home-board"><div className="home-board-heading"><span>{tool.title}</span><span className="home-label">Inside the tool</span></div><div className="px-5 sm:px-6"><div className="flex justify-between py-5 text-[10px] uppercase tracking-widest text-muted-foreground"><span>What to review</span><span>The context</span></div>{tool.rows.map(([label, value]) => <div key={label} className="flex justify-between gap-6 py-5 border-t border-border text-sm"><span>{label}</span><span className="text-muted-foreground text-right max-w-[60%]">{value}</span></div>)}</div><div className="home-board-footer">The information available varies by matchup and plan.</div></div><h3 className="text-lg mt-6">{tool.heading}</h3><p className="text-sm text-muted-foreground leading-relaxed mt-2 max-w-lg">{tool.text}</p><Link to={tool.to} className="home-text-link mt-4">{tool.cta}<ArrowRight className="h-4 w-4" /></Link></div>
+        <QueryBoundary><HistoricalStats /></QueryBoundary>
+
+        {/* Analysis status banner */}
+        <section className="py-4 bg-gradient-to-r from-primary/10 via-primary/20 to-primary/10 border-y border-primary/20">
+          <div className="container">
+            <div className="flex items-center justify-center gap-3 text-sm">
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
+              </span>
+              <span className="text-sm font-semibold text-red-400 uppercase">Updated</span>
+              <span className="text-muted-foreground">
+                <Link to="/pricing" className="font-medium text-foreground hover:text-primary">Plans from $4.99/month</Link>
+                {' '}· Compare exact features before subscribing
+              </span>
             </div>
-            <div className="home-section-footer"><span>One place for game analysis, props, parlays and risk.</span><Link to="/pricing">Compare access by plan →</Link></div>
           </div>
         </section>
 
-        <section className="home-section bg-card" id="sports"><div className="home-shell">
-          <div className="home-section-heading"><div><p className="home-eyebrow">Across the sporting calendar</p><h2>Your sport.<br />The same clear approach.</h2></div><p>From Sunday football to a midweek match, keep the research experience familiar across the leagues you follow.</p></div>
-          <div className="grid md:grid-cols-3 gap-10 lg:gap-14">{sports.map(({ title, icon: Icon, rows }) => <div key={title}><h3 className="flex gap-3 items-center text-base font-medium pb-5 border-b border-border"><Icon className="h-5 w-5 text-primary" />{title}</h3>{rows.map(([name, description, to]) => <Link key={name} to={to} className="flex items-center justify-between gap-4 py-4 border-b border-border text-sm hover:text-primary"><span>{name}</span><span className="text-xs text-muted-foreground text-right">{description}</span></Link>)}</div>)}</div><p className="text-xs text-muted-foreground mt-8">Availability follows live feeds and the sporting calendar. Off-season leagues may have no upcoming matches.</p>
-        </div></section>
+        {/* How It Works - Interactive Demo */}
+        <section className="py-16 md:py-24 border-t border-border/40 relative overflow-hidden">
+          <div className="container relative">
+            <div className="text-center mb-12">
+              <Badge variant="outline" className="px-4 py-1.5 mb-4 border-primary/30 text-primary">
+                <Zap className="h-3.5 w-3.5 mr-2" />
+                How It Works
+              </Badge>
+              <h2 className="text-3xl md:text-4xl font-bold mb-3">
+                See the AI in <span className="text-gradient">Action</span>
+              </h2>
+              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+                See how available data becomes a probability estimate, explanation and risk assessment.
+              </p>
+            </div>
+            
+            <div className="max-w-5xl mx-auto">
+              <div className="grid grid-cols-3 gap-2 sm:gap-4 mb-6" aria-label="Analysis workflow">
+                {workflowSteps.map(({ label, icon: Icon }, index) => <button key={label} type="button" aria-pressed={activeStep === index} onClick={() => setActiveStep(index)} className={`min-w-0 flex flex-col items-center gap-3 p-3 sm:p-6 rounded-2xl border transition-colors ${activeStep === index ? 'border-primary/40 bg-primary/10' : 'border-border/50 bg-card/50 hover:border-primary/30'}`}><Icon className="h-6 w-6 text-primary" /><span className="text-xs sm:text-sm font-semibold">{label}</span></button>)}
+              </div>
+              <div className="rounded-2xl border border-primary/20 bg-gradient-to-br from-card to-primary/5 p-6 sm:p-10 text-center">
+                <p className="text-xs font-semibold uppercase tracking-wider text-primary mb-3">Step {activeStep + 1}</p>
+                <h3 className="text-xl sm:text-3xl font-bold mb-4">{step.title}</h3>
+                <p className="text-muted-foreground leading-relaxed max-w-2xl mx-auto">{step.text}</p>
+                <Link to={step.to} className="inline-flex items-center gap-2 text-primary mt-6 hover:underline">{step.cta}<ArrowRight className="h-4 w-4" /></Link>
+                <p className="text-xs text-muted-foreground mt-6">Workflow overview—not a live prediction.</p>
+              </div>
+            </div>
+          </div>
+        </section>
 
-        <section className="home-section bg-card border-t border-border" id="workflow"><div className="home-shell home-two-column">
-          <div><p className="home-eyebrow">A more considered approach</p><h2>Start with a game.<br />Leave with context.</h2><p className="home-description max-w-sm">Build your view of a matchup one question at a time. The platform brings the research together; the decision stays with you.</p><Link to="/games" className="home-text-link mt-8"><FileText className="h-4 w-4" />Explore a matchup report</Link></div>
-          <div>{[{ icon: Target, title: 'Choose your matchup.', text: 'Start with the game or player market you want to understand.' }, { icon: BarChart3, title: 'Compare the assessment.', text: 'Read the model estimate alongside the market’s listed price.' }, { icon: Shield, title: 'Look for what could change.', text: 'Review the reasoning, lineup context and sources of uncertainty.' }, { icon: CheckCircle2, title: 'Make your own call.', text: 'Use the full picture to decide whether a market is worth your attention.' }].map(({ icon: Icon, title, text }) => <div className="home-research-row" key={title}><Icon className="h-5 w-5 text-primary shrink-0" /><div><h3>{title}</h3><p>{text}</p></div></div>)}</div>
-        </div></section>
+        {/* Sports Coverage Section */}
+        <section className="py-16 border-t border-border/40">
+          <div className="container">
+            <div className="text-center mb-10">
+              <Badge variant="outline" className="px-4 py-1.5 mb-4 border-primary/30 text-primary">
+                <Dumbbell className="h-3.5 w-3.5 mr-2" />
+                Complete Coverage
+              </Badge>
+              <h2 className="text-3xl md:text-4xl font-bold mb-3">
+                Every Sport. Every Game. <span className="text-gradient">Every Edge.</span>
+              </h2>
+              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+                From primetime NFL to late-night UFC, review one consistent analysis format across major sports.
+              </p>
+            </div>
+            <div className="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-8 gap-2 sm:gap-3 max-w-5xl mx-auto">
+              {allSports.map((sport, index) => (
+                <Link 
+                  key={sport.name}
+                  to={sport.to}
+                  className="group flex flex-col items-center gap-1 sm:gap-2 p-2 sm:p-4 bg-card/50 border border-border/40 rounded-lg sm:rounded-xl text-center hover:border-primary/40 hover:bg-primary/5 transition-all duration-300 cursor-pointer animate-slide-up block"
+                  style={{ animationDelay: `${index * 30}ms` }}
+                >
+                  <span className="text-xl sm:text-2xl md:text-3xl group-hover:scale-110 transition-transform block">{sport.emoji}</span>
+                  <span className="text-[10px] sm:text-xs font-medium text-muted-foreground group-hover:text-foreground transition-colors truncate w-full block mt-1">{sport.name}</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
 
-        <section className="home-paper home-section"><div className="home-shell">
-          <div className="home-section-heading"><div><p className="home-eyebrow">Clarity at every stage</p><h2>Know what you’re looking at.</h2></div><p>A useful assessment explains both the number and its limits. Here is what to look for when reading a report.</p></div>
-          <div className="hidden md:grid home-method-row home-eyebrow"><span>In the report</span><span>What it means</span><span>What to check</span></div>
-          {methodology.map(({ icon: Icon, title, meaning, check }) => <div key={title} className="home-method-row"><h3 className="flex items-center gap-3 text-sm font-medium"><Icon className="h-5 w-5 text-primary shrink-0" />{title}</h3><p className="text-sm text-muted-foreground leading-relaxed">{meaning}</p><p className="text-sm leading-relaxed">{check}</p></div>)}
-          <div className="home-section-footer"><span>Clear reasoning matters as much as the final label.</span><Link to="/track-record">Explore the track record →</Link></div>
-        </div></section>
+        {/* Features Section */}
+        <section className="py-16 md:py-24 border-t border-border/40">
+          <div className="container">
+            <div className="text-center mb-12">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-medium mb-4">
+                <BarChart3 className="h-3 w-3" />
+                Full Toolkit
+              </div>
+              <h2 className="text-2xl md:text-3xl font-bold mb-4">
+                Everything You Need to Bet Smarter
+              </h2>
+              <p className="text-muted-foreground max-w-xl mx-auto">
+                From single-game picks to multi-leg parlays — get AI-powered insights for every bet type.
+              </p>
+            </div>
 
-        <section className="home-section" id="plans"><div className="home-shell home-pricing">
-          <div><p className="home-eyebrow">Make room for better research</p><h2>Your game.<br />A different perspective.</h2><p className="home-description max-w-md">Bring the odds, the analysis and the context into one place. Choose the plan that fits your research.</p><div className="flex flex-wrap gap-6 mt-7 text-xs text-muted-foreground"><span className="inline-flex gap-2 items-center"><CheckCircle2 className="h-3 w-3 text-primary" />3 plan options</span><span className="inline-flex gap-2 items-center"><CheckCircle2 className="h-3 w-3 text-primary" />Cancel anytime</span></div></div>
-          <div className="home-price"><p className="text-sm text-muted-foreground">Plans start at</p><p className="mt-2"><span className="text-6xl sm:text-7xl tracking-tight">$4.99</span><span className="text-sm text-muted-foreground ml-3">/ month</span></p><p className="text-sm leading-relaxed text-muted-foreground mt-6 max-w-xs">Compare the exact features and access included in each plan.</p><Button asChild size="lg" className="home-button mt-6"><Link to="/pricing">Compare plans <ArrowRight /></Link></Button></div>
-        </div></section>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {features.map((feature, index) => (
+                <FeatureCard
+                  key={feature.title}
+                  icon={feature.icon}
+                  title={feature.title}
+                  description={feature.description}
+                  delay={index * 100}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
 
-        <section className="home-section bg-card border-t border-border"><div className="home-shell home-two-column"><div><p className="home-eyebrow">Before you get started</p><h2 className="!text-3xl">A little more clarity.</h2><p className="text-sm text-muted-foreground mt-4">Good questions deserve clear answers.</p></div><Accordion type="single" collapsible>{faqs.map(([question, answer], index) => <AccordionItem value={`faq-${index}`} key={question}><AccordionTrigger className="text-left text-sm font-normal py-5 hover:no-underline">{question}</AccordionTrigger><AccordionContent className="text-muted-foreground leading-relaxed">{answer}</AccordionContent></AccordionItem>)}</Accordion></div></section>
+        {/* Analysis framework */}
+        <section className="py-16 md:py-24 bg-card/30 border-t border-border/40">
+          <div className="container">
+            <div className="text-center mb-12">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-medium mb-4">
+                <Target className="h-3 w-3" />
+                Transparent Analysis
+              </div>
+              <h2 className="text-2xl md:text-3xl font-bold mb-4">
+                What Every AI Pick Should Explain
+              </h2>
+              <p className="text-muted-foreground max-w-xl mx-auto">
+                A useful prediction shows its assumptions and uncertainty—not just a team name and a confidence badge.
+              </p>
+            </div>
 
-        <section className="bg-primary text-primary-foreground py-16 md:py-20"><div className="home-shell flex flex-col md:flex-row md:items-center justify-between gap-8"><div><p className="home-eyebrow !text-primary-foreground/70">Your next matchup starts here</p><h2 className="!text-3xl md:!text-4xl">Take a closer look.<br />Make a more informed call.</h2></div><div><Button asChild size="lg" variant="secondary" className="home-button bg-background text-foreground hover:bg-background/90"><Link to="/games">Explore the platform <ArrowRight /></Link></Button><p className="mt-3 text-xs text-primary-foreground/75">See the data. Understand the context.</p></div></div></section>
-        <div className="home-shell py-6"><p className="text-xs leading-relaxed text-muted-foreground">Sports outcomes are uncertain. Analysis is informational, not financial advice. Bet only what you can afford to lose. <Link to="/responsible-gambling" className="text-primary underline">Set responsible limits.</Link></p><div className="flex flex-wrap gap-x-6 gap-y-3 mt-4 text-xs text-muted-foreground"><Link to="/ai-sports-betting" className="hover:text-primary">AI sports betting</Link><Link to="/ai-parlay-builder" className="hover:text-primary">AI parlay builder</Link><Link to="/ai-bet-analyzer" className="hover:text-primary">AI bet analyzer</Link><Link to="/free-ai-predictions" className="hover:text-primary">Free AI predictions</Link><Link to="/track-record" className="hover:text-primary">Track record</Link></div></div>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 max-w-5xl mx-auto">
+              {[
+                { title: 'Probability', detail: 'Model estimate', to: '/probability-based-sports-betting' },
+                { title: 'Market', detail: 'Implied odds', to: '/ai-sports-odds-comparison' },
+                { title: 'Context', detail: 'Matchup factors', to: '/sports-betting-market-analysis' },
+                { title: 'Risk', detail: 'Uncertainty notes', to: '/how-it-works' },
+              ].map((item, index) => (
+                <Link 
+                  key={item.title}
+                  to={item.to}
+                  className="bg-background/50 border border-border/40 rounded-lg sm:rounded-xl p-2 sm:p-4 text-center hover:border-primary/40 transition-colors animate-slide-up block"
+                  style={{ animationDelay: `${index * 50}ms` }}
+                >
+                  <div className="text-base sm:text-lg font-bold text-primary mb-1">{item.title}</div>
+                  <div className="text-xs sm:text-sm text-muted-foreground">{item.detail}</div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* How It Works */}
+        <section className="py-16 md:py-24 border-t border-border/40">
+          <div className="container">
+            <div className="text-center mb-12">
+              <h2 className="text-2xl md:text-3xl font-bold mb-4">
+                Start Reviewing Picks in 3 Simple Steps
+              </h2>
+              <p className="text-muted-foreground max-w-xl mx-auto">
+                No complicated setup—just a clearer way to review model-driven sports analysis.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+              {[
+                {
+                  step: '01',
+                  icon: Search,
+                  title: 'Find a Game',
+                  description: 'Browse upcoming matchups or search for your favorite teams.',
+                  to: '/games'
+                },
+                {
+                  step: '02',
+                  icon: BarChart3,
+                  title: 'See the Signal',
+                  description: 'Our AI shows you GOOD, BORDERLINE, or PASS signals with full reasoning.',
+                  to: '/ai-sports-picks'
+                },
+                {
+                  step: '03',
+                  icon: Shield,
+                  title: 'Review the Risk',
+                  description: 'Compare probability, market price and uncertainty before making your own decision.',
+                  to: '/how-it-works'
+                },
+              ].map((item, index) => (
+                <Link key={item.step} to={item.to} className="relative text-center animate-slide-up group block" style={{ animationDelay: `${index * 100}ms` }}>
+                  <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-primary/10 text-primary mb-4 group-hover:bg-primary/20 transition-colors">
+                    <item.icon className="h-8 w-8" />
+                  </div>
+                  <div className="text-xs font-bold text-primary/60 mb-2">STEP {item.step}</div>
+                  <h3 className="text-lg font-semibold mb-2 group-hover:text-primary transition-colors">{item.title}</h3>
+                  <p className="text-sm text-muted-foreground">{item.description}</p>
+                </Link>
+              ))}
+            </div>
+
+            <div className="text-center mt-12">
+              <Button variant="hero" size="lg" asChild>
+                <Link to="/games">
+                  Review Today's Games
+                  <ArrowRight className="h-4 w-4 ml-2" />
+                </Link>
+              </Button>
+            </div>
+          </div>
+        </section>
+
+        {/* Analysis standards */}
+        <section className="py-16 md:py-24 bg-card/30 border-t border-border/40">
+          <div className="container">
+            <div className="text-center mb-10">
+              <h2 className="text-xl sm:text-2xl md:text-3xl font-bold mb-2">What Good Analysis Should Show</h2>
+              <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto">
+                Evaluate the reasoning and uncertainty behind a prediction instead of relying on anonymous success stories.
+              </p>
+            </div>
+            <div className="grid md:grid-cols-3 gap-4 max-w-5xl mx-auto">
+              {[
+                { title: 'A probability estimate', text: 'See the model estimate alongside the sportsbook-implied probability.', to: '/probability-based-sports-betting' },
+                { title: 'The important context', text: 'Review injuries, matchup factors, market movement and data limitations.', to: '/sports-betting-market-analysis' },
+                { title: 'A clear risk note', text: 'Understand uncertainty and why no individual outcome is guaranteed.', to: '/responsible-gambling' },
+              ].map((item) => (
+                <Link key={item.title} to={item.to} className="bg-background/50 border border-border/40 rounded-xl p-5 block hover:border-primary/50 transition-colors">
+                  <CheckCircle2 className="h-5 w-5 text-primary mb-3" />
+                  <h3 className="font-semibold mb-2">{item.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{item.text}</p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Final CTA */}
+        <section className="py-20 md:py-28 border-t border-border/40 relative overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-t from-primary/10 to-transparent" />
+          <div className="container relative">
+            <div className="max-w-3xl mx-auto text-center">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-amber-500/20 to-orange-500/20 border border-amber-500/30 text-amber-400 text-sm font-semibold mb-6">
+                <Zap className="h-4 w-4" />
+                Plans From $4.99/month
+              </div>
+              <h2 className="text-4xl md:text-5xl font-extrabold mb-6">
+                Stop Guessing. <span className="text-gradient">Review the Data.</span>
+              </h2>
+              <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
+                Compare probabilities, matchup information and market context in one place. Results remain uncertain, so always set responsible limits.
+              </p>
+              
+              {/* What You Get */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10 max-w-2xl mx-auto">
+                {[
+                  { icon: Target, text: 'AI-Powered Picks' },
+                  { icon: Layers, text: 'Smart Parlay Builder' },
+                  { icon: TrendingUp, text: 'Published Methodology' },
+                ].map((item) => (
+                  <div key={item.text} className="flex items-center justify-center gap-2 text-sm">
+                    <CheckCircle2 className="h-5 w-5 text-emerald-400" />
+                    <span className="font-medium">{item.text}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <Button variant="hero" size="xl" asChild className="group text-lg">
+                  <Link to="/pricing">
+                    <Sparkles className="h-5 w-5 mr-2" />
+                    Get Started Now
+                    <ArrowRight className="h-5 w-5 ml-2 group-hover:translate-x-1 transition-transform" />
+                  </Link>
+                </Button>
+              </div>
+              <p className="mt-6 text-sm text-muted-foreground">
+                Cancel anytime
+              </p>
+              <div className="mt-6 flex flex-wrap justify-center gap-x-4 gap-y-2 text-xs sm:text-sm px-4">
+                <Link to="/ai-parlay-builder" className="text-primary hover:text-primary/80 font-medium transition-colors">AI Parlay Builder →</Link>
+                <Link to="/ai-bet-analyzer" className="text-primary hover:text-primary/80 font-medium transition-colors">AI Bet Analyzer →</Link>
+                <Link to="/track-record" className="text-primary hover:text-primary/80 font-medium transition-colors">Track Record →</Link>
+                <Link to="/free-ai-predictions" className="text-primary hover:text-primary/80 font-medium transition-colors">Free AI Predictions →</Link>
+                <Link to="/best-ai-sports-betting-tools" className="text-primary hover:text-primary/80 font-medium transition-colors">Best AI Tools →</Link>
+                <Link to="/ai-sports-picks" className="text-primary hover:text-primary/80 font-medium transition-colors">AI Sports Picks →</Link>
+                
+                <Link to="/ai-sports-betting-app" className="text-muted-foreground hover:text-primary transition-colors">AI Betting App</Link>
+                <Link to="/ai-sports-betting-software" className="text-muted-foreground hover:text-primary transition-colors">Betting Software</Link>
+                <Link to="/ai-sports-odds-analyzer" className="text-muted-foreground hover:text-primary transition-colors">Odds Analyzer</Link>
+                <Link to="/sports-betting-ai-analyzer" className="text-muted-foreground hover:text-primary transition-colors">AI Analyzer</Link>
+                <Link to="/algorithmic-sports-betting" className="text-muted-foreground hover:text-primary transition-colors">Algorithmic Betting</Link>
+                <Link to="/predictive-sports-analytics" className="text-muted-foreground hover:text-primary transition-colors">Predictive Analytics</Link>
+                <Link to="/verified-sports-picks" className="text-muted-foreground hover:text-primary transition-colors">Verified Picks</Link>
+
+                <Link to="/blog/is-ai-betting-legal" className="text-muted-foreground hover:text-primary transition-colors">Is AI betting legal?</Link>
+                <Link to="/blog/how-ai-is-used-in-sports-betting" className="text-muted-foreground hover:text-primary transition-colors">How AI is used in betting</Link>
+                <Link to="/blog/can-ai-predict-sports-outcomes" className="text-muted-foreground hover:text-primary transition-colors">Can AI predict sports?</Link>
+                <Link to="/blog/ai-betting-myths-vs-reality" className="text-muted-foreground hover:text-primary transition-colors">AI myths vs reality</Link>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
+
+      <div className="h-16 md:hidden" aria-hidden="true" />
+
       <Footer />
+
+      {/* Stable mobile CTA */}
+        <div className="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-background border-t border-border/50 p-3 safe-area-bottom" style={{ containIntrinsicSize: '0 56px', contentVisibility: 'visible' }}>
+          <div className="flex items-center gap-3">
+            <div className="flex-1 min-w-0">
+              <p className="text-sm font-semibold text-foreground truncate">Get AI Picks Today</p>
+              <p className="text-xs text-muted-foreground truncate">Probability analysis • Introductory offer</p>
+            </div>
+            <Button variant="hero" size="sm" asChild className="shrink-0">
+              <Link to="/login?tab=signup">
+                <Sparkles className="h-3.5 w-3.5 mr-1.5" />
+                Sign Up Free
+              </Link>
+            </Button>
+          </div>
+        </div>
+      
     </div>
   );
 };
